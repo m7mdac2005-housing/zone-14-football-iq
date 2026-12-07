@@ -6,11 +6,11 @@ const S=function(){return window.__z14s;};
 const TX={
  ar:{title:'ماتش أونلاين',sub:'غرفة بكود، ضد صاحبك على موبايله',create:'اعمل غرفة جديدة',or:'أو ادخل بكود صاحبك',join:'ادخل الغرفة',
   login:'لازم حساب (اسم + PIN) عشان تلعب أونلاين.',gologin:'سجّل دخول',wait:'ابعت الكود لصاحبك',waits:'مستني صاحبك يدخل...',share:'شارك اللينك',
-  ready:'استعد',start:'الماتش هيبدأ',you:'أنت',ans:'جاوبت.. مستني الخصم',opp_ans:'الخصم جاوب',wrong_code:'الكود غلط أو الغرفة مش موجودة',taken:'الغرفة فيها لاعبين',own:'دي غرفتك',
+  ready:'استعد',start:'الماتش هيبدأ',you:'أنت',opp:'الخصم',ans:'جاوبت.. مستني الخصم',opp_ans:'الخصم جاوب',wrong_code:'الكود غلط أو الغرفة مش موجودة',taken:'الغرفة فيها لاعبين',own:'دي غرفتك',
   err:'مشكلة في الاتصال، جرب تاني',win:'كسبت!',lose:'خسرت',draw:'تعادل',q:'سؤال',tact:'تكتيك',times:'خلص الوقت',xp:'XP',correct_l:'صح',final:'النتيجة',again:'ماتش جديد',left:'الخصم سابك'},
  en:{title:'Online Match',sub:'Private room with a code, play a friend on their phone',create:'Create a room',or:"Or enter your friend's code",join:'Join room',
   login:'You need an account (name + PIN) to play online.',gologin:'Sign in',wait:'Send this code to your friend',waits:'Waiting for your friend to join...',share:'Share link',
-  ready:'Get ready',start:'Match starts in',you:'You',ans:'Answered.. waiting for opponent',opp_ans:'Opponent answered',wrong_code:'Wrong code or room not found',taken:'Room is full',own:'This is your room',
+  ready:'Get ready',start:'Match starts in',you:'You',opp:'Opponent',ans:'Answered.. waiting for opponent',opp_ans:'Opponent answered',wrong_code:'Wrong code or room not found',taken:'Room is full',own:'This is your room',
   err:'Connection problem, try again',win:'You won!',lose:'You lost',draw:'Draw',q:'Question',tact:'Tactics',times:"Time's up",xp:'XP',correct_l:'correct',final:'Score',again:'New match',left:'Opponent left'}
 };
 function T(k){const l=Z.getLang();return (TX[l]&&TX[l][k])||TX.en[k]||k;}
@@ -161,8 +161,8 @@ function showReveal(){
   else if(mine&&mine.a===oi)b.classList.add('wrong');
  });
  if(mine&&mine.ok){Z.sfx.correct();Z.buzz(30);}else{Z.sfx.wrong();Z.buzz([60,40,60]);}
- let msg=!mine?T('times'):(mine.ok?'+'+mine.pts:'');
- if(theirs)msg+=(msg?'   ·   ':'')+(theirs.ok?'+'+theirs.pts:'✗');
+ const f=function(x){return x?(x.ok?'+'+x.pts:'✗'):'—';};
+ const msg=T('you')+': '+f(mine)+'   ·   '+T('opp')+': '+f(theirs);
  $('dp-status').textContent=msg;
 }
 function timerLoop(){
@@ -185,7 +185,7 @@ function finish(){
  const mc=me==='h'?D.ch:D.cg,xp=me==='h'?D.xh:D.xg;
  const on=me==='h'?D.ng:D.nh;
  const w=mine>theirs?1:mine<theirs?-1:0;
- const lastCode=code;
+ const nq=D.qids.length;
  try{const a=acct();if(a){a.xp=(a.xp||0)+(xp||0);a.level=1+Math.floor(a.xp/100);localStorage.setItem('z14iq_acct',JSON.stringify(a));}}catch(e){}
  stop();
  if(w>0)Z.award('vs');
@@ -193,7 +193,7 @@ function finish(){
   verdict:w>0?'win':w===0?'ok':'bad',
   title:(w>0?T('win'):w===0?T('draw'):T('lose'))+' · '+on,
   score:mine+' - '+theirs,
-  stats:[{v:mc+'/'+D.qids.length,k:T('correct_l')},{v:xp||0,k:T('xp')}],
+  stats:[{v:mc+'/'+nq,k:T('correct_l')},{v:xp||0,k:T('xp')}],
   detail:'',xp:'+'+(xp||0)+' XP',
   again:function(){openLobby();}
  });
