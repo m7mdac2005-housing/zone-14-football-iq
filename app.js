@@ -191,17 +191,42 @@ window.addEventListener('error',function(e){logErr((e.message||'err')+' @'+(e.fi
 /* ---------- navigation ---------- */
 const screens={};
 document.querySelectorAll('.screen').forEach(function(s){screens[s.id.replace('scr-','')]=s;});
+let curScreen='splash';
 function show(id){
  try{
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const el=screens[id];
   if(!el)throw new Error('no screen '+id);
   el.classList.add('active');
+  curScreen=id;
   window.scrollTo(0,0);
  }catch(e){
   logErr('show '+id+': '+(e.message||e));
  }
 }
+
+/* ---------- phone back button / swipe: stay inside the app ---------- */
+(function(){
+ let lastBack=0;
+ try{history.replaceState({z14:0},'');history.pushState({z14:1},'');}catch(e){return;}
+ window.addEventListener('popstate',function(){
+  try{history.pushState({z14:1},'');}catch(e){}
+  const id=curScreen;
+  if(id==='home'||id==='splash'){
+   const now=Date.now();
+   if(now-lastBack<2500){lastBack=0;try{history.go(-2);}catch(e){}return;}
+   lastBack=now;toast(lang==='ar'?'ارجع تاني للخروج':'Press back again to exit');return;
+  }
+  const inGame=(id==='quiz'||id==='tactical'||id==='versus-play'||id==='duel-play'||id==='party-room');
+  if(inGame&&id!=='party-room'){
+   if(!window.confirm(lang==='ar'?'تخرج من اللعبة؟ التقدم هيضيع.':'Leave the game? Progress will be lost.'))return;
+   clearInterval(timerInt);
+  }
+  const back=document.querySelector('#scr-'+id+' .bar-back');
+  if(back){back.click();return;}
+  show('home');
+ });
+})();
 function setTxt(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
 function applyLang(){
  document.documentElement.lang=lang;
@@ -224,31 +249,38 @@ function applyLang(){
 /* ---------- quiz mode ---------- */
 let Q=null,timerInt=null;
 function seededRand(seed){let h=2166136261;const s=String(seed);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return function(){h+=h<<13;h^=h>>>7;h+=h<<3;h^=h>>>17;h+=h<<5;h>>>=0;return (h%100000)/100000;};}
+function seenAll(){let v=[];try{v=store.get('seen_all',null);}catch(e){}
+ if(!Array.isArray(v)){v=[];for(let d=0;d<=4;d++){const o=store.get('seen_d'+d,[]);if(Array.isArray(o))o.forEach(function(x){if(v.indexOf(x)<0)v.push(x);});}store.set('seen_all',v);}
+ return v;}
+let seenTimer=null;
+function syncSeen(){clearTimeout(seenTimer);seenTimer=setTimeout(async function(){
+ try{const S=window.__z14s;const a=S&&S.acct&&S.acct();if(!a||!a.id)return;
+  const r=await S.rpc('seen_sync',{p_player:a.id,p_seen:seenAll()});
+  if(r&&Array.isArray(r.data)){const l=seenAll();r.data.forEach(function(x){if(l.indexOf(x)<0)l.push(x);});store.set('seen_all',l);}
+ }catch(e){}},1500);}
+setTimeout(syncSeen,4000);
 function pickQuestions(n,diff,seed,pool){
  pool=pool||QUIZ;
  let arr=pool.filter(q=>!diff||q.d===diff);
  if(arr.length<n)arr=pool.slice();
- const track=(seed===undefined||seed===null)&&pool===QUIZ;
+ // seeded picks (daily, friend challenge) must stay identical for everyone; solo, bot and local versus picks are tracked
+ const track=pool===QUIZ&&(seed===undefined||seed===null||String(seed).indexOf('vs')===0);
  const r=seededRand(seed||(Math.random()+':'+Date.now()));
  arr=arr.slice();
  for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
  if(!track)return arr.slice(0,n);
- // never repeat a question until the whole level bank has been seen
- const key='seen_d'+(diff||0);
- let seen=[];try{seen=store.get(key,[])||[];}catch(e){seen=[];}
- const ids=arr.map(q=>QUIZ.indexOf(q));
- let fresh=arr.filter((q,i)=>seen.indexOf(ids[i])<0);
- let out;
- if(fresh.length>=n){out=fresh.slice(0,n);}
- else{
-  out=fresh.slice();
-  const picked=out.map(q=>QUIZ.indexOf(q));
-  seen=[]; // bank exhausted: start a new cycle, but never repeat inside this session
-  const rest=arr.filter(q=>picked.indexOf(QUIZ.indexOf(q))<0);
-  out=out.concat(rest.slice(0,n-out.length));
+ // never repeat a question across games until this level bank is exhausted, then start a new cycle
+ let seen=seenAll();
+ const idOf=function(q){return QUIZ.indexOf(q);};
+ let out=arr.filter(q=>seen.indexOf(idOf(q))<0).slice(0,n);
+ if(out.length<n){
+  const bank=arr.map(idOf);
+  seen=seen.filter(x=>bank.indexOf(x)<0);
+  const have=out.map(idOf);
+  out=out.concat(arr.filter(q=>have.indexOf(idOf(q))<0).slice(0,n-out.length));
  }
- out.forEach(q=>{const id=QUIZ.indexOf(q);if(seen.indexOf(id)<0)seen.push(id);});
- try{store.set(key,seen);}catch(e){}
+ out.forEach(q=>{const id=idOf(q);if(seen.indexOf(id)<0)seen.push(id);});
+ store.set('seen_all',seen);syncSeen();
  return out;
 }
 function startQuiz(opts){
