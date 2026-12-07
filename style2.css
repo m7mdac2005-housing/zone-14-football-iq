@@ -213,3 +213,17 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 .menu-card .mc-title{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:13.5px!important;max-width:100%!important}
 .menu-card .mc-sub{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block!important;font-size:10.5px!important;max-width:100%!important}
 .menu-card[data-go=daily] .mc-title,.menu-card[data-go=daily] .mc-sub{max-width:100%!important}
+/* v38 unified green glow screens */
+.q-text{border-color:rgba(46,229,157,.4)!important;background:linear-gradient(160deg,rgba(14,40,38,.96),rgba(10,18,28,.98))!important;box-shadow:0 0 0 1px rgba(46,229,157,.1),0 12px 30px rgba(0,0,0,.5),0 0 22px rgba(46,229,157,.14)!important;font-size:21px!important;padding:18px 16px!important}
+.q-text::before{background:linear-gradient(90deg,transparent,#2ee59d,transparent)!important}
+.opt{border-color:rgba(46,229,157,.28)!important;background:linear-gradient(160deg,rgba(18,36,44,.95),rgba(10,18,28,.97))!important;box-shadow:0 0 12px rgba(46,229,157,.07),0 6px 16px rgba(0,0,0,.4)!important;padding:14px 14px!important;border-radius:16px!important}
+.opt-letter{background:linear-gradient(160deg,#35f0a8,#16a96f)!important;color:#04281b!important;width:34px;height:34px}
+.opt.correct{background:rgba(46,229,157,.2)!important;border-color:#2ee59d!important}
+.opt.wrong{background:rgba(255,46,77,.18)!important;border-color:#ff2e4d!important}
+.opt.wrong .opt-letter{background:#ff2e4d!important;color:#fff!important}
+.q-cat{background:rgba(46,229,157,.12)!important;border-color:rgba(46,229,157,.4)!important;color:#7dffc8!important}
+.diff-btn{border-color:rgba(46,229,157,.35)!important;box-shadow:0 0 16px rgba(46,229,157,.12),0 10px 22px rgba(0,0,0,.4)!important}
+.result-slab{border-color:rgba(46,229,157,.4)!important;background:radial-gradient(90% 60% at 50% 0%,rgba(46,229,157,.22),transparent 70%),linear-gradient(180deg,#112a2e,#0a121c)!important;box-shadow:0 0 0 1px rgba(46,229,157,.1) inset,0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(46,229,157,.18)!important}
+.p-card{border-color:rgba(46,229,157,.35)!important;background:linear-gradient(160deg,rgba(14,32,38,.95),rgba(10,18,28,.97))!important;box-shadow:0 0 16px rgba(46,229,157,.12)!important}
+.bar-back h2{position:relative;padding-inline-start:12px}
+.bar-back h2::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:4px;border-radius:3px;background:#2ee59d;box-shadow:0 0 8px #2ee59d}

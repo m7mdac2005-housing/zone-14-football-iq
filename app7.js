@@ -50,7 +50,7 @@ function svg(d){
  +'<text x="54" y="130" font-size="12" font-weight="800" fill="'+t.ink+'" opacity=".75" font-family="Arial,sans-serif" letter-spacing="2">'+t.name+'</text>'
  +'<g transform="translate(150 150)" fill="'+t.ink+'" opacity=".92"><circle cx="30" cy="-52" r="0"/><path d="M0 -20c26 0 46 14 54 40l-10 6c-8-18-22-26-44-26s-36 8-44 26l-10-6c8-26 28-40 54-40z" opacity=".25"/><circle cx="0" cy="-22" r="26"/><path d="M-52 78c0-36 22-58 52-58s52 22 52 58z"/></g>'
  +'<line x1="52" y1="232" x2="248" y2="232" stroke="'+t.ink+'" stroke-opacity=".35" stroke-width="2"/>'
- +'<text x="150" y="258" font-size="24" font-weight="900" fill="'+t.ink+'" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="2">'+nm+'</text>'
+ +'<text x="150" y="258" font-size="24" font-weight="900" fill="'+t.ink+'" text-anchor="middle" font-family="Arial,sans-serif" direction="rtl" style="direction:rtl" letter-spacing="2">'+nm+'</text>'
  +rows
  +'<text x="150" y="394" font-size="12" font-weight="800" fill="'+t.ink+'" opacity=".7" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="3">ZONE 14 IQ</text>'
  +'</svg>';
