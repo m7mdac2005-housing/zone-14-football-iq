@@ -75,7 +75,7 @@ function showWait(){
  const pk=window.__dpack||{cat:'mixed',diff:0};let pl=$('d-wait-pk');
  if(!pl){pl=document.createElement('p');pl.id='d-wait-pk';pl.className='hint';$('d-room').parentNode.insertBefore(pl,$('d-room').nextSibling);}
  const cn={mixed:'الكل',history:'تاريخ',clubs:'أندية',players:'لاعبين',rules:'قواعد',tactics:'تكتيك',tournaments:'بطولات'},dn=['أي مستوى','سهل','متوسط','صعب','خبير'];
- pl.textContent='الباقة: '+(cn[pk.cat]||pk.cat)+' · '+dn[pk.diff||0];
+ pl.textContent='الباقة: '+(cn[pk.cat]||pk.cat)+' · '+dn[pk.diff||0]+' (5 أسئلة + 2 تكتيكية)';
 }
 async function joinRoom(c){
  const a=acct();if(!a)return;
