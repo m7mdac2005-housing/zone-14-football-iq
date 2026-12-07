@@ -74,6 +74,7 @@ function stop(){clearTimeout(poll);poll=null;cancelAnimationFrame(timerRaf);code
 function startPoll(){clearTimeout(poll);tick();}
 async function tick(){
  if(!code)return;
+ if(document.hidden){poll=setTimeout(tick,4000);return;}
  if(inflight){poll=setTimeout(tick,300);return;}
  inflight=true;const t0=Date.now();
  const r=await rpc('party_state',{p_player:acct().id,p_code:code});
@@ -81,8 +82,9 @@ async function tick(){
  if(r.data&&!r.data.err){offset=r.data.now+(Date.now()-t0)/2000-Date.now()/1000;D=r.data;onState();}
  else if(r.data&&r.data.err){Z.toast(T('nf'));stop();Z.show('home');return;}
  if(D&&D.status==='done')return;
- poll=setTimeout(tick,D&&D.status==='playing'?700:1200);
+ poll=setTimeout(tick,D&&D.status==='playing'?1200:2500);
 }
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&code&&!inflight){clearTimeout(poll);tick();}});
 function srvNow(){return Date.now()/1000+offset;}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function roomUi(){
