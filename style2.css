@@ -231,3 +231,9 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 #p-save{background:linear-gradient(180deg,#35f0a8,#14a56c)!important;color:#04281b!important}
 .r-verdict{background:rgba(46,229,157,.14)!important;box-shadow:0 0 26px rgba(46,229,157,.3)!important}
 .r-verdict svg{color:#7dffc8!important;stroke:#7dffc8!important}
+/* v40 leaderboard chips */
+#lb-chips{margin-bottom:12px}
+.lb-row{display:flex;gap:8px;margin-bottom:8px}
+.lb-chip{flex:1;padding:9px 6px;border-radius:12px;border:1px solid rgba(46,229,157,.3);background:rgba(14,26,34,.9);color:#c4d0e0;font-weight:800;font-size:13px;font-family:inherit}
+.lb-chip.on{background:linear-gradient(180deg,#35f0a8,#14a56c);color:#04281b;border-color:#2ee59d;box-shadow:0 0 14px rgba(46,229,157,.3)}
+.board-score small{font-size:11px;opacity:.7}

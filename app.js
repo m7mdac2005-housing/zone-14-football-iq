@@ -313,13 +313,14 @@ function answerQ(idx,q){
  if(pts>0){const pop=document.createElement('div');pop.className='score-pop';pop.textContent='+'+pts;document.body.appendChild(pop);setTimeout(()=>pop.remove(),950);}
  const hasE=!!q.e;
  if(hasE){
-  document.getElementById('q-explain-title').textContent=t('ans_explain');
+  const okTxt=q[lang].o[q.a];
+  document.getElementById('q-explain-title').textContent=(idx===q.a)?t('ans_explain'):((lang==='en'?'Correct answer: ':'الإجابة الصحيحة: ')+okTxt);
   document.getElementById('q-explain-text').textContent=(lang==='en'&&q.f)?q.f:q.e;
   const sEl=document.getElementById('q-src');
-  if(q.s){sEl.textContent='📚 '+t('src_label')+': '+q.s;sEl.style.display='';}else sEl.style.display='none';
+  if(q.s){sEl.textContent=t('src_label')+': '+q.s;sEl.style.display='';}else sEl.style.display='none';
   document.getElementById('q-explain').classList.remove('hidden');
  }
- setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},hasE?3400:900);
+ setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},hasE?(idx===q.a?3000:4800):900);
 }
 function endQuiz(){
  clearInterval(timerInt);

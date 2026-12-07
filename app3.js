@@ -174,6 +174,7 @@ function startDaily(){
 
 /* ---------- boards & badges & profile ---------- */
 function renderBoard(){
+ if(window.__z14sb&&!window.__z14sbOff&&window.__z14s&&window.__z14s.online()){window.__z14sb();return;}
  if(window.__z14s&&window.__z14s.online()){
   window.__z14s.leaderboard().then(function(res){
    if(res&&res.rows&&res.rows.length){renderGlobalBoard(res.rows,res.me);}else renderLocalBoard();
@@ -182,6 +183,7 @@ function renderBoard(){
  }
  renderLocalBoard();
 }
+window.__z14rb=renderBoard;
 function renderGlobalBoard(rows,me){
  const box=document.getElementById('board-list');
  box.innerHTML='';
