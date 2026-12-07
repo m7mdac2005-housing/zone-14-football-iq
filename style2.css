@@ -157,3 +157,15 @@ body{background:linear-gradient(rgba(3,10,9,.12),rgba(3,10,9,.5)),url(img/bg.web
 #btn-start.btn-primary{background:linear-gradient(180deg,#46f0a6,#10b86a);color:#02150c;box-shadow:0 14px 34px rgba(46,229,157,.5),inset 0 1px 0 rgba(255,255,255,.4);animation:none}
 #btn-start svg{fill:#02150c}
 body{background:linear-gradient(rgba(3,10,9,0),rgba(3,10,9,.4)),url(img/bg.webp) center top/cover fixed no-repeat #05100d!important}
+/* v30 photoreal AI art */
+body{background:linear-gradient(rgba(3,10,9,.25),rgba(3,10,9,.62)),url(img/bg_ai.webp) center top/cover fixed no-repeat #05100d!important}
+#scr-splash{background:linear-gradient(180deg,rgba(3,10,9,.05) 0%,rgba(3,10,9,.6) 100%),url(img/bg_ai.webp) center/cover no-repeat}
+.hero-card{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(2,8,12,.88) 100%),url(img/hero_ai.webp) center/cover no-repeat #07261a!important}
+.menu-card{background-size:cover!important}
+.menu-card[data-go=tactical]{background-image:url(img/c_tactical_ai.webp)!important}
+.menu-card[data-go=versus]{background-image:url(img/c_versus_ai.webp)!important}
+.menu-card[data-go=daily]{background-image:url(img/c_daily_ai.webp)!important}
+#btn-missions{background-image:url(img/c_daily_ai.webp)!important;background-position:left center!important}
+.menu-card[data-go=leaderboard]{background-image:url(img/c_board_ai.webp)!important}
+.menu-card[data-go=badges]{background-image:url(img/c_badges_ai.webp)!important}
+.menu-card[data-go=profile]{background-image:url(img/c_profile_ai.webp)!important}
