@@ -22,7 +22,7 @@ function showTurn(pi){
  document.getElementById('v-pitch-wrap').classList.add('hidden');
  document.getElementById('v-handover').classList.remove('hidden');
  const nm=V.p[pi].n||(pi===0?(Z.profile.name||(Z.getLang()==='ar'?'اللاعب 1':'Player 1')):(Z.getLang()==='ar'?'اللاعب 2':'Player 2'));
- const tb=document.getElementById('v-turn');tb.textContent='🎮 '+nm;tb.classList.toggle('p2',pi===1);
+ const tb=document.getElementById('v-turn');tb.textContent=nm;tb.classList.toggle('p2',pi===1);
  Z.show('versus-play');
 }
 document.addEventListener('click',function(e){
@@ -133,7 +133,7 @@ function handleIncomingChallenge(hash){
   if(!m)return false;
   const seed=m[1],theirScore=parseInt(m[2],10),theirName=ub64(m[3].replace(/-/g,'+').replace(/_/g,'/'));
   const qs=Z.pickQuestions(10,0,seed);
-  alert(theirName+': '+Z.t('challenge_me')+' ('+theirScore+' ⭐)');
+  alert(theirName+': '+Z.t('challenge_me')+' ('+theirScore+' pts)');
   Z.startQuiz({questions:qs,mode:'friend',onDone:function(Q){
    const win=Q.score>theirScore,draw=Q.score===theirScore;
    Z.statAdd({wins:win?1:0});

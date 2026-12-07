@@ -81,7 +81,7 @@ function renderT(){
  window.__z14cur='t'+TACTICAL.indexOf(sc);
  document.getElementById('t-bar').style.width=(T.i/T.list.length*100)+'%';
  document.getElementById('t-count').textContent=(T.i+1)+' / '+T.list.length;
- document.getElementById('t-score').textContent=T.score+' ⭐';
+ document.getElementById('t-score').textContent=T.score+' pts';
  document.getElementById('t-title').textContent=sc[lang].t;
  document.getElementById('t-desc').textContent=sc[lang].d;
  document.getElementById('t-explain').classList.add('hidden');

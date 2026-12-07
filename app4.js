@@ -26,7 +26,7 @@ async function login(u,pin){
  const row=(r.data&&r.data[0])||null;
  if(!row)return{err:'wrong'};
  acct=row;saveAcct();renderAcct();
- toast2((tt('hello')||'')+' '+row.username+' ☁️');
+ toast2((tt('hello')||'')+' '+row.username+'');
  return{ok:1,row:row};
 }
 function logout(){acct=null;saveAcct();renderAcct();}
@@ -38,7 +38,7 @@ async function syncResult(mode,ans){
   const r=await sb.rpc('submit_quiz',{p_player:acct.id,p_mode:mode,p_answers:ans});
   if(!r.error&&typeof r.data==='number'&&r.data>0){
    acct.xp=(acct.xp||0)+r.data;acct.level=1+Math.floor(acct.xp/100);saveAcct();
-   toast2('☁️ +'+r.data+' XP · '+tt('xp_synced'));
+   toast2('+'+r.data+' XP · '+tt('xp_synced'));
    try{const q=await sb.from('players').select('rating').eq('id',acct.id).single();if(q.data){acct.rating=q.data.rating;saveAcct();}}catch(e){}
   }
  }catch(e){}
@@ -76,7 +76,7 @@ function renderAcct(){
   out.classList.add('hidden');inn.classList.remove('hidden');
   const nm=document.getElementById('acct-name');if(nm)nm.textContent=acct.username;
   const st=document.getElementById('acct-stats');
-  if(st)st.textContent='Lv '+acct.level+' · '+acct.xp+' XP · '+(acct.rating||1000)+' IQ ☁️';
+  if(st)st.textContent='Lv '+acct.level+' · '+acct.xp+' XP · '+(acct.rating||1000)+' IQ';
  }else{
   out.classList.remove('hidden');inn.classList.add('hidden');
  }
