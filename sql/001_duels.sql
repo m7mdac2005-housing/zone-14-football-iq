@@ -48,6 +48,8 @@ begin
         update players set rating=greatest(100,rating+dh), rating_peak=greatest(rating_peak,rating+dh) where id=m.host;
         update players set rating=greatest(100,rating+dg), rating_peak=greatest(rating_peak,rating+dg) where id=m.guest;
         s := s || jsonb_build_object('dh',dh,'dg',dg);
+        perform _log(m.host, jsonb_array_length(s->'qids'), ch, 1, case when sh>sg then 1 else 0 end, 0, xh);
+        perform _log(m.guest, jsonb_array_length(s->'qids'), cg, 1, case when sg>sh then 1 else 0 end, 0, xg);
       end;
       exit;
     end if;

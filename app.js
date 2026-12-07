@@ -227,10 +227,28 @@ function pickQuestions(n,diff,seed,pool){
  pool=pool||QUIZ;
  let arr=pool.filter(q=>!diff||q.d===diff);
  if(arr.length<n)arr=pool.slice();
- const r=seededRand(seed||Math.random());
+ const track=(seed===undefined||seed===null)&&pool===QUIZ;
+ const r=seededRand(seed||(Math.random()+':'+Date.now()));
  arr=arr.slice();
  for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
- return arr.slice(0,n);
+ if(!track)return arr.slice(0,n);
+ // never repeat a question until the whole level bank has been seen
+ const key='seen_d'+(diff||0);
+ let seen=[];try{seen=store.get(key,[])||[];}catch(e){seen=[];}
+ const ids=arr.map(q=>QUIZ.indexOf(q));
+ let fresh=arr.filter((q,i)=>seen.indexOf(ids[i])<0);
+ let out;
+ if(fresh.length>=n){out=fresh.slice(0,n);}
+ else{
+  out=fresh.slice();
+  const picked=out.map(q=>QUIZ.indexOf(q));
+  seen=[]; // bank exhausted: start a new cycle, but never repeat inside this session
+  const rest=arr.filter(q=>picked.indexOf(QUIZ.indexOf(q))<0);
+  out=out.concat(rest.slice(0,n-out.length));
+ }
+ out.forEach(q=>{const id=QUIZ.indexOf(q);if(seen.indexOf(id)<0)seen.push(id);});
+ try{store.set(key,seen);}catch(e){}
+ return out;
 }
 function startQuiz(opts){
  Q={qs:opts.questions,i:0,score:0,correct:0,mode:opts.mode||'quiz',diff:opts.diff||0,onDone:opts.onDone,timePer:opts.timePer||15,answered:false,ans:{}};
