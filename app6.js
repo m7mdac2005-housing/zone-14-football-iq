@@ -23,7 +23,7 @@ async function rpc(n,a){try{const r=await S().rpc(n,a||{});return r.error?{error
 function texts(){
  $('mm-title').textContent=T('title');$('mm-login-t').textContent=T('login');$('mm-gologin').textContent=T('gologin');
  $('mm-daily-h').textContent=T('daily');$('mm-daily-s').textContent=T('daily_s');$('mm-week-h').textContent=T('week');$('mm-season-h').textContent=T('season');
- $('mm-card-t').textContent=T('title');$('mm-card-s').textContent=Z.getLang()==='ar'?'تحدي اليوم + مهام الأسبوع + موسم الشهر':'Daily challenge, weekly missions, monthly season';
+ $('mm-card-t').textContent=T('title');$('mm-card-s').textContent=Z.getLang()==='ar'?'مهام الأسبوع وموسم الشهر':'Weekly missions and season';
 }
 async function open(){
  texts();Z.show('missions');
