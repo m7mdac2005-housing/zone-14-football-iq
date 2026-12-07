@@ -1,4 +1,4 @@
-const CACHE='z14iq-v18';
+const CACHE='z14iq-v19';
 const ASSETS=['./','index.html','style.css','app.js','fx.js','app2.js','app3.js','app4.js','app5.js','app6.js','data-quiz.js','data-tactical.js','logo.svg','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()).catch(()=>{}));
