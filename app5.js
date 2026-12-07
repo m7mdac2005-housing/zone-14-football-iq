@@ -209,6 +209,7 @@ function timerLoop(){
   else if(D.reveal_at==null)timerRaf=requestAnimationFrame(timerLoop);
  }
 }
+function esc2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function finish(){
  cancelAnimationFrame(timerRaf);
  const me=D.you,mine=me==='h'?D.sh:D.sg,theirs=me==='h'?D.sg:D.sh;
@@ -225,7 +226,7 @@ function finish(){
   title:(w>0?T('win'):w===0?T('draw'):T('lose'))+' · '+on,
   score:mine+' - '+theirs,
   stats:[{v:mc+'/'+nq,k:T('correct_l')},{v:xp||0,k:T('xp')},{v:(dr>0?'+':'')+(dr||0),k:'IQ'}],
-  detail:'',xp:'+'+(xp||0)+' XP',
+  detail:'<span dir="ltr" style="display:inline-block"><b>'+esc2(me==='h'?D.nh:D.ng)+'</b> '+mine+' &nbsp;·&nbsp; <b>'+esc2(on)+'</b> '+theirs+'</span>',xp:'+'+(xp||0)+' XP',
   again:function(){openLobby();}
  });
 }

@@ -40,7 +40,12 @@ function renderSetup(){
  chips('ps-lvl',[0,1,2,3,4].map(function(c){return {v:c,t:T('l_'+c)};}),sel.diff,function(v){sel.diff=v;renderSetup();});
  $('ps-lvl-note').textContent=sel.cat==='tactical'?T('tact_note'):'';
  $('ps-lvl').classList.toggle('dimmed',sel.cat==='tactical');
- chips('ps-cnt',[5,10,15,20].map(function(c){return {v:c,t:String(c)};}),sel.count,function(v){sel.count=v;renderSetup();});
+ let avail=999;try{if(sel.cat!=='tactical'&&sel.cat!=='mixed'&&typeof QUIZ!=='undefined'){avail=QUIZ.filter(function(q){return q.c===sel.cat&&(!sel.diff||q.d===sel.diff);}).length;}else if(sel.cat==='mixed'&&sel.diff&&typeof QUIZ!=='undefined'){avail=QUIZ.filter(function(q){return q.d===sel.diff;}).length;}}catch(e){}
+ const cnts=[5,10,15,20].filter(function(c){return c<=avail;});if(!cnts.length)cnts.push(5);
+ if(cnts.indexOf(sel.count)<0)sel.count=cnts[cnts.length-1];
+ chips('ps-cnt',cnts.map(function(c){return {v:c,t:String(c)};}),sel.count,function(v){sel.count=v;renderSetup();});
+ let cn=$('ps-cnt-note');if(!cn){cn=document.createElement('p');cn.id='ps-cnt-note';cn.className='hint';$('ps-cnt').parentNode.insertBefore(cn,$('ps-cnt').nextSibling);}
+ cn.textContent=cnts.length<4?('الحد الأقصى لهذه الباقة والمستوى: '+cnts[cnts.length-1]+' سؤال (عشان من غير تكرار ولا خلط)'):'';
  chips('ps-max',[2,4,6,8].map(function(c){return {v:c,t:String(c)};}),sel.max,function(v){sel.max=v;renderSetup();});
  $('ps-create').textContent=T('create');
 }
