@@ -322,5 +322,125 @@ const TACTICAL = [
   x:'Endgame management: the ball in your possession is worth more than a small chance of a second goal. Calm keep-ball burns time and frustrates them, and the corner flag is as far from your goal as possible. Losing a rushed attack hands them momentum and a fast break at your defence.'},
  a:1,
  red:[[14,34],[26,26],[26,44],[36,34],[44,28],[44,42],[52,34],[56,24],[56,46]],blue:[[30,32],[30,40],[40,28],[40,44],[50,30],[50,40],[60,34],[70,32],[70,38]],
- ball:[36,34],arrow:[36,34,26,44],rnums:[1,4,5,3,6,8,10,2,11],bnums:[7,9,4,6,8,5,10,11,1]}
+ ball:[36,34],arrow:[36,34,26,44],rnums:[1,4,5,3,6,8,10,2,11],bnums:[7,9,4,6,8,5,10,11,1]},
+{
+ ar:{t:'متقدم 1-0 في الدقيقة 88 — المساحة ورا ظهيرهم',d:'الخصم رفع الظهيرين للهجوم بحثًا عن التعادل. فريقك استرجع الكورة قرب منطقته. فين أخطر مساحة متاحة؟',
+   o:['تمريرة قصيرة للدفاع للحفاظ على الكورة','كورة مبكرة في المساحة ورا الظهير المتقدم — جناحك هيلاقي مساحة مفتوحة','شوتها عشوائي للأمام','ارجع بيها للحارس'],
+   x:'لما الظهيرين بيطلعوا، الفريق المتأخر بيسيب أخطر مساحة في الملعب: وراهم. الكورة المبكرة هناك بتحوّل الاسترجاع لهجمة 2 ضد 2. التمرير القصير آمن لكنه بيدي الخصم وقت ينظم ضغطه تاني. الفرق الكبيرة بتنهي الماتشات بكورة واحدة في المساحة اللي الخصم سابها وهو بيهاجم.'},
+ en:{t:'1-0 up in the 88th minute — the space behind their fullback',d:'The opponent pushed both fullbacks up chasing an equalizer. Your team recovered the ball near your own box. Where is the most dangerous space?',
+   o:['A short pass to the defence to keep the ball','An early ball into the space behind their advanced fullback — your winger gets open grass','Hoof it forward randomly','Pass it back to the goalkeeper'],
+   x:'When both fullbacks push up, the chasing team leaves the most dangerous space on the pitch: behind them. An early ball there turns a recovery into a 2v2. The short pass is safe but gives them time to re-organize. Big teams kill matches with one ball into the space the opponent vacated while attacking.'},
+ a:1,
+ red:[[6,34],[14,26],[14,42],[20,34],[30,10],[36,40]],blue:[[30,22],[30,46],[44,28],[44,40],[58,8],[58,60],[74,34]],ball:[20,34],arrow:[22,32,72,12]
+},
+{
+ ar:{t:'متأخر 0-1 في الدقيقة 85 — محتاج جون',d:'فريقك بيدوّر الكورة قدام بلوك منخفض من غير خطورة. عايز تغيّر الإيقاع. أنهي تحوّل منطقي؟',
+   o:['تستمر في نفس التدوير البطيء','ترمي كل الفريق قدام وتسيب الملعب فاضي ورا','تزوّد الأعداد جوه المنطقة + عرضيات مبكرة وكرات مباشرة للمهاجم مع حماية دفاعية ورا','تلعب على المرتدات بس'],
+   x:'المطاردة مش فوضى، دي مخاطرة محسوبة: أعداد أكتر في المنطقة + عرضيات مبكرة + كرات مباشرة بترفع احتمالية الجون، مع مدافع أو اتنين ورا كحماية. اللي بيرمي الكل قدام من غير تنظيم بياخد جون مرتدة وبيخسر بدل ما يتعادل. المبدأ: مخاطر أكبر لكن بتوازن مدروس.'},
+ en:{t:'0-1 down in the 85th — you need a goal',d:'Your side is circulating in front of a low block with no penetration. You need to change the rhythm. Which shift makes sense?',
+   o:['Keep the same slow circulation','Throw everyone forward and leave nothing behind','Add numbers in the box with early crosses and direct balls to the striker, while keeping cover behind','Play only on the counter'],
+   x:'Chasing a goal is not chaos, it is calculated risk: more bodies in the box plus early crosses and direct balls raise goal probability, with one or two defenders staying back as cover. Throwing everyone forward without structure concedes a counter and loses the match instead of drawing it. The principle: bigger risks, but with studied balance.'},
+ a:2,
+ red:[[46,34],[60,10],[60,58],[66,26],[66,42],[74,34],[80,28],[80,40]],blue:[[64,16],[64,32],[64,48],[72,22],[72,38],[72,52],[80,28],[80,40],[88,34]],ball:[60,10],arrow:[62,10,78,30]
+},
+{
+ ar:{t:'ضربة مرمى وضغط مهاجمين اتنين',d:'الخصم بيضغط بمهاجمين على قلبي الدفاع في ضربة المرمى. أنهي حل أذكى للخروج بالكورة؟',
+   o:['استدراج الخط الأول بثبات، وبعدين الكورة للمحور الحر (6) بين خطيهم أو لمساحة الظهير','تلعبها لقلب الدفاع على طول مهما كان','كرات طويلة عشوائية كل مرة','الحارس يمسكها لحد ما يتحشر'],
+   x:'ضغط مهاجمين اتنين بيستهلك لاعيبة من وسط الخصم، يعني فيه مساحة حرة في مكان تاني. الخروج المنظم: ثبات على الكورة لاستدراج الخط الأول، وبعدين كسره للمحور الحر أو الظهير. كده ضغطهم بيتحول من قوة لنقطة ضعف: كل لاعب بيضغط ساب مكان وراه.'},
+ en:{t:'Goal kick against two pressing strikers',d:'The opponent presses with two strikers onto your centre-backs at the goal kick. What is the smartest way out?',
+   o:['Bait the first line with patience, then find the free number 6 between their lines or the fullback zone','Play it straight to a centre-back no matter what','Random long balls every time','The keeper holds it until he gets trapped'],
+   x:'Two pressing strikers drain the opponent\'s midfield, which means free space exists elsewhere. The structured exit: patience to bait the first line, then break it to the free pivot or the fullback. That turns their press from a strength into a weakness: every player who presses has left a space behind.'},
+ a:0,
+ red:[[8,34],[16,22],[16,46],[24,4],[24,64],[30,34]],blue:[[12,28],[12,40],[34,26],[34,42],[46,20],[46,48]],ball:[8,34],arrow:[10,32,28,34]
+},
+{
+ ar:{t:'الظهير المقلوب — يدخل جوه امتى؟',d:'جناحك ماسك الخط وفاتح الملعب بعرضه. الظهير وراه عنده اختيار: يدخل جوه الملعب ولا يطلع على الخط؟',
+   o:['يطلع أوفرلاب على الخط دايمًا','يدخل جوه حتى لو الجناح داخل برضه','يفضل مكانه من غير حركة خالص','يدخل جوه الملعب يعمل زيادة عددية في الوسط — لأن الجناح ماسك العرض لوحده'],
+   x:'فكرة الظهير المقلوب إنه ياخد المساحة اللي الجناح سابها. جناح ماسك الخط = الممر الداخلي فاضي، فدخول الظهير بيدي زيادة 3 ضد 2 في الوسط وخيارات تمرير أكتر. لكن لو الجناح دخل جوه برضه، الاتنين هيتكدسوا في نفس المساحة والهجمة هتموت. القاعدة: لاعب في الممر ولاعب على الخط، دايمًا.'},
+ en:{t:'Inverted fullback — when to step inside',d:'Your winger is holding the touchline and stretching the pitch. Should the fullback behind him step inside or overlap outside?',
+   o:['Always overlap outside','Step inside even when the winger is inside too','Stay put with no movement at all','Step inside to create a midfield overload — because the winger is holding the width alone'],
+   x:'The inverted fullback\'s idea is to use the space the winger vacates. A winger on the line means the inside channel is free, so stepping in creates a 3v2 in midfield with more passing options. But if the winger also comes inside, both stack into the same space and the attack dies. The rule: one in the channel, one on the line, always.'},
+ a:3,
+ red:[[28,24],[28,44],[36,10],[44,34],[56,4],[56,34],[64,34]],blue:[[54,26],[54,42],[70,12],[70,28],[70,44],[70,60]],ball:[44,34],arrow:[36,10,48,18]
+},
+{
+ ar:{t:'نصف المساحة — أنهي ممر بيكسر الدفاعات؟',d:'مهاجمك بيتحرك في الممر بين قلب الدفاع والظهير. ليه ده أخطر ممر في الكورة الحديثة؟',
+   o:['مش أخطر، نفس قيمة أي ممر','لأنه بيخلق معضلة: قلب الدفاع لو طلع ليه يسيب النص، والظهير لو دخل ليه يسيب الجناح — ومنه زاوية تسديد وعرضية أحسن من على الخط','عشان الحكم مش بيشوفه كويس','عشان أسهل مكان تتسلل فيه'],
+   x:'نصف المساحة بين قلب الدفاع والظهير بيجبر المدافعين على قرارات خاسرة: أي حد يقفل الممر بيفتح مكان تاني. منه اللاعب بيشوف الملعب كله بجسم مفتوح، وزاوية التسديد أوسع، والتوغل والعرضية أسهل. دي بروين وصلاح بيبنوا لعبهم عليها، والفرق الحديثة بتخطط استحواذها حوالين شغل نصوص المساحة.'},
+ en:{t:'The half-space — which lane breaks defences?',d:'Your attacker is moving in the lane between the centre-back and the fullback. Why is this the most dangerous lane in modern football?',
+   o:['It is not, same value as any lane','It creates a dilemma: if the centre-back steps out he leaves the middle, if the fullback tucks in he frees the winger — and it offers a better shooting and crossing angle than the touchline','Because the referee sees it less well','Because it is the easiest place to be offside'],
+   x:'The half-space between centre-back and fullback forces defenders into losing decisions: whoever closes it opens somewhere else. From there the player sees the whole pitch with an open body, the shooting angle is wider, and runs and crosses come easier. De Bruyne and Salah build their games on it, and modern teams plan possession around the half-spaces.'},
+ a:1,
+ red:[[40,34],[50,20],[50,48],[60,34],[72,18],[74,50]],blue:[[68,10],[68,26],[68,42],[68,58],[58,30],[58,40],[90,34]],ball:[50,34],arrow:[52,33,70,19]
+},
+{
+ ar:{t:'الدفاع عن الكورنر — راجل ولا منطقة؟',d:'فريقك بيدافع عن كورنر ضد فريق قوي في الكرات الثابتة. أنهي نظام مدروس؟',
+   o:['رقابة راجل لراجل بس','الكل يقف على خط المرمى','مختلط: رقابة منطقة على النقاط الحرجة (القائم القريب ونقطة الجزاء) + رقابة شخصية على أخطر قافزين','سيبهم يلعبوها قصيرة من غير ضغط'],
+   x:'الراجل لراجل الصرف بينكسر بالحواجز والتقاطعات، والمنطقة الصرفة بتسيب أخطر قافز يتحرك بحرية. النظام المختلط بياخد أحسن الاتنين: مناطق محمية في أخطر أماكن نزول الكورة، ورقابة شخصية على المهددين الحقيقيين. والقاعدة الذهبية: الكورة الأولى تتكسب، والتانية تتدافع بشراسة — معظم أهداف الكورنرات بتيجي من الكورة التانية.'},
+ en:{t:'Defending a corner — man or zone?',d:'Your team is defending a corner against a strong set-piece side. Which system is the studied choice?',
+   o:['Pure man-marking only','Everyone stands on the goal line','Mixed: zonal cover on the critical spots (near post, penalty spot) plus man-marking on their best jumpers','Let them play it short with no pressure'],
+   x:'Pure man-marking breaks against screens and blocks, and pure zonal lets their best jumper attack the ball freely. The mixed system takes the best of both: zones protected at the dangerous drop points and man-marking on the real threats. And the golden rule: win the first ball, defend the second fiercely — most corner goals come from second balls.'},
+ a:2,
+ red:[[78,26],[80,34],[78,44],[81,21],[81,43],[74,52],[92,34]],blue:[[100,6],[80,20],[80,30],[80,42],[84,28],[88,34]],ball:[100,6],arrow:[98,8,80,26]
+},
+{
+ ar:{t:'خسرت الكورة والمرتدة خطيرة',d:'فريقك خسر الكورة في وسط الملعب والخصم عنده جناحين سريعين. أول تصرفين صح؟',
+   o:['أقرب لاعب يضغط على حامل الكورة يبطّئه، والباقي يجروا ناحية المرمى يقفلوا المساحات','الكل يجري يضغط على الكورة في نفس الوقت','الكل يقف مكانه','أي حد يعمل تدخل انتحاري فورًا'],
+   x:'لحظة خسارة الكورة أخطر لحظة في الماتش. القاعدة: أقرب لاعب بيضغط الكورة عشان يكسب ثواني، والباقي بيعملوا جري رجوع ناحية المرمى يقفلوا الممرات. الضغط الجماعي بيسيب كل المساحات مفتوحة لو انكسر، والتدخل الانتحاري لو فشل بيخرج المدافع من اللعب خالص. الهدف: تأخير المرتدة 3-4 ثواني بس — الوقت بيرجّع فريقك.'},
+ en:{t:'You just lost it — their counter is dangerous',d:'Your team lost the ball in midfield against rapid wingers. What are the first two correct actions?',
+   o:['The nearest player presses the ball carrier to slow him, everyone else sprints goal-side to close space','Everyone rushes to press the ball at the same time','Everyone stands still','Anyone makes an immediate do-or-die tackle'],
+   x:'The moment of losing the ball is the most dangerous in a match. The rule: the nearest player presses the ball to buy seconds while everyone else makes recovery runs goal-side to close the lanes. A group press leaves every space open if beaten, and a failed do-or-die tackle removes a defender from the play. The goal: delay the counter just 3-4 seconds — time brings your team back.'},
+ a:0,
+ red:[[48,28],[48,42],[56,34],[40,20],[40,50],[34,34],[8,34]],blue:[[52,34],[60,12],[60,56],[44,24],[44,44]],ball:[52,34],arrow:[50,28,36,26]
+},
+{
+ ar:{t:'تكديس جهة عشان تعزل التانية',d:'فريقك مجمّع اللعب على اليمين والخصم منجذب هناك. جناحك الشمال لوحده مع الظهير. أنهي كورة؟',
+   o:['استمر في اللعب في الجهة المزدحمة','حوّلة سريعة للجناح المعزول — واحد ضد واحد في مساحة كبيرة','ارميها طويلة في النص','ارجع بالكورة للدفاع'],
+   x:'ده مبدأ التحميل عشان العزل: بتكدس جهة عشان تجذب البلوك، والتحويلة السريعة بتدي جناحك واحد ضد واحد مع مساحة يجري فيها. التحويلة لازم تكون سريعة ومسطحة — كورة عالية بطيئة بتدي الدفاع وقت يتحرك. مبابي وفينيسيوس بيعيشوا على التحويلات دي. الاستمرار في الجهة المزدحمة = ضياع الكورة في الزحمة.'},
+ en:{t:'Overload one side to isolate the other',d:'Your team has drawn the play right and the opponent has shifted across. Your left winger is alone with their fullback. Which ball?',
+   o:['Keep playing into the crowded side','A quick switch to the isolated winger — one against one in big space','Hoof it long through the middle','Recycle back to the defence'],
+   x:'This is the overload-to-isolate principle: stack one side to pull the block across, and a quick switch gives your winger a 1v1 with room to run. The switch must be fast and flat — a slow floated ball gives the defence time to shift. Mbappé and Vinícius live off these switches. Keep playing into the crowd and you lose it in traffic.'},
+ a:1,
+ red:[[40,44],[48,48],[52,56],[56,40],[60,50],[58,10],[46,34]],blue:[[50,42],[56,46],[62,42],[48,56],[68,26],[68,40],[68,54],[66,12]],ball:[52,50],arrow:[52,48,57,12]
+},
+{
+ ar:{t:'صانع ألعابهم بين الخطوط بيكسرك',d:'رقم 10 بتاع الخصم بيستلم بين خطوطك بحرية وبيصنع خطورة كل هجمة. إيه التعديل الدفاعي؟',
+   o:['سيبه يلعب وركز على التسديدة بس','خلّي المهاجمين يراقبوه','ارفع الخط الدفاعي بس','قلب دفاع يطلع يضايقه أول ما يستلم، والارتكاز ينزل يسد مكانه — مع قفل خط التمرير ليه قبل الاستلام'],
+   x:'لاعب حر بين الخطوط أخطر سيناريو دفاعي. الحل مزدوج: قبل الاستلام، قطع خط التمرير ليه بظل تغطية من الارتكاز. عند الاستلام، أقرب قلب دفاع يطلع يضايقه فورًا والارتكاز ينزل يسد الفراغ. كده بيتحول من صانع لعب حر للاعب مضغوط وظهره للمرمى. تركه حرًا = كل هجمة خطيرة.'},
+ en:{t:'Their number 10 between the lines is killing you',d:'The opponent\'s playmaker is receiving freely between your lines and creating danger every attack. What is the defensive adjustment?',
+   o:['Leave him and just defend the shot','Have the strikers mark him','Just push the line higher','A centre-back steps out to harass him the moment he receives, the pivot drops to cover — while someone screens the passing lane before he gets it'],
+   x:'A free player between the lines is the most dangerous defensive scenario. The answer is double: before he receives, screen the passing lane with a cover shadow from the pivot. When he receives, the nearest centre-back steps out instantly to harass him while the pivot drops to cover. That turns a free creator into a pressed player with his back to goal. Leave him free and every attack is dangerous.'},
+ a:3,
+ red:[[10,34],[26,26],[26,42],[44,22],[44,46],[44,34]],blue:[[52,34],[36,34],[60,20],[60,48],[44,10],[64,34]],ball:[52,34],arrow:[28,28,36,33]
+},
+{
+ ar:{t:'قلب دفاع بطيء ضد جناح صاروخ',d:'قلب دفاعك بطيء والخصم بيلعب كرات ورا الدفاع لجناح سريع جدًا. إيه التعديل؟',
+   o:['ارفع الخط أكتر عشان تضغطهم','غيّر قلب الدفاع بأي لاعب تاني','انزل بالخط كام متر — دافع عن المساحة مش الراجل، وخلّي كراتهم الطويلة تقصر عليهم','سيب الجناح ينطلق وراهم'],
+   x:'لما المساحة ورا خطك هي سلاح الخصم، بتقلل المساحة مش بتحارب السرعة بالسرعة. خط أعمق كام متر بيخلي الكرات الطويلة تروح للحارس أو تقصر عليهم. دافع عن المساحة: المساحة مش بتركض. خط عالي مع مدافع بطيء ضد جناح سريع انتحار تكتيكي — الكورة أسرع من أي لاعب.'},
+ en:{t:'Slow centre-back against a rocket winger',d:'Your centre-back is slow and the opponent keeps playing balls in behind to a very fast winger. What is the adjustment?',
+   o:['Push the line even higher to press them','Swap the centre-back for anyone else','Drop the line a few metres — defend the space not the man, and let their long balls fall short','Let the winger run in behind them'],
+   x:'When the space behind your line is the opponent\'s weapon, you shrink the space rather than fighting speed with speed. A line a few metres deeper makes long balls run through to the keeper or fall short. Defend the space: space does not sprint. A high line with a slow defender against a fast winger is tactical suicide — the ball is faster than any player.'},
+ a:2,
+ red:[[8,34],[40,24],[40,44],[46,34],[52,50],[34,20]],blue:[[60,34],[50,14],[56,54],[44,34],[66,40]],ball:[60,34],arrow:[40,26,32,26]
+},
+{
+ ar:{t:'سجلت للتو — الدقايق اللي بعد الجون',d:'فريقك سجل جون والخصم بيلعب ضربة البداية منهار معنويًا. فين الفرصة التكتيكية؟',
+   o:['اضغط فورًا بقوة — الفريق اللي مستقبل الجون مشتت ذهنيًا في الدقايق دي، ودي أسهل لحظة تكسب فيها الكورة عالي','ارجع ورا واستنى الماتش يعدي','اعمل تبديلات دفاعية فورًا','مفيش فرق، العب عادي'],
+   x:'أشهر قاعدة في الكورة الحديثة: الفريق أخطر ما يكون لما يستقبل جون مش لما يسجل. بعد الجون التركيز بينزل والتنظيم بيتهز لثواني. ليفربول كلوب وسيتي جوارديولا بيضغطوا فورًا بعد الجون لأن نسبة استرجاع الكورة في أعلى نقطة. دي لحظة الجون التاني اللي بيقتل الماتش.'},
+ en:{t:'You just scored — the minutes after',d:'Your team just scored and the opponent restarts play emotionally shaken. Where is the tactical opportunity?',
+   o:['Press hard immediately — the team that conceded is mentally scattered in these minutes, the easiest moment to win the ball high','Drop deep and calmly see out the game','Make defensive substitutions at once','No difference, play normally'],
+   x:'The most famous rule in modern football: a team is most vulnerable right after conceding, not after scoring. Concentration dips and structure wobbles for seconds. Klopp\'s Liverpool and Guardiola\'s City press immediately after a goal because ball-recovery probability peaks. This is the window for the second goal that kills the match.'},
+ a:0,
+ red:[[46,32],[46,38],[42,24],[42,44],[36,34],[56,20]],blue:[[52,32],[52,36],[48,26],[48,44],[40,34],[30,20],[30,48]],ball:[52,34],arrow:[46,32,50,33]
+},
+{
+ ar:{t:'بلوك منخفض برا ملعبك — شغلانة المهاجم الوحيد',d:'فريقك بيدافع ببلوك منخفض 5-4-1 برا ملعبه. المهاجم الوحيد قدام الكورة. إيه شغله الأساسي؟',
+   o:['يرجع يدافع جنب المدافعين','جري مقوّس يقسم الملعب نصين — يجبر البناء على جهة واحدة ويفضل جاهز للمرتدة','يقف ثابت في النص من غير حركة','يضغط على الحارس بس كل مرة'],
+   x:'المهاجم الوحيد في البلوك المنخفض مش مدافع ولا متفرج: هو أول موجّه للعب. الجري المقوّس بيغطي خط تمرير لقلب دفاع ويجبر الكورة تروح جهة واحدة، والفريق كله بيتحرك وراها. وهو كمان محطة المرتدة: أول ما الكورة تتسترجع بيلاقي المساحات. شغلانته مزدوجة: موجّه دفاعي وقنبلة هجومية.'},
+ en:{t:'Low block away — the lone striker\'s job',d:'Your team defends in a 5-4-1 low block away from home. The lone striker is ahead of the ball. What is his main job?',
+   o:['Drop back and defend next to the centre-backs','Curved pressing runs that split the pitch in half — force their build-up one way and stay ready for the counter','Stand still centrally with no movement','Only press the goalkeeper every time'],
+   x:'The lone striker in a low block is neither a defender nor a spectator: he is the play\'s first director. The curved run covers a passing lane to one centre-back and forces the ball one way, and the whole team shifts behind it. He is also the counter-attacking outlet: the moment the ball is won he finds the space. His job is double: defensive director and attacking outlet.'},
+ a:1,
+ red:[[18,12],[18,26],[18,40],[18,54],[20,64],[32,16],[32,32],[32,44],[32,58],[48,34]],blue:[[60,26],[60,44],[50,34],[70,20],[70,48],[80,34]],ball:[60,26],arrow:[46,34,56,28]
+},
 ];
