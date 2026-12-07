@@ -100,7 +100,7 @@ function roomUi(){
  bt.classList.toggle('hidden',!isHost);
  bt.textContent=D.board.length<2?T('need'):T('start');bt.disabled=D.board.length<2;
  $('pr-wait').textContent=isHost?'':T('wait_host');
- const meta=[T('c_'+D.cat),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' ?'].filter(Boolean).join(' · ');
+ const meta=[T('c_'+D.cat),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' سؤال'].filter(Boolean).join(' · ');
  $('pr-meta').textContent=meta;
 }
 function itemOf(id){const n=parseInt(id.slice(1),10);if(id[0]==='t')return {type:'t',s:TACTICAL[n]};return {type:'q',q:QUIZ[n]};}
