@@ -15,7 +15,7 @@ ar:{
  beta_note:'نسخة تجريبية أولى (MVP) — النقاط والترتيب بيتسجلوا على جهازك. الحسابات والترتيب العام جايين قريب.',
  pick_diff:'اختار مستوى الصعوبة',d_easy:'سهل 😎',d_mid:'متوسط ⚽',d_hard:'صعب 🔥',d_expert:'خبير 🧠',
  quiz_rules:'10 أسئلة · لكل سؤال 15 ثانية · الإجابة الصح 100 نقطة + بونص سرعة لحد 50',
- why:'التفسير التكتيكي',next:'التالي',home:'الرئيسية',play_again:'العب تاني',
+ why:'التفسير التكتيكي',ans_explain:'ليه؟',src_label:'المصدر',next:'التالي',home:'الرئيسية',play_again:'العب تاني',
  v_local:'على نفس الموبايل',v_local_sub:'لاعبين بالدور · 3 جولات',
  v_friend:'تحدي صديق برابط',v_friend_sub:'العب وابعتله لينك بنتيجتك',
  v_friend_how:'هتلعب 10 أسئلة، وبعدها يظهرلك لينك تبعته لصاحبك. هو يلعب نفس الأسئلة ويشوف مين كسب. (النتايج على الشرف في النسخة دي)',
@@ -45,7 +45,7 @@ en:{
  beta_note:'Early MVP build — scores and leaderboard are stored on this device. Accounts and global ranking are coming soon.',
  pick_diff:'Pick a difficulty',d_easy:'Easy 😎',d_mid:'Medium ⚽',d_hard:'Hard 🔥',d_expert:'Expert 🧠',
  quiz_rules:'10 questions · 15 seconds each · correct answer = 100 pts + up to 50 speed bonus',
- why:'Tactical explanation',next:'Next',home:'Home',play_again:'Play again',
+ why:'Tactical explanation',ans_explain:'Why?',src_label:'Source',next:'Next',home:'Home',play_again:'Play again',
  v_local:'Same device',v_local_sub:'Two players taking turns · 3 rounds',
  v_friend:'Challenge a friend by link',v_friend_sub:'Play, then send them a link with your score',
  v_friend_how:'You play 10 questions, then you get a link to send your friend. They play the same questions and see who won. (Scores are on the honor system in this build)',
@@ -192,6 +192,7 @@ function renderQ(){
  document.getElementById('q-bar').style.width=(Q.i/Q.qs.length*100)+'%';
  document.getElementById('q-count').textContent=(Q.i+1)+' / '+Q.qs.length;
  document.getElementById('q-score').textContent=Q.score+' ⭐';
+ document.getElementById('q-explain').classList.add('hidden');
  document.getElementById('q-cat').textContent=catName(q.c);
  document.getElementById('q-text').textContent=q[lang].q;
  const box=document.getElementById('q-opts');box.innerHTML='';
@@ -238,7 +239,15 @@ function answerQ(idx,q){
  Q.score+=pts;
  document.getElementById('q-score').textContent=Q.score+' ⭐';
  if(pts>0){const pop=document.createElement('div');pop.className='score-pop';pop.textContent='+'+pts;document.body.appendChild(pop);setTimeout(()=>pop.remove(),950);}
- setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},900);
+ const hasE=!!q.e;
+ if(hasE){
+  document.getElementById('q-explain-title').textContent=t('ans_explain');
+  document.getElementById('q-explain-text').textContent=(lang==='en'&&q.f)?q.f:q.e;
+  const sEl=document.getElementById('q-src');
+  if(q.s){sEl.textContent='📚 '+t('src_label')+': '+q.s;sEl.style.display='';}else sEl.style.display='none';
+  document.getElementById('q-explain').classList.remove('hidden');
+ }
+ setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},hasE?3400:900);
 }
 function endQuiz(){
  clearInterval(timerInt);

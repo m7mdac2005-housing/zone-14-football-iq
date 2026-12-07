@@ -212,3 +212,4 @@ label{font-weight:800;font-size:14px;color:var(--muted)}
 
 @media (max-width:380px){.game-title{font-size:30px}.q-text{font-size:18px}.menu-grid{gap:10px}}
 @media (min-width:541px){.menu-card:hover{transform:translateY(-4px)}}
+.q-src{margin-top:10px;font-size:11.5px;color:var(--muted);font-weight:800}
