@@ -4,11 +4,11 @@
 const Z=window.__z14,ZT=window.__z14t;
 const S=function(){return window.__z14s;};
 const TX={
- ar:{title:'ماتش أونلاين',sub:'غرفة بكود، ضد صاحبك على موبايله',create:'اعمل غرفة جديدة',or:'أو ادخل بكود صاحبك',join:'ادخل الغرفة',
+ ar:{title:'ماتش أونلاين',sub:'غرفة بكود، ضد صاحبك على موبايله',create:'اعمل غرفة جديدة',bot:'العب ضد بوت',guest:'ضيف',or:'أو ادخل بكود صاحبك',join:'ادخل الغرفة',
   login:'لازم حساب (اسم + PIN) عشان تلعب أونلاين.',gologin:'سجّل دخول',wait:'ابعت الكود لصاحبك',waits:'مستني صاحبك يدخل...',share:'شارك اللينك',
   ready:'استعد',start:'الماتش هيبدأ',you:'أنت',opp:'الخصم',ans:'جاوبت.. مستني الخصم',opp_ans:'الخصم جاوب',wrong_code:'الكود غلط أو الغرفة مش موجودة',taken:'الغرفة فيها لاعبين',own:'دي غرفتك',
   err:'مشكلة في الاتصال، جرب تاني',win:'كسبت!',lose:'خسرت',draw:'تعادل',q:'سؤال',tact:'تكتيك',times:'خلص الوقت',xp:'XP',correct_l:'صح',final:'النتيجة',again:'ماتش جديد',left:'الخصم سابك'},
- en:{title:'Online Match',sub:'Private room with a code, play a friend on their phone',create:'Create a room',or:"Or enter your friend's code",join:'Join room',
+ en:{title:'Online Match',sub:'Private room with a code, play a friend on their phone',create:'Create a room',bot:'Play vs bot',guest:'Guest',or:"Or enter your friend's code",join:'Join room',
   login:'You need an account (name + PIN) to play online.',gologin:'Sign in',wait:'Send this code to your friend',waits:'Waiting for your friend to join...',share:'Share link',
   ready:'Get ready',start:'Match starts in',you:'You',opp:'Opponent',ans:'Answered.. waiting for opponent',opp_ans:'Opponent answered',wrong_code:'Wrong code or room not found',taken:'Room is full',own:'This is your room',
   err:'Connection problem, try again',win:'You won!',lose:'You lost',draw:'Draw',q:'Question',tact:'Tactics',times:"Time's up",xp:'XP',correct_l:'correct',final:'Score',again:'New match',left:'Opponent left'}
@@ -16,6 +16,18 @@ const TX={
 function T(k){const l=Z.getLang();return (TX[l]&&TX[l][k])||TX.en[k]||k;}
 function $(id){return document.getElementById(id);}
 function acct(){return S()&&S().acct();}
+async function ensureAcct(){
+ if(acct())return true;
+ // no account: make a guest account silently so a friend can join straight from the link
+ try{
+  let g=JSON.parse(localStorage.getItem('z14iq_guest')||'null');
+  if(!g){g={u:T('guest')+Math.floor(1000+Math.random()*9000),p:String(Math.floor(100000+Math.random()*900000))};localStorage.setItem('z14iq_guest',JSON.stringify(g));}
+  let r=await S().login(g.u,g.p);
+  if(!r.ok)r=await S().signup(g.u,g.p);
+  if(!r.ok&&r.err==='taken'){g.u=T('guest')+Math.floor(10000+Math.random()*90000);localStorage.setItem('z14iq_guest',JSON.stringify(g));r=await S().signup(g.u,g.p);}
+  return !!r.ok;
+ }catch(e){return false;}
+}
 let code=null,poll=null,offset=0,D=null,rendered=-1,lastReveal=-1,timerRaf=null,inflight=false;
 const TQ=15;
 
@@ -23,14 +35,25 @@ function setLobbyText(){
  $('d-title').textContent=T('title');$('d-create').textContent=T('create');$('d-or').textContent=T('or');
  $('d-join').textContent=T('join');$('d-login-t').textContent=T('login');$('d-gologin').textContent=T('gologin');
  $('d-wait-t').textContent=T('wait');$('d-wait-s').textContent=T('waits');$('d-share').textContent=T('share');
- const a=$('v-online-t'),b=$('v-online-s');if(a)a.textContent=T('title');if(b)b.textContent=T('sub');
+ $('d-bot').textContent=T('bot');const a=$('v-online-t'),b=$('v-online-s');if(a)a.textContent=T('title');if(b)b.textContent=T('sub');
 }
-function openLobby(autoCode){
+async function openLobby(autoCode,mode){
  stop();setLobbyText();
+ Z.show('duel');
+ const auto=!!(autoCode||mode);
+ if(auto&&!acct()){await ensureAcct();}
  const ok=!!acct();
  $('d-login').classList.toggle('hidden',ok);$('d-menu').classList.toggle('hidden',!ok);$('d-wait').classList.add('hidden');
- Z.show('duel');
- if(ok&&autoCode){$('d-code').value=autoCode;joinRoom(autoCode);}
+ if(!ok)return;
+ if(autoCode)joinRoom(autoCode);
+ else if(mode==='create')createRoom();
+ else if(mode==='bot')botRoom();
+}
+async function botRoom(){
+ const a=acct();if(!a)return;
+ const r=await rpc('create_bot_duel',{p_player:a.id});
+ if(r.error||!r.data){Z.toast(T('err'));return;}
+ code=r.data;startPoll();
 }
 function stop(){clearTimeout(poll);poll=null;cancelAnimationFrame(timerRaf);code=null;D=null;rendered=-1;lastReveal=-1;}
 async function rpc(n,a){
@@ -57,7 +80,8 @@ async function joinRoom(c){
  $('d-join').disabled=false;
  if(r.error){Z.toast(T('err'));return;}
  if(r.data==='ok'){code=c;startPoll();return;}
- Z.toast(r.data==='taken'?T('taken'):r.data==='own'?T('own'):T('wrong_code'));
+ if(r.data==='own'){code=c;showWait();startPoll();return;}
+ Z.toast(r.data==='taken'?T('taken'):T('wrong_code'));
 }
 function startPoll(){clearTimeout(poll);tick();}
 async function tick(){
@@ -206,6 +230,7 @@ document.addEventListener('click',function(e){
  if(id==='v-online')openLobby();
  else if(id==='d-back'){stop();Z.show('versus');}
  else if(id==='d-create')createRoom();
+ else if(id==='d-bot')botRoom();
  else if(id==='d-join')joinRoom($('d-code').value);
  else if(id==='d-gologin'){Z.show('profile');}
  else if(id==='d-share'){
@@ -214,10 +239,16 @@ document.addEventListener('click',function(e){
   else{try{navigator.clipboard.writeText(txt);}catch(x){}Z.toast(Z.t('copied'));}
  }
 });
+document.addEventListener('click',function(e){
+ const b=e.target&&e.target.closest&&e.target.closest('#v-friend');
+ if(b){e.stopImmediatePropagation();e.preventDefault();openLobby(null,'create');}
+},true);
 // deep link ?room=CODE
 try{
  const m=location.search.match(/[?&]room=([A-Za-z0-9]{4,6})/);
  if(m){setTimeout(function(){openLobby(m[1].toUpperCase());},900);}
+ const bm=location.search.match(/[?&]bot=1/);
+ if(bm&&!m){setTimeout(function(){openLobby(null,'bot');},900);}
 }catch(e){}
 window.__z14d={open:openLobby,state:function(){return D;}};
 })();
