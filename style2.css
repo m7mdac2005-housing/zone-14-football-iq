@@ -207,3 +207,9 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 .menu-card .mc-title{max-width:78%!important;line-height:1.2!important;font-size:14px!important}
 .menu-card .mc-sub{max-width:72%!important}
 .menu-card[data-go=daily] .mc-title,.menu-card[data-go=daily] .mc-sub{max-width:60%!important}
+/* v35 */
+.menu-card[data-go=daily]{background-image:url(img/c_daily2_ai.webp)!important;background-size:cover!important;background-position:center!important;padding-left:46%!important;padding-right:12px!important}
+.menu-card[data-go=daily]::before,.menu-card[data-go=daily]::after{opacity:.15!important}
+.menu-card .mc-title{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:13.5px!important;max-width:100%!important}
+.menu-card .mc-sub{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block!important;font-size:10.5px!important;max-width:100%!important}
+.menu-card[data-go=daily] .mc-title,.menu-card[data-go=daily] .mc-sub{max-width:100%!important}
