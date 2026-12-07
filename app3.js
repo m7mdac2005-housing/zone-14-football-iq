@@ -189,7 +189,7 @@ function renderGlobalBoard(rows,me){
   const d=document.createElement('div');
   d.className='board-row'+((r.username===me&&me)?' me':'');
   const nm=String(r.username||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
-  d.innerHTML='<span class="board-rank">'+(i+1)+'</span><span class="board-name">'+nm+'<small>Lv '+r.level+' · '+(r.wins||0)+'W</small></span><span class="board-score">'+r.xp+'</span>';
+  d.innerHTML='<span class="board-rank">'+(i+1)+'</span><span class="board-name">'+nm+'<small>Lv '+r.level+' · '+(r.wins||0)+'W · '+r.xp+' XP</small></span><span class="board-score">'+(r.rating||1000)+'</span>';
   box.appendChild(d);
  });
 }

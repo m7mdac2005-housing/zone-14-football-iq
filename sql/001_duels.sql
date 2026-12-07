@@ -38,6 +38,17 @@ begin
         total_answers=total_answers+jsonb_array_length(s->'qids'),
         wins=wins+(case when sg>sh then 1 else 0 end), losses=losses+(case when sg<sh then 1 else 0 end),
         draws=draws+(case when sh=sg then 1 else 0 end), last_seen=now() where id=m.guest;
+      declare rh int; rg int; eh numeric; kh int; kg int; dh int; dg int; scr numeric; gh2 int; gg2 int; begin
+        select rating, wins+losses+draws into rh, gh2 from players where id=m.host;
+        select rating, wins+losses+draws into rg, gg2 from players where id=m.guest;
+        eh := 1/(1+power(10,(rg-rh)/400.0));
+        scr := case when sh>sg then 1 when sh=sg then 0.5 else 0 end;
+        kh := case when gh2<20 then 32 else 20 end; kg := case when gg2<20 then 32 else 20 end;
+        dh := round(kh*(scr-eh))::int; dg := round(kg*((1-scr)-(1-eh)))::int;
+        update players set rating=greatest(100,rating+dh), rating_peak=greatest(rating_peak,rating+dh) where id=m.host;
+        update players set rating=greatest(100,rating+dg), rating_peak=greatest(rating_peak,rating+dg) where id=m.guest;
+        s := s || jsonb_build_object('dh',dh,'dg',dg);
+      end;
       exit;
     end if;
     s := jsonb_set(s,'{cur}',to_jsonb(cur));
@@ -130,7 +141,7 @@ begin
                                        'reveal',s->'ans'->cur::text);
     end if;
   end if;
-  if m.status='done' then out := out || jsonb_build_object('xh',s->'xh','xg',s->'xg'); end if;
+  if m.status='done' then out := out || jsonb_build_object('xh',s->'xh','xg',s->'xg','dh',s->'dh','dg',s->'dg'); end if;
   return out;
 end $$;
 

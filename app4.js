@@ -39,12 +39,13 @@ async function syncResult(mode,ans){
   if(!r.error&&typeof r.data==='number'&&r.data>0){
    acct.xp=(acct.xp||0)+r.data;acct.level=1+Math.floor(acct.xp/100);saveAcct();
    toast2('☁️ +'+r.data+' XP · '+tt('xp_synced'));
+   try{const q=await sb.from('players').select('rating').eq('id',acct.id).single();if(q.data){acct.rating=q.data.rating;saveAcct();}}catch(e){}
   }
  }catch(e){}
 }
 async function leaderboard(){
  if(!sb)return null;
- const r=await sb.from('players').select('username,xp,level,wins').order('xp',{ascending:false}).limit(50);
+ const r=await sb.from('players').select('username,xp,level,wins,rating').gt('total_answers',0).order('rating',{ascending:false}).limit(50);
  if(r.error)return null;
  return {rows:r.data,me:acct?acct.username:null};
 }
@@ -75,7 +76,7 @@ function renderAcct(){
   out.classList.add('hidden');inn.classList.remove('hidden');
   const nm=document.getElementById('acct-name');if(nm)nm.textContent=acct.username;
   const st=document.getElementById('acct-stats');
-  if(st)st.textContent='Lv '+acct.level+' · '+acct.xp+' XP · ☁️';
+  if(st)st.textContent='Lv '+acct.level+' · '+acct.xp+' XP · '+(acct.rating||1000)+' IQ ☁️';
  }else{
   out.classList.remove('hidden');inn.classList.add('hidden');
  }

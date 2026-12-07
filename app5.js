@@ -186,14 +186,15 @@ function finish(){
  const on=me==='h'?D.ng:D.nh;
  const w=mine>theirs?1:mine<theirs?-1:0;
  const nq=D.qids.length;
- try{const a=acct();if(a){a.xp=(a.xp||0)+(xp||0);a.level=1+Math.floor(a.xp/100);localStorage.setItem('z14iq_acct',JSON.stringify(a));}}catch(e){}
+ const dr=me==='h'?D.dh:D.dg;
+ try{const a=acct();if(a){a.rating=Math.max(100,(a.rating||1000)+(dr||0));a.xp=(a.xp||0)+(xp||0);a.level=1+Math.floor(a.xp/100);localStorage.setItem('z14iq_acct',JSON.stringify(a));}}catch(e){}
  stop();
  if(w>0)Z.award('vs');
  Z.showResult({
   verdict:w>0?'win':w===0?'ok':'bad',
   title:(w>0?T('win'):w===0?T('draw'):T('lose'))+' · '+on,
   score:mine+' - '+theirs,
-  stats:[{v:mc+'/'+nq,k:T('correct_l')},{v:xp||0,k:T('xp')}],
+  stats:[{v:mc+'/'+nq,k:T('correct_l')},{v:xp||0,k:T('xp')},{v:(dr>0?'+':'')+(dr||0),k:'IQ'}],
   detail:'',xp:'+'+(xp||0)+' XP',
   again:function(){openLobby();}
  });
