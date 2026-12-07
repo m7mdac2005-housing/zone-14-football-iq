@@ -39,13 +39,13 @@ function svg(d){
   const col=i%2,row=Math.floor(i/2),x=col?172:52,y=282+row*34;
   rows+='<text x="'+x+'" y="'+y+'" font-size="22" font-weight="800" fill="'+t.ink+'" font-family="Arial,sans-serif">'+s[1]+'</text><text x="'+(x+38)+'" y="'+y+'" font-size="15" font-weight="700" fill="'+t.ink+'" opacity=".78" font-family="Arial,sans-serif">'+esc(s[0])+'</text>';
  });
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" id="iqcard-svg">'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" id="iqcard-svg" direction="ltr" style="direction:ltr;unicode-bidi:isolate">'
  +'<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+t.c+'"/><stop offset=".45" stop-color="'+t.b+'"/><stop offset="1" stop-color="'+t.a+'"/></linearGradient>'
  +'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
  +'<clipPath id="cp"><path d="M40 10h220l30 30v300q0 40-40 60l-70 18q-30 8-60 0l-70-18q-40-20-40-60V40z"/></clipPath></defs>'
  +'<path d="M40 10h220l30 30v300q0 40-40 60l-70 18q-30 8-60 0l-70-18q-40-20-40-60V40z" fill="url(#cg)" stroke="'+t.c+'" stroke-width="3"/>'
  +'<g clip-path="url(#cp)"><path d="M-20 120L120 -20M30 200L220 10M80 280L300 60M140 350L320 170" stroke="#fff" stroke-opacity=".16" stroke-width="22"/><rect x="-100" y="0" width="90" height="420" fill="url(#sh)" transform="skewX(-18)"><animate attributeName="x" from="-120" to="420" dur="3.6s" repeatCount="indefinite"/></rect></g>'
- +'<text x="52" y="82" font-size="58" font-weight="900" fill="'+t.ink+'" font-family="Arial Black,Arial,sans-serif">'+d.rating+'</text>'
+ +'<text x="52" y="82" font-size="52" font-weight="900" fill="'+t.ink+'" font-family="Arial Black,Arial,sans-serif">'+d.rating+'</text>'
  +'<text x="54" y="106" font-size="18" font-weight="800" fill="'+t.ink+'" font-family="Arial,sans-serif" letter-spacing="2">IQ</text>'
  +'<text x="54" y="130" font-size="12" font-weight="800" fill="'+t.ink+'" opacity=".75" font-family="Arial,sans-serif" letter-spacing="2">'+t.name+'</text>'
  +'<g transform="translate(150 150)" fill="'+t.ink+'" opacity=".92"><circle cx="30" cy="-52" r="0"/><path d="M0 -20c26 0 46 14 54 40l-10 6c-8-18-22-26-44-26s-36 8-44 26l-10-6c8-26 28-40 54-40z" opacity=".25"/><circle cx="0" cy="-22" r="26"/><path d="M-52 78c0-36 22-58 52-58s52 22 52 58z"/></g>'
