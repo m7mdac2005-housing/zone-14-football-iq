@@ -69,12 +69,13 @@ function startTactical(opts){
  let arr=TACTICAL.slice();
  const r=Z.seededRand(opts.seed||('t'+Date.now()+Math.random()));
  for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
- T={list:arr.slice(0,opts.count||Math.min(8,arr.length)),i:0,correct:0,score:0,onDone:opts.onDone};
+ T={list:arr.slice(0,opts.count||Math.min(8,arr.length)),i:0,correct:0,score:0,onDone:opts.onDone,ans:{}};
  Z.show('tactical');renderT();
 }
 function renderT(){
  const lang=Z.getLang();
  const sc=T.list[T.i];
+ window.__z14cur='t'+TACTICAL.indexOf(sc);
  document.getElementById('t-bar').style.width=(T.i/T.list.length*100)+'%';
  document.getElementById('t-count').textContent=(T.i+1)+' / '+T.list.length;
  document.getElementById('t-score').textContent=T.score+' ⭐';
@@ -98,6 +99,7 @@ function renderT(){
 }
 function answerT(idx,sc){
  if(T.locked)return;T.locked=true;
+ T.ans['t'+TACTICAL.indexOf(sc)]=String(idx);
  const lang=Z.getLang();
  const box=document.getElementById('t-opts');
  const btns=box.querySelectorAll('.opt');
@@ -124,6 +126,7 @@ document.addEventListener('click',function(e){
   if(T.i>=T.list.length){
    Z.addXP(T.correct*15);
    Z.award('first');
+   if(window.__z14s)window.__z14s.syncResult('tactical',T.ans);
    if(T.onDone){T.onDone(T);return;}
    Z.statAdd({played:1,correct:T.correct,total:T.list.length,tact:T.correct});
    Z.showResult({verdict:T.correct>=T.list.length*0.7?'win':'ok',title:'Tactical Master',score:T.score,stats:[{v:T.correct+'/'+T.list.length,k:Z.t('correct_l')},{v:Math.round(T.correct/T.list.length*100)+'%',k:Z.t('acc_l')},{v:Z.levelOf(Z.profile.xp),k:Z.t('level')}],detail:'',xp:'+'+(T.correct*15)+' XP'});

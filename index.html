@@ -111,7 +111,7 @@
   <section id="scr-quiz" class="screen">
     <div class="quiz-top">
       <div class="q-progress"><div id="q-bar"></div></div>
-      <div class="q-meta"><span id="q-count"></span><span id="q-score"></span>
+      <div class="q-meta"><span id="q-count"></span><span id="q-score"></span><button class="flag-chip" id="q-flag" title="Report"><svg><use href="#i-flag"/></svg></button>
         <div class="timer-ring" id="q-ring"><svg width="56" height="56" viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="24" fill="none" stroke-width="5"/><circle class="ring-fg" id="q-ringfg" cx="28" cy="28" r="24" fill="none" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><div class="ring-num" id="q-timer">15</div></div>
       </div>
     </div>
@@ -127,7 +127,7 @@
   <section id="scr-tactical" class="screen">
     <div class="quiz-top">
       <div class="q-progress"><div id="t-bar"></div></div>
-      <div class="q-meta"><span id="t-count"></span><span id="t-score"></span></div>
+      <div class="q-meta"><span id="t-count"></span><span id="t-score"></span><button class="flag-chip" id="t-flag" title="Report"><svg><use href="#i-flag"/></svg></button></div>
     </div>
     <div class="pad">
       <h2 class="q-text" id="t-title"></h2>
@@ -223,6 +223,23 @@
           <div class="xp-num" id="p-nextrank"></div>
         </div>
       </div>
+      <div class="p-card acct" id="acct-box">
+        <div id="acct-out">
+          <div class="p-sec" id="acct-title">الحساب السحابي</div>
+          <input id="acct-user" maxlength="24" autocomplete="username">
+          <input id="acct-pin" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password">
+          <div class="acct-row">
+            <button class="btn btn-primary" id="acct-login">دخول</button>
+            <button class="btn btn-ghost2" id="acct-signup">حساب جديد</button>
+          </div>
+          <p class="hint" id="acct-hint"></p>
+        </div>
+        <div id="acct-in" class="hidden">
+          <div class="p-sec" id="acct-name"></div>
+          <div class="xp-num" id="acct-stats"></div>
+          <button class="btn btn-ghost2" id="acct-logout">تسجيل خروج</button>
+        </div>
+      </div>
       <div class="p-sec" data-i18n="career">مسيرتك</div>
       <div class="stat-grid">
         <div class="stat-cell"><b id="st-played">0</b><span data-i18n="st_played">ماتش</span></div>
@@ -253,6 +270,8 @@ setTimeout(function(){
 <script src="data-tactical.js?v=13"></script>
 <script src="app.js?v=13"></script>
 <script src="app2.js?v=13"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app3.js?v=13"></script>
+<script src="app4.js?v=13"></script>
 </body>
 </html>

@@ -84,6 +84,17 @@ input{font-family:inherit}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .splash-logo{animation:logoFloat 6s ease-in-out infinite}
 
+/* ---------- account + flags ---------- */
+.flag-chip{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(16,24,38,.72);border:1px solid var(--line);color:var(--muted);vertical-align:middle;margin-inline-start:6px}
+.flag-chip svg{width:14px;height:14px}
+.flag-chip:active{transform:scale(.92);color:var(--red)}
+.acct input{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--white);font-size:15px;font-family:inherit}
+.acct input:focus{outline:none;border-color:var(--gold)}
+.acct-row{display:flex;gap:9px;margin-top:4px}
+.acct-row .btn{flex:1;padding:11px 10px;font-size:14px}
+#acct-name{font-size:17px;color:var(--gold)}
+#acct-stats{margin:6px 0 12px}
+
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;
  padding:13px 22px;font-weight:800;font-size:16px;transition:transform .12s,box-shadow .2s,background .2s}

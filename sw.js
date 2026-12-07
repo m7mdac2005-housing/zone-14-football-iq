@@ -1,5 +1,5 @@
 const CACHE='z14iq-v8';
-const ASSETS=['./','index.html','style.css','app.js','app2.js','app3.js','data-quiz.js','data-tactical.js','logo.svg','manifest.json','icon-192.png','icon-512.png'];
+const ASSETS=['./','index.html','style.css','app.js','app2.js','app3.js','app4.js','data-quiz.js','data-tactical.js','logo.svg','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()).catch(()=>{}));
 });

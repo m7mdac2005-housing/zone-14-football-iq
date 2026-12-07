@@ -174,6 +174,26 @@ function startDaily(){
 
 /* ---------- boards & badges & profile ---------- */
 function renderBoard(){
+ if(window.__z14s&&window.__z14s.online()){
+  window.__z14s.leaderboard().then(function(res){
+   if(res&&res.rows&&res.rows.length){renderGlobalBoard(res.rows,res.me);}else renderLocalBoard();
+  }).catch(function(){renderLocalBoard();});
+  return;
+ }
+ renderLocalBoard();
+}
+function renderGlobalBoard(rows,me){
+ const box=document.getElementById('board-list');
+ box.innerHTML='';
+ rows.forEach(function(r,i){
+  const d=document.createElement('div');
+  d.className='board-row'+((r.username===me&&me)?' me':'');
+  const nm=String(r.username||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
+  d.innerHTML='<span class="board-rank">'+(i+1)+'</span><span class="board-name">'+nm+'<small>Lv '+r.level+' · '+(r.wins||0)+'W</small></span><span class="board-score">'+r.xp+'</span>';
+  box.appendChild(d);
+ });
+}
+function renderLocalBoard(){
  const b=Z.store.get('board',[]);
  const me=Z.profile.name;
  const box=document.getElementById('board-list');
