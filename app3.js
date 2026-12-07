@@ -49,7 +49,7 @@ function renderV(){
  }else{
   text=it.s[lang].t+' — '+it.s[lang].d;opts=it.s[lang].o.slice();correctIdx=it.s.a;
   document.getElementById('v-pitch-wrap').classList.remove('hidden');
-  ZT.drawPitch(document.getElementById('v-pitch'),{red:it.s.red,blue:it.s.blue,ball:it.s.ball});
+  ZT.drawPitch(document.getElementById('v-pitch'),{red:it.s.red,blue:it.s.blue,ball:it.s.ball,focus:it.s.focus,rnums:it.s.rnums,bnums:it.s.bnums});
  }
  document.getElementById('v-qtext').textContent=text;
  const order=opts.map((_,i)=>i);

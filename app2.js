@@ -49,6 +49,11 @@ function drawPitch(svg,sc){
   const mh=el('circle',{cx:a[0],cy:a[1],r:2.6,fill:'none',stroke:'#ffd166','stroke-width':.7,opacity:.7});
   mh.style.transition='opacity .5s';requestAnimationFrame(()=>{mh.style.opacity=.7;});
  }
+ if(sc.focus){
+  const fr=el('circle',{cx:sc.focus[0],cy:sc.focus[1],r:3.2,fill:'none',stroke:'#ffd166','stroke-width':.6,opacity:.9});
+  const fa=document.createElementNS(NS,'animate');fa.setAttribute('attributeName','r');fa.setAttribute('from','2.6');fa.setAttribute('to','4.4');fa.setAttribute('dur','1s');fa.setAttribute('repeatCount','indefinite');fr.appendChild(fa);
+  const fa2=document.createElementNS(NS,'animate');fa2.setAttribute('attributeName','opacity');fa2.setAttribute('from','.9');fa2.setAttribute('to','.2');fa2.setAttribute('dur','1s');fa2.setAttribute('repeatCount','indefinite');fr.appendChild(fa2);
+ }
  if(sc.ball){
   const b=el('circle',{cx:sc.ball[0],cy:sc.ball[1],r:1.15,fill:'#fff',stroke:'#222','stroke-width':.35});
   const halo=el('circle',{cx:sc.ball[0],cy:sc.ball[1],r:1.15,fill:'none',stroke:'#fff','stroke-width':.4,opacity:.8});
@@ -62,8 +67,9 @@ let T=null;
 function startTactical(opts){
  opts=opts||{};
  let arr=TACTICAL.slice();
- if(opts.seed){const r=Z.seededRand(opts.seed);for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}}
- T={list:arr.slice(0,opts.count||arr.length),i:0,correct:0,score:0,onDone:opts.onDone};
+ const r=Z.seededRand(opts.seed||('t'+Date.now()+Math.random()));
+ for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
+ T={list:arr.slice(0,opts.count||Math.min(8,arr.length)),i:0,correct:0,score:0,onDone:opts.onDone};
  Z.show('tactical');renderT();
 }
 function renderT(){
@@ -75,7 +81,7 @@ function renderT(){
  document.getElementById('t-title').textContent=sc[lang].t;
  document.getElementById('t-desc').textContent=sc[lang].d;
  document.getElementById('t-explain').classList.add('hidden');
- drawPitch(document.getElementById('t-pitch'),{red:sc.red,blue:sc.blue,ball:sc.ball});
+ drawPitch(document.getElementById('t-pitch'),{red:sc.red,blue:sc.blue,ball:sc.ball,focus:sc.focus,rnums:sc.rnums,bnums:sc.bnums});
  const box=document.getElementById('t-opts');box.innerHTML='';
  const opts=sc[lang].o.map((txt,idx)=>({txt,idx}));
  const r=Z.seededRand(T.i+'t'+T.list.length);for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
@@ -108,7 +114,7 @@ function answerT(idx,sc){
   if(i===sc.a){b.classList.remove('dim');b.classList.add('correct');}
   else if(i===idx){b.classList.remove('dim');b.classList.add('wrong');}
  });
- drawPitch(document.getElementById('t-pitch'),{red:sc.red,blue:sc.blue,ball:sc.ball,arrow:ok?sc.arrow:null});
+ drawPitch(document.getElementById('t-pitch'),{red:sc.red,blue:sc.blue,ball:sc.ball,arrow:ok?sc.arrow:null,focus:sc.focus,rnums:sc.rnums,bnums:sc.bnums});
  document.getElementById('t-explain-text').textContent=sc[lang].x;
  document.getElementById('t-explain').classList.remove('hidden');
 }
