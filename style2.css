@@ -252,3 +252,4 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 }
 @media (min-width:900px){.hero-card{max-width:100%}}
 @media (max-width:400px){.bnav{padding-inline:4px;gap:0}.bnav>*{flex:1 1 0;min-width:0;padding-inline:2px}.bnav>* span{font-size:10.5px;white-space:nowrap}}
+@media (max-width:400px){.bnav>*{min-width:0!important;flex:1 1 0!important;padding-inline:2px!important}.bnav>* span{font-size:10.5px!important}}
