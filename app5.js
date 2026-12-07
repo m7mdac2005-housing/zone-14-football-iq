@@ -80,6 +80,7 @@ function showWait(){
 async function joinRoom(c){
  const a=acct();if(!a)return;
  c=String(c||'').trim().toUpperCase();if(c.length<4){Z.toast(T('wrong_code'));return;}
+ if(c.length===6&&window.__z14p){window.__z14p.join(c);return;}
  $('d-join').disabled=true;
  const r=await rpc('join_duel',{p_player:a.id,p_code:c});
  $('d-join').disabled=false;
