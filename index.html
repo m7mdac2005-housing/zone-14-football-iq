@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ZONE 14 FOOTBALL IQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Splash -->
+  <section id="scr-splash" class="screen active">
+    <div class="splash-inner">
+      <div class="logo-badge">14</div>
+      <h1 class="game-title">ZONE 14<br>FOOTBALL IQ</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+      <button class="btn btn-primary big" id="btn-start" data-i18n="start"></button>
+    </div>
+  </section>
+
+  <!-- Home -->
+  <section id="scr-home" class="screen">
+    <header class="topbar">
+      <div class="brand"><span class="mini-badge">14</span> ZONE 14 IQ</div>
+      <div class="top-actions">
+        <button class="chip" id="chip-profile" title="Profile"><span id="chip-level">Lv 1</span> ⚽</button>
+        <button class="chip" id="btn-lang">EN</button>
+      </div>
+    </header>
+    <div class="home-hero">
+      <div class="hello" id="hello-name"></div>
+      <div class="streak" id="streak-line"></div>
+    </div>
+    <div class="menu-grid">
+      <button class="menu-card red" data-go="quiz-setup"><span class="mc-icon">❓</span><span class="mc-title" data-i18n="m_quiz"></span><span class="mc-sub" data-i18n="m_quiz_sub"></span></button>
+      <button class="menu-card blue" data-go="tactical"><span class="mc-icon">📋</span><span class="mc-title" data-i18n="m_tact"></span><span class="mc-sub" data-i18n="m_tact_sub"></span></button>
+      <button class="menu-card yellow" data-go="versus"><span class="mc-icon">⚔️</span><span class="mc-title" data-i18n="m_versus"></span><span class="mc-sub" data-i18n="m_versus_sub"></span></button>
+      <button class="menu-card green" data-go="daily"><span class="mc-icon">📅</span><span class="mc-title" data-i18n="m_daily"></span><span class="mc-sub" data-i18n="m_daily_sub"></span></button>
+      <button class="menu-card dark" data-go="leaderboard"><span class="mc-icon">🏆</span><span class="mc-title" data-i18n="m_board"></span><span class="mc-sub" data-i18n="m_board_sub"></span></button>
+      <button class="menu-card dark" data-go="badges"><span class="mc-icon">🎖️</span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
+    </div>
+    <p class="foot-note" data-i18n="beta_note"></p>
+  </section>
+
+  <!-- Quiz setup -->
+  <section id="scr-quiz-setup" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="m_quiz"></h2></header>
+    <div class="pad">
+      <h3 data-i18n="pick_diff"></h3>
+      <div class="diff-grid">
+        <button class="diff-btn" data-diff="1" data-i18n="d_easy"></button>
+        <button class="diff-btn" data-diff="2" data-i18n="d_mid"></button>
+        <button class="diff-btn" data-diff="3" data-i18n="d_hard"></button>
+        <button class="diff-btn" data-diff="4" data-i18n="d_expert"></button>
+      </div>
+      <p class="hint" data-i18n="quiz_rules"></p>
+    </div>
+  </section>
+
+  <!-- Quiz play -->
+  <section id="scr-quiz" class="screen">
+    <div class="quiz-top">
+      <div class="q-progress"><div id="q-bar"></div></div>
+      <div class="q-meta"><span id="q-count"></span><span id="q-score"></span><span id="q-timer" class="timer">15</span></div>
+    </div>
+    <div class="pad">
+      <div class="q-cat" id="q-cat"></div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="opts" id="q-opts"></div>
+    </div>
+  </section>
+
+  <!-- Tactical -->
+  <section id="scr-tactical" class="screen">
+    <div class="quiz-top">
+      <div class="q-progress"><div id="t-bar"></div></div>
+      <div class="q-meta"><span id="t-count"></span><span id="t-score"></span></div>
+    </div>
+    <div class="pad">
+      <h2 class="q-text" id="t-title"></h2>
+      <p class="t-desc" id="t-desc"></p>
+      <div class="pitch-wrap"><svg id="t-pitch" viewBox="0 0 105 68" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="opts" id="t-opts"></div>
+      <div class="t-explain hidden" id="t-explain"><h4 data-i18n="why"></h4><p id="t-explain-text"></p><button class="btn btn-primary" id="t-next" data-i18n="next"></button></div>
+    </div>
+  </section>
+
+  <!-- Versus setup -->
+  <section id="scr-versus" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="m_versus"></h2></header>
+    <div class="pad">
+      <button class="menu-card red wide" id="v-local"><span class="mc-icon">📱</span><span class="mc-title" data-i18n="v_local"></span><span class="mc-sub" data-i18n="v_local_sub"></span></button>
+      <button class="menu-card blue wide" id="v-friend"><span class="mc-icon">🔗</span><span class="mc-title" data-i18n="v_friend"></span><span class="mc-sub" data-i18n="v_friend_sub"></span></button>
+      <div id="friend-area" class="hidden">
+        <p class="hint" data-i18n="v_friend_how"></p>
+        <div id="friend-link-box" class="link-box hidden"><input id="friend-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link" data-i18n="copy"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versus play -->
+  <section id="scr-versus-play" class="screen">
+    <div class="quiz-top">
+      <div class="q-meta"><span id="v-round"></span><span id="v-scores"></span></div>
+    </div>
+    <div class="pad">
+      <div class="turn-banner" id="v-turn"></div>
+      <h2 class="q-text" id="v-qtext"></h2>
+      <div class="pitch-wrap hidden" id="v-pitch-wrap"><svg id="v-pitch" viewBox="0 0 105 68" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="opts" id="v-opts"></div>
+      <div class="center hidden" id="v-handover"><p data-i18n="pass_phone"></p><button class="btn btn-primary" id="v-ready" data-i18n="ready"></button></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="scr-result" class="screen">
+    <div class="pad center">
+      <div class="result-badge" id="r-emoji">🏆</div>
+      <h2 id="r-title"></h2>
+      <div class="r-score" id="r-score"></div>
+      <div class="r-detail" id="r-detail"></div>
+      <div class="r-xp" id="r-xp"></div>
+      <div id="r-challenge" class="link-box hidden"><input id="r-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link2" data-i18n="copy"></button></div>
+      <button class="btn btn-primary big" id="r-again" data-i18n="play_again"></button>
+      <button class="btn btn-ghost2" data-go="home" data-i18n="home"></button>
+    </div>
+  </section>
+
+  <!-- Leaderboard -->
+  <section id="scr-leaderboard" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="m_board"></h2></header>
+    <div class="pad"><div id="board-list"></div><p class="hint" data-i18n="board_note"></p></div>
+  </section>
+
+  <!-- Badges -->
+  <section id="scr-badges" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="m_badges"></h2></header>
+    <div class="pad"><div id="badge-list" class="badge-grid"></div></div>
+  </section>
+
+  <!-- Profile -->
+  <section id="scr-profile" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="profile"></h2></header>
+    <div class="pad">
+      <label data-i18n="your_name"></label>
+      <input id="p-name" maxlength="20">
+      <button class="btn btn-primary" id="p-save" data-i18n="save"></button>
+      <div class="xp-box"><div class="xp-level" id="p-level"></div><div class="xp-bar"><div id="p-xpbar"></div></div><div class="xp-num" id="p-xpnum"></div></div>
+    </div>
+  </section>
+
+</div>
+<script src="data-quiz.js"></script>
+<script src="data-tactical.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+</body>
+</html>
