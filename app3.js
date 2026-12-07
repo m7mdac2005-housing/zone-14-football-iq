@@ -10,7 +10,8 @@ function startVersusLocal(){
  const quiz2=Z.pickQuestions(3,0,'vs2-'+Math.random());
  const tact=TACTICAL.slice(0,3);
  const decider=Z.pickQuestions(5,0,'vsd-'+Math.random());
- V={p:[{n:'',s:0,c:0},{n:'',s:0,c:0}],cur:0,phase:'r1',
+ const vn=window.__vnames||{n1:'',n2:''};
+ V={p:[{n:vn.n1,s:0,c:0},{n:vn.n2,s:0,c:0}],cur:0,phase:'r1',
     r1:quiz1,r2:tact,dec:decider,idx:0,p1answers:[],seedD:0};
  showTurn(0);
 }
@@ -20,7 +21,7 @@ function showTurn(pi){
  document.getElementById('v-qtext').textContent='';
  document.getElementById('v-pitch-wrap').classList.add('hidden');
  document.getElementById('v-handover').classList.remove('hidden');
- const nm=V.p[pi].n||(pi===0?(Z.getLang()==='ar'?'اللاعب 1':'Player 1'):(Z.getLang()==='ar'?'اللاعب 2':'Player 2'));
+ const nm=V.p[pi].n||(pi===0?(Z.profile.name||(Z.getLang()==='ar'?'اللاعب 1':'Player 1')):(Z.getLang()==='ar'?'اللاعب 2':'Player 2'));
  const tb=document.getElementById('v-turn');tb.textContent='🎮 '+nm;tb.classList.toggle('p2',pi===1);
  Z.show('versus-play');
 }
@@ -33,7 +34,7 @@ document.addEventListener('click',function(e){
 function vItem(){
  if(V.phase==='r1')return {type:'q',q:V.r1[V.idx]};
  if(V.phase==='r2')return {type:'t',s:V.r2[V.idx]};
- return {type:'q',q:V.dec[V.idx],fast:true};
+ return {type:'q',q:V.dec[V.seedD%V.dec.length],fast:true};
 }
 function renderV(){
  const lang=Z.getLang();
@@ -87,12 +88,12 @@ function nextV(){
   }
  }else{
   if(V.p[0].c>V.p[1].c||V.p[0].s!==V.p[1].s){endVersus();}
-  else{V.idx=0;showTurn(0);}
+  else{V.seedD++;showTurn(0);}
  }
 }
 function endVersus(){
  const w=V.p[0].s>V.p[1].s?0:V.p[1].s>V.p[0].s?1:-1;
- Z.addXP(100);Z.award('vs');Z.award('first');
+ Z.addXP(100);Z.award('first');if(w>=0)Z.award('vs');
  const lang=Z.getLang();
  Z.showResult({
   emoji:w>=0?'🏆':'🤝',
@@ -229,7 +230,19 @@ function bind(){
    Z.startQuiz({questions:Z.pickQuestions(10,d),mode:'quiz',diff:d});
   };
  });
- document.getElementById('v-local').onclick=startVersusLocal;
+ document.getElementById('v-local').onclick=function(){
+ const nm=document.getElementById('v-names');
+ if(nm.classList.contains('hidden')){nm.classList.remove('hidden');document.getElementById('v-name1').value=Z.profile.name||'';return;}
+ startVersusLocal();
+};
+document.getElementById('v-go').onclick=function(){
+ V_names();
+ startVersusLocal();
+};
+function V_names(){
+ const n1=document.getElementById('v-name1').value.trim(),n2=document.getElementById('v-name2').value.trim();
+ window.__vnames={n1:n1,n2:n2};
+}
  document.getElementById('v-friend').onclick=function(){
   document.getElementById('friend-area').classList.remove('hidden');
   startFriendChallenge();
