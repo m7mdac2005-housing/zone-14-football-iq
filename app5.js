@@ -241,14 +241,14 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('click',function(e){
  const b=e.target&&e.target.closest&&e.target.closest('#v-friend');
- if(b){e.stopImmediatePropagation();e.preventDefault();openLobby(null,'create');}
+ if(b){e.stopImmediatePropagation();e.preventDefault();if(window.__z14p)window.__z14p.open();else openLobby(null,'create');}
 },true);
 // deep link ?room=CODE
 try{
  const m=location.search.match(/[?&]room=([A-Za-z0-9]{4,6})/);
- if(m){setTimeout(function(){openLobby(m[1].toUpperCase());},900);}
+ if(m){setTimeout(async function(){const c=m[1].toUpperCase();if(c.length===6&&window.__z14p){await ensureAcct();window.__z14p.join(c);}else openLobby(c);},900);}
  const bm=location.search.match(/[?&]bot=1/);
  if(bm&&!m){setTimeout(function(){openLobby(null,'bot');},900);}
 }catch(e){}
-window.__z14d={open:openLobby,state:function(){return D;}};
+window.__z14d={ensure:ensureAcct,open:openLobby,state:function(){return D;}};
 })();
