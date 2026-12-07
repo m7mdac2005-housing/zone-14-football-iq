@@ -204,3 +204,6 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 .hero-title{font-size:26px!important}
 .menu-sec{margin:6px 0 -2px!important}
 .hh2{padding-bottom:10px}
+.menu-card .mc-title{max-width:78%!important;line-height:1.2!important;font-size:14px!important}
+.menu-card .mc-sub{max-width:72%!important}
+.menu-card[data-go=daily] .mc-title,.menu-card[data-go=daily] .mc-sub{max-width:60%!important}
