@@ -259,9 +259,12 @@ function syncSeen(){clearTimeout(seenTimer);seenTimer=setTimeout(async function(
   if(r&&Array.isArray(r.data)){const l=seenAll();r.data.forEach(function(x){if(l.indexOf(x)<0)l.push(x);});store.set('seen_all',l);}
  }catch(e){}},1500);}
 setTimeout(syncSeen,4000);
-function pickQuestions(n,diff,seed,pool){
+function pickQuestions(n,diff,seed,pool,cat){
  pool=pool||QUIZ;
- let arr=pool.filter(q=>!diff||q.d===diff);
+ if(cat==='mixed')cat=null;
+ let arr=pool.filter(q=>(!diff||q.d===diff)&&(!cat||q.c===cat));
+ if(arr.length<n&&cat)arr=pool.filter(q=>q.c===cat);
+ if(arr.length<n)arr=pool.filter(q=>!diff||q.d===diff);
  if(arr.length<n)arr=pool.slice();
  // seeded picks (daily, friend challenge) must stay identical for everyone; solo, bot and local versus picks are tracked
  const track=pool===QUIZ&&(seed===undefined||seed===null||String(seed).indexOf('vs')===0);
@@ -352,7 +355,15 @@ function answerQ(idx,q){
   if(q.s){sEl.textContent=t('src_label')+': '+q.s;sEl.style.display='';}else sEl.style.display='none';
   document.getElementById('q-explain').classList.remove('hidden');
  }
- setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},hasE?(idx===q.a?3000:4800):900);
+ const goNext=function(){if(Q.nxt!==token)return;Q.nxt=null;Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();};
+ const token=Math.random();Q.nxt=token;
+ if(hasE){
+  let nb=document.getElementById('q-next');
+  if(!nb){nb=document.createElement('button');nb.id='q-next';nb.className='btn btn-primary';nb.style.cssText='width:100%;margin-top:12px';document.getElementById('q-explain').appendChild(nb);}
+  nb.textContent=(Q.i+1>=Q.qs.length)?(lang==='en'?'Finish':'إنهاء'):t('next');
+  nb.onclick=goNext;
+  setTimeout(goNext,16000);
+ }else setTimeout(goNext,900);
 }
 function endQuiz(){
  clearInterval(timerInt);

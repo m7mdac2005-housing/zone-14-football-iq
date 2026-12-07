@@ -1,0 +1,47 @@
+/* v50: pack (category) + level choice for solo quiz and for the 1v1 online room */
+(function(){
+ const Z=window.__z14;if(!Z)return;
+ const en=function(){return Z.getLang()==='en';};
+ const CATS=[['mixed','الكل','All'],['history','تاريخ','History'],['clubs','أندية','Clubs'],['players','لاعبين','Players'],['rules','قواعد','Rules'],['tactics','تكتيك','Tactics'],['tournaments','بطولات','Tournaments']];
+ const DIFFS=[[0,'أي مستوى','Any level'],[1,'سهل','Easy'],[2,'متوسط','Medium'],[3,'صعب','Hard'],[4,'خبير','Expert']];
+ window.__qcat='mixed';window.__dpack={cat:'mixed',diff:0};
+ function chips(box,list,get,set){
+  box.innerHTML='';
+  list.forEach(function(it){
+   const b=document.createElement('button');b.type='button';b.className='pchip'+(String(get())===String(it[0])?' on':'');
+   b.textContent=en()?it[2]:it[1];
+   b.onclick=function(){set(it[0]);chips(box,list,get,set);};
+   box.appendChild(b);
+  });
+ }
+ function buildSolo(){
+  const box=document.getElementById('qs-cats');if(!box)return;
+  const t=document.getElementById('qs-cat-t');if(t)t.textContent=en()?'Pack':'الباقة';
+  chips(box,CATS,function(){return window.__qcat;},function(v){window.__qcat=v;});
+ }
+ function buildDuel(){
+  const menu=document.getElementById('d-menu');if(!menu)return;
+  let box=document.getElementById('d-pack');
+  if(!box){
+   box=document.createElement('div');box.id='d-pack';box.style.marginBottom='14px';
+   box.innerHTML='<div class="ps-l" id="d-pack-c" style="margin-top:0"></div><div class="pchips" id="d-pack-cc"></div><div class="ps-l" id="d-pack-l"></div><div class="pchips" id="d-pack-ll"></div>';
+   menu.insertBefore(box,menu.firstChild);
+  }
+  document.getElementById('d-pack-c').textContent=en()?'Pack':'الباقة';
+  document.getElementById('d-pack-l').textContent=en()?'Level':'المستوى';
+  chips(document.getElementById('d-pack-cc'),CATS,function(){return window.__dpack.cat;},function(v){window.__dpack.cat=v;});
+  chips(document.getElementById('d-pack-ll'),DIFFS,function(){return window.__dpack.diff;},function(v){window.__dpack.diff=v;});
+ }
+ document.addEventListener('click',function(e){
+  const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;
+  if(b.getAttribute('data-go')==='quiz-setup'||b.id==='v-online'||b.getAttribute('data-go')==='versus'||b.id==='btn-quiz'){setTimeout(function(){buildSolo();buildDuel();},50);}
+ },true);
+ buildSolo();buildDuel();
+ // solo quiz: start with chosen pack
+ document.querySelectorAll('.diff-btn').forEach(function(b){
+  b.onclick=function(){
+   const d=parseInt(b.getAttribute('data-diff'),10);
+   Z.startQuiz({questions:Z.pickQuestions(10,d,null,null,window.__qcat),mode:'quiz',diff:d});
+  };
+ });
+})();

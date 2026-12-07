@@ -62,7 +62,8 @@ async function rpc(n,a){
 async function createRoom(){
  const a=acct();if(!a)return;
  $('d-create').disabled=true;
- const r=await rpc('create_duel',{p_player:a.id});
+ const pk=window.__dpack||{cat:'mixed',diff:0};
+ const r=await rpc('create_duel_ex',{p_player:a.id,p_cat:pk.cat,p_diff:pk.diff});
  $('d-create').disabled=false;
  if(r.error||!r.data){Z.toast(T('err'));return;}
  code=r.data;showWait();startPoll();
@@ -71,6 +72,10 @@ function showWait(){
  $('d-menu').classList.add('hidden');$('d-wait').classList.remove('hidden');
  $('d-room').textContent=code;
  $('d-link').value=location.origin+location.pathname+'?room='+code;
+ const pk=window.__dpack||{cat:'mixed',diff:0};let pl=$('d-wait-pk');
+ if(!pl){pl=document.createElement('p');pl.id='d-wait-pk';pl.className='hint';$('d-room').parentNode.insertBefore(pl,$('d-room').nextSibling);}
+ const cn={mixed:'الكل',history:'تاريخ',clubs:'أندية',players:'لاعبين',rules:'قواعد',tactics:'تكتيك',tournaments:'بطولات'},dn=['أي مستوى','سهل','متوسط','صعب','خبير'];
+ pl.textContent='الباقة: '+(cn[pk.cat]||pk.cat)+' · '+dn[pk.diff||0];
 }
 async function joinRoom(c){
  const a=acct();if(!a)return;
