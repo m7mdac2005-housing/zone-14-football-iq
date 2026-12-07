@@ -188,3 +188,19 @@ body{background:linear-gradient(rgba(3,10,9,.25),rgba(3,10,9,.62)),url(img/bg_ai
 #hh-xp{direction:ltr;unicode-bidi:isolate}
 .menu-card[data-go=daily]{min-height:120px;background-position:50% 38%!important}
 .foot-note{background:rgba(8,18,16,.7);border:1px solid rgba(46,229,157,.3);border-radius:16px;padding:12px 14px;color:#dbe7f2!important}
+/* v33 compact cards like mockup */
+.menu-grid{gap:8px!important}
+.menu-card{min-height:84px!important;justify-content:center!important;padding:8px 12px!important;border-radius:16px!important;background-size:cover!important}
+.menu-card::before{background:linear-gradient(270deg,rgba(3,10,12,.96) 0%,rgba(3,10,12,.88) 45%,rgba(3,10,12,.1) 100%)!important}
+html[dir=ltr] .menu-card::before{background:linear-gradient(90deg,rgba(3,10,12,.96) 0%,rgba(3,10,12,.88) 45%,rgba(3,10,12,.1) 100%)!important}
+.menu-card .mc-title{font-size:14.5px!important;max-width:62%}
+.menu-card .mc-sub{font-size:11px!important;line-height:1.35!important;max-width:62%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.menu-card[data-go=daily]{min-height:68px!important}
+.menu-card[data-go=tactical]{background-position:0% 40%!important}
+.menu-card .mc-title,.menu-card .mc-sub{position:relative}
+html[dir=rtl] .menu-card{background-position:left center!important}
+html[dir=ltr] .menu-card{background-position:right center!important}
+.hero-card{min-height:150px!important;padding:14px 16px!important}
+.hero-title{font-size:26px!important}
+.menu-sec{margin:6px 0 -2px!important}
+.hh2{padding-bottom:10px}
