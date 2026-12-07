@@ -207,6 +207,7 @@ function renderProfile(){
 }
 
 /* ---------- wiring ---------- */
+function on(id,fn){const e=document.getElementById(id);if(e)e.onclick=fn;}
 function bind(){
  document.querySelectorAll('[data-go]').forEach(function(el){
   el.addEventListener('click',function(){
@@ -220,41 +221,38 @@ function bind(){
    else if(g==='badges'){renderBadges();Z.show('badges');}
   });
  });
- document.getElementById('btn-start').onclick=function(){Z.show('home');};
- document.getElementById('btn-lang').onclick=function(){Z.setLang(Z.getLang()==='ar'?'en':'ar');};
- document.getElementById('chip-profile').onclick=function(){renderProfile();Z.show('profile');};
- document.getElementById('p-save').onclick=function(){Z.profile.name=document.getElementById('p-name').value.trim();Z.applyLang();Z.show('home');};
+ on('btn-start',function(){Z.show('home');});
+ on('btn-lang',function(){Z.setLang(Z.getLang()==='ar'?'en':'ar');});
+ on('chip-profile',function(){renderProfile();Z.show('profile');});
+ on('p-save',function(){const pn=document.getElementById('p-name');Z.profile.name=pn?pn.value.trim():'';Z.applyLang();Z.show('home');});
  document.querySelectorAll('.diff-btn').forEach(function(b){
   b.onclick=function(){
    const d=parseInt(b.getAttribute('data-diff'),10);
    Z.startQuiz({questions:Z.pickQuestions(10,d),mode:'quiz',diff:d});
   };
  });
- document.getElementById('v-local').onclick=function(){
- const nm=document.getElementById('v-names');
- if(nm.classList.contains('hidden')){nm.classList.remove('hidden');document.getElementById('v-name1').value=Z.profile.name||'';return;}
- startVersusLocal();
-};
-document.getElementById('v-go').onclick=function(){
- V_names();
- startVersusLocal();
-};
-function V_names(){
- const n1=document.getElementById('v-name1').value.trim(),n2=document.getElementById('v-name2').value.trim();
- window.__vnames={n1:n1,n2:n2};
-}
- document.getElementById('v-friend').onclick=function(){
-  document.getElementById('friend-area').classList.remove('hidden');
+ on('v-local',function(){
+  const nm=document.getElementById('v-names');
+  if(nm&&nm.classList.contains('hidden')){nm.classList.remove('hidden');const n1=document.getElementById('v-name1');if(n1)n1.value=Z.profile.name||'';return;}
+  startVersusLocal();
+ });
+ on('v-go',function(){V_names();startVersusLocal();});
+ function V_names(){
+  const e1=document.getElementById('v-name1'),e2=document.getElementById('v-name2');
+  window.__vnames={n1:e1?e1.value.trim():'',n2:e2?e2.value.trim():''};
+ }
+ on('v-friend',function(){
+  const fa=document.getElementById('friend-area');if(fa)fa.classList.remove('hidden');
   startFriendChallenge();
- };
+ });
  function copyFrom(id){
   const inp=document.getElementById(id);
   inp.select();
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(inp.value);}
   else{document.execCommand&&document.execCommand('copy');}
  }
- document.getElementById('btn-copy-link').onclick=function(){copyFrom('friend-link');};
- document.getElementById('btn-copy-link2').onclick=function(){copyFrom('r-link');};
+ on('btn-copy-link',function(){copyFrom('friend-link');});
+ on('btn-copy-link2',function(){copyFrom('r-link');});
 }
 
 /* ---------- init ---------- */

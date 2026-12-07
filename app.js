@@ -158,16 +158,17 @@ function show(id){
  screens[id].classList.add('active');
  window.scrollTo(0,0);
 }
+function setTxt(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
 function applyLang(){
  document.documentElement.lang=lang;
  document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(typeof v==='string')el.textContent=v;});
- document.getElementById('btn-lang').textContent=(lang==='ar')?'EN':'ع';
- document.getElementById('hello-name').textContent=t('hello')+' '+(profile.name||t('guest'))+' 👋';
+ setTxt('btn-lang',(lang==='ar')?'EN':'ع');
+ setTxt('hello-name',t('hello')+' '+(profile.name||t('guest'))+' 👋');
  const sc=touchStreak();
- document.getElementById('streak-line').textContent='🔥 '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak'));
- document.getElementById('chip-level').textContent='Lv '+levelOf(profile.xp);
- document.getElementById('btn-sound').textContent=soundOn?'🔊':'🔇';
+ setTxt('streak-line','🔥 '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak')));
+ setTxt('chip-level','Lv '+levelOf(profile.xp));
+ setTxt('btn-sound',soundOn?'🔊':'🔇');
  const p1=document.getElementById('v-name1'),p2=document.getElementById('v-name2');
  if(p1)p1.placeholder=(lang==='ar')?'اسم اللاعب 1':'Player 1 name';
  if(p2)p2.placeholder=(lang==='ar')?'اسم اللاعب 2':'Player 2 name';
@@ -294,5 +295,6 @@ document.addEventListener('click',function(e){
  }
  if(e.target&&(e.target.id==='btn-start'||e.target.classList.contains('menu-card')||e.target.classList.contains('diff-btn')))sfx.click();
 });
+window.__z14ready=true;
 window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress};
 })();
