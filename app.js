@@ -213,6 +213,7 @@ function applyLang(){
  const sl=document.getElementById('streak-line');
  if(sl)sl.innerHTML='<svg><use href="#i-flame"/></svg> '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak'));
  setTxt('chip-level','Lv '+levelOf(profile.xp));
+ {const l=levelOf(profile.xp);setTxt('hh-lvl',(lang==='ar'?'مستوى ':'Level ')+l);setTxt('hh-xp',profile.xp+' / '+(300*l*l)+' XP');const f=document.getElementById('hh-fill');if(f)f.style.width=Math.max(4,levelProgress(profile.xp))+'%';}
  const si=document.querySelector('#btn-sound use');
  if(si)si.setAttribute('href',soundOn?'#i-sound':'#i-soundoff');
  const p1=document.getElementById('v-name1'),p2=document.getElementById('v-name2');
