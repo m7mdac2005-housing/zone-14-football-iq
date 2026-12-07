@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 FOOTBALL IQ</title>
+<meta name="theme-color" content="#05070c">
+<meta name="description" content="ZONE 14 FOOTBALL IQ - اختبر ذكاءك الكروي: أسئلة، تكتيك، تحديات يومية">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e4d' transform='rotate(-6 32 32)'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'%3E14%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,10 +18,11 @@
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
+      <span class="splash-ball" style="top:12%;left:14%">⚽</span><span class="splash-ball" style="top:22%;right:12%;animation-delay:1.4s">⚽</span><span class="splash-ball" style="bottom:26%;left:10%;animation-delay:2.6s;font-size:16px">🥅</span>
       <div class="logo-badge">14</div>
       <h1 class="game-title">ZONE 14<br>FOOTBALL IQ</h1>
       <p class="tagline" data-i18n="tagline"></p>
-      <button class="btn btn-primary big" id="btn-start" data-i18n="start"></button>
+      <button class="btn btn-primary big btn-shine" id="btn-start" data-i18n="start"></button>
     </div>
   </section>
 
@@ -27,6 +32,7 @@
       <div class="brand"><span class="mini-badge">14</span> ZONE 14 IQ</div>
       <div class="top-actions">
         <button class="chip" id="chip-profile" title="Profile"><span id="chip-level">Lv 1</span> ⚽</button>
+        <button class="chip" id="btn-sound" title="Sound">🔊</button>
         <button class="chip" id="btn-lang">EN</button>
       </div>
     </header>
@@ -64,7 +70,9 @@
   <section id="scr-quiz" class="screen">
     <div class="quiz-top">
       <div class="q-progress"><div id="q-bar"></div></div>
-      <div class="q-meta"><span id="q-count"></span><span id="q-score"></span><span id="q-timer" class="timer">15</span></div>
+      <div class="q-meta"><span id="q-count"></span><span id="q-score"></span>
+        <div class="timer-ring" id="q-ring"><svg width="56" height="56" viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="24" fill="none" stroke-width="5"/><circle class="ring-fg" id="q-ringfg" cx="28" cy="28" r="24" fill="none" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><div class="ring-num" id="q-timer">15</div></div>
+      </div>
     </div>
     <div class="pad">
       <div class="q-cat" id="q-cat"></div>
@@ -124,7 +132,8 @@
       <div class="r-detail" id="r-detail"></div>
       <div class="r-xp" id="r-xp"></div>
       <div id="r-challenge" class="link-box hidden"><input id="r-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link2" data-i18n="copy"></button></div>
-      <button class="btn btn-primary big" id="r-again" data-i18n="play_again"></button>
+      <button class="btn btn-ghost2" id="r-share" data-i18n="share"></button>
+      <button class="btn btn-primary big btn-shine" id="r-again" data-i18n="play_again"></button>
       <button class="btn btn-ghost2" data-go="home" data-i18n="home"></button>
     </div>
   </section>
@@ -152,6 +161,7 @@
     </div>
   </section>
 
+<canvas id="confetti"></canvas>
 </div>
 <script src="data-quiz.js"></script>
 <script src="data-tactical.js"></script>

@@ -21,7 +21,7 @@ function showTurn(pi){
  document.getElementById('v-pitch-wrap').classList.add('hidden');
  document.getElementById('v-handover').classList.remove('hidden');
  const nm=V.p[pi].n||(pi===0?(Z.getLang()==='ar'?'اللاعب 1':'Player 1'):(Z.getLang()==='ar'?'اللاعب 2':'Player 2'));
- document.getElementById('v-turn').textContent='🎮 '+nm;
+ const tb=document.getElementById('v-turn');tb.textContent='🎮 '+nm;tb.classList.toggle('p2',pi===1);
  Z.show('versus-play');
 }
 document.addEventListener('click',function(e){
@@ -55,14 +55,18 @@ function renderV(){
  const order=opts.map((_,i)=>i);
  const r=Z.seededRand(V.phase+V.idx+V.cur+'v');for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=order[i];order[i]=order[j];order[j]=tmp;}
  V.locked=false;
- order.forEach(oi=>{
-  const b=document.createElement('button');b.className='opt';b.textContent=opts[oi];
+ const letters=(lang==='ar')?['أ','ب','ج','د']:['A','B','C','D'];
+ order.forEach((oi,pos)=>{
+  const b=document.createElement('button');b.className='opt';
+  const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[pos]||'';
+  const tx=document.createElement('span');tx.textContent=opts[oi];
+  b.appendChild(lt);b.appendChild(tx);
   b.onclick=()=>{
    if(V.locked)return;V.locked=true;
    const ok=(oi===correctIdx);
-   if(ok){V.p[V.cur].s+=it.type==='t'?150:100;V.p[V.cur].c++;}
+   if(ok){V.p[V.cur].s+=it.type==='t'?150:100;V.p[V.cur].c++;Z.sfx.correct();Z.buzz(30);}else{Z.sfx.wrong();Z.buzz([60,40,60]);}
    b.classList.add(ok?'correct':'wrong');
-   if(!ok){Array.from(box.children).forEach(x=>{if(x.textContent===opts[correctIdx])x.classList.add('correct');});}
+   if(!ok){Array.from(box.children).forEach(x=>{if(x.lastChild&&x.lastChild.textContent===opts[correctIdx])x.classList.add('correct');});}
    setTimeout(nextV,750);
   };
   box.appendChild(b);
@@ -189,7 +193,7 @@ function renderBadges(){
   const has=got.indexOf(d.id)>=0;
   const el=document.createElement('div');
   el.className='badge'+(has?'':' locked');
-  el.innerHTML='<div class="b-icon">'+d.icon+'</div><div class="b-name">'+(info.n||d.id)+'</div><div class="b-desc">'+(info.d||'')+'</div>';
+  el.innerHTML='<div class="b-ico">'+d.icon+'</div><div class="b-n">'+(info.n||d.id)+'</div><div class="b-d">'+(info.d||'')+'</div>';
   box.appendChild(el);
  });
 }

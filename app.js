@@ -19,7 +19,7 @@ ar:{
  v_local:'على نفس الموبايل',v_local_sub:'لاعبين بالدور · 3 جولات',
  v_friend:'تحدي صديق برابط',v_friend_sub:'العب وابعتله لينك بنتيجتك',
  v_friend_how:'هتلعب 10 أسئلة، وبعدها يظهرلك لينك تبعته لصاحبك. هو يلعب نفس الأسئلة ويشوف مين كسب. (النتايج على الشرف في النسخة دي)',
- copy:'نسخ',pass_phone:'ادّي الموبايل للاعب التاني 👇',ready:'أنا جاهز',
+ share:'شارك نتيجتك 📣',copied:'اتنسخ!', copy:'نسخ',pass_phone:'ادّي الموبايل للاعب التاني 👇',ready:'أنا جاهز',
  profile:'الملف الشخصي',your_name:'اسمك',save:'حفظ',
  board_note:'الترتيب ده محلي على جهازك بس في النسخة الأولى. الترتيب العام هييجي مع الحسابات.',
  correct:'صح! ✅',wrong:'غلط ❌',time_up:'الوقت خلص ⏰',
@@ -49,7 +49,7 @@ en:{
  v_local:'Same device',v_local_sub:'Two players taking turns · 3 rounds',
  v_friend:'Challenge a friend by link',v_friend_sub:'Play, then send them a link with your score',
  v_friend_how:'You play 10 questions, then you get a link to send your friend. They play the same questions and see who won. (Scores are on the honor system in this build)',
- copy:'Copy',pass_phone:'Pass the phone to the other player 👇',ready:'I\'m ready',
+ share:'Share your score 📣',copied:'Copied!', copy:'Copy',pass_phone:'Pass the phone to the other player 👇',ready:'I\'m ready',
  profile:'Profile',your_name:'Your name',save:'Save',
  board_note:'This leaderboard is local to this device in the first build. Global ranking comes with accounts.',
  correct:'Correct! ✅',wrong:'Wrong ❌',time_up:'Time\'s up ⏰',
@@ -64,6 +64,48 @@ en:{
  badge_tact:{n:'Tactical Genius',d:'5 tactical answers right in a row'},badge_streak3:{n:'Regular',d:'3-day streak'},
  badge_vs:{n:'Challenger',d:'Won a 1 VS 1 match'},badge_daily:{n:'Daily',d:'Played the daily challenge'}
 }};
+
+
+/* ---------- sound engine (WebAudio, offline) ---------- */
+let audioCtx=null,soundOn=localStorage.getItem('z14iq_sound')!=='off';
+function ac(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return audioCtx;}
+function beep(f,d,type,vol,when){
+ if(!soundOn)return;const c=ac();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
+ g.gain.setValueAtTime(0,(when||0)+c.currentTime);
+ g.gain.linearRampToValueAtTime(vol||.14,(when||0)+c.currentTime+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,(when||0)+c.currentTime+d);
+ o.connect(g);g.connect(c.destination);o.start((when||0)+c.currentTime);o.stop((when||0)+c.currentTime+d+.02);
+}
+const sfx={
+ click(){beep(520,.07,'triangle',.08);},
+ correct(){beep(660,.12,'sine',.15);beep(880,.16,'sine',.15,.09);beep(1175,.22,'sine',.13,.18);},
+ wrong(){beep(220,.22,'sawtooth',.1);beep(160,.3,'sawtooth',.09,.1);},
+ tick(){beep(950,.05,'square',.06);},
+ whistle(){beep(2200,.5,'square',.05);beep(2200,.35,'square',.05,.6);},
+ badge(){beep(523,.15,'sine',.14);beep(659,.15,'sine',.14,.12);beep(784,.3,'sine',.14,.24);}
+};
+function buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function toast(msg){
+ const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);
+ setTimeout(()=>{d.style.opacity='0';d.style.transition='opacity .3s';setTimeout(()=>d.remove(),350);},1600);
+}
+
+/* ---------- confetti ---------- */
+function confetti(){
+ const cv=document.getElementById('confetti');if(!cv)return;
+ cv.width=innerWidth;cv.height=innerHeight;
+ const ctx=cv.getContext('2d');
+ const colors=['#ff2e4d','#ffd166','#4da3ff','#3ee6a8','#ffffff','#ff6b35'];
+ const ps=[];
+ for(let i=0;i<140;i++)ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:5+Math.random()*7,h:8+Math.random()*10,c:colors[i%colors.length],vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2});
+ let frames=0;
+ (function anim(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+  if(++frames<240)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
+ })();
+}
 
 /* ---------- state ---------- */
 const LS='z14iq_';
@@ -125,6 +167,7 @@ function applyLang(){
  const sc=touchStreak();
  document.getElementById('streak-line').textContent='🔥 '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak'));
  document.getElementById('chip-level').textContent='Lv '+levelOf(profile.xp);
+ document.getElementById('btn-sound').textContent=soundOn?'🔊':'🔇';
 }
 
 /* ---------- quiz mode ---------- */
@@ -156,11 +199,24 @@ function renderQ(){
  const r=seededRand(Q.i+'sh');for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
  Q.answered=false;
  let timeLeft=Q.timePer;
- const tEl=document.getElementById('q-timer');tEl.textContent=timeLeft;tEl.classList.remove('low');
+ const tEl=document.getElementById('q-timer'),ring=document.getElementById('q-ring'),fg=document.getElementById('q-ringfg');
+ const CIRC=150.8;
+ tEl.textContent=timeLeft;ring.classList.remove('low');ring.classList.remove('crit');
+ fg.style.strokeDashoffset=0;
  Q.startT=Date.now();
- timerInt=setInterval(()=>{timeLeft--;tEl.textContent=timeLeft;if(timeLeft<=5)tEl.classList.add('low');if(timeLeft<=0){clearInterval(timerInt);answerQ(-1,q);}},1000);
- opts.forEach(o=>{
-  const b=document.createElement('button');b.className='opt';b.textContent=o.txt;
+ timerInt=setInterval(()=>{
+  timeLeft--;tEl.textContent=Math.max(0,timeLeft);
+  fg.style.strokeDashoffset=CIRC*(1-timeLeft/Q.timePer);
+  if(timeLeft<=5){ring.classList.add('low');sfx.tick();}
+  if(timeLeft<=3){ring.classList.add('crit');buzz(40);}
+  if(timeLeft<=0){clearInterval(timerInt);answerQ(-1,q);}
+ },1000);
+ const letters=(lang==='ar')?['أ','ب','ج','د']:['A','B','C','D'];
+ opts.forEach((o,oi)=>{
+  const b=document.createElement('button');b.className='opt';
+  const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[oi]||'';
+  const tx=document.createElement('span');tx.textContent=o.txt;
+  b.appendChild(lt);b.appendChild(tx);
   b.onclick=()=>{clearInterval(timerInt);answerQ(o.idx,q);};
   box.appendChild(b);
  });
@@ -171,15 +227,17 @@ function answerQ(idx,q){
  btns.forEach(b=>b.classList.add('dim'));
  let pts=0;
  const elapsed=(Date.now()-Q.startT)/1000;
- if(idx===q.a){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;}
+ if(idx===q.a){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;sfx.correct();buzz(30);}
+ else{sfx.wrong();buzz([60,40,60]);}
  q[lang].o.forEach((txt,i)=>{
-  const b=Array.from(btns).find(x=>x.textContent===txt);
+  const b=Array.from(btns).find(x=>x.lastChild&&x.lastChild.textContent===txt);
   if(!b)return;
   if(i===q.a){b.classList.remove('dim');b.classList.add('correct');}
   else if(i===idx){b.classList.remove('dim');b.classList.add('wrong');}
  });
  Q.score+=pts;
  document.getElementById('q-score').textContent=Q.score+' ⭐';
+ if(pts>0){const pop=document.createElement('div');pop.className='score-pop';pop.textContent='+'+pts;document.body.appendChild(pop);setTimeout(()=>pop.remove(),950);}
  setTimeout(()=>{Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();},900);
 }
 function endQuiz(){
@@ -202,7 +260,10 @@ function endQuiz(){
 function showResult(o){
  document.getElementById('r-emoji').textContent=o.emoji;
  document.getElementById('r-title').textContent=o.title;
- document.getElementById('r-score').textContent=o.score;
+ const scEl=document.getElementById('r-score');
+ (function countUp(target){let cur=0;const steps=Math.min(40,target);if(steps<=0){scEl.textContent=target;return;}const inc=target/steps;const iv=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(iv);}scEl.textContent=Math.round(cur);},28);})(o.score||0);
+ sfx.whistle();buzz([80,60,80]);
+ if((o.score||0)>0&&(o.emoji==='🏆'||o.emoji==='🧠'||o.emoji==='⚔️'))setTimeout(confetti,250);
  document.getElementById('r-detail').innerHTML=o.detail||'';
  document.getElementById('r-xp').textContent=o.xp||'';
  const ch=document.getElementById('r-challenge');
@@ -211,5 +272,15 @@ function showResult(o){
  document.getElementById('r-again').onclick=()=>{if(o.again)o.again();else show('home');};
  show('result');
 }
-window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress};
+document.addEventListener('click',function(e){
+ if(e.target&&e.target.id==='btn-sound'){soundOn=!soundOn;localStorage.setItem('z14iq_sound',soundOn?'on':'off');e.target.textContent=soundOn?'🔊':'🔇';sfx.click();}
+ if(e.target&&(e.target.id==='btn-copy-link'||e.target.id==='btn-copy-link2')){const inp=e.target.previousElementSibling;if(inp){inp.select();try{navigator.clipboard.writeText(inp.value);}catch(err){document.execCommand('copy');}toast(t('copied'));}}
+ if(e.target&&e.target.id==='r-share'){
+  const txt='ZONE 14 FOOTBALL IQ ⚽ — '+document.getElementById('r-title').textContent+' '+document.getElementById('r-score').textContent+' ⭐ '+location.href;
+  if(navigator.share){navigator.share({title:'ZONE 14 FOOTBALL IQ',text:txt,url:location.href}).catch(()=>{});}
+  else{try{navigator.clipboard.writeText(txt);}catch(err){}toast(t('copied'));}
+ }
+ if(e.target&&(e.target.id==='btn-start'||e.target.classList.contains('menu-card')||e.target.classList.contains('diff-btn')))sfx.click();
+});
+window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress};
 })();
