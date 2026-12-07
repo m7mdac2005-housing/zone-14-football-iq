@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - tactical mode (uses window.__z14 from app.js)
+// ZONE 14 IQ - tactical mode (uses window.__z14 from app.js)
 (function(){
 'use strict';
 const Z=window.__z14;

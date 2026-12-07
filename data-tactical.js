@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - tactical scenarios (pitch coords: x 0-105 attack left->right, y 0-68)
+// ZONE 14 IQ - tactical scenarios (pitch coords: x 0-105 attack left->right, y 0-68)
 const TACTICAL = [
 {
  ar:{t:'كسر الضغط العالي',d:'فريقك بيبني اللعب من الخلف والخصم بيضغط عالي رجل لرجل. الحارس معاه الكورة وتحت ضغط، وكل قريبينك مراقبين.',

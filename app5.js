@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - online 1v1 duels (private rooms with invite code). All scoring happens on the server.
+// ZONE 14 IQ - online 1v1 duels (private rooms with invite code). All scoring happens on the server.
 (function(){
 'use strict';
 const Z=window.__z14,ZT=window.__z14t;
@@ -209,8 +209,8 @@ document.addEventListener('click',function(e){
  else if(id==='d-join')joinRoom($('d-code').value);
  else if(id==='d-gologin'){Z.show('profile');}
  else if(id==='d-share'){
-  const url=$('d-link').value,txt='ZONE 14 FOOTBALL IQ - '+code+' '+url;
-  if(navigator.share)navigator.share({title:'ZONE 14 FOOTBALL IQ',text:txt,url:url}).catch(function(){});
+  const url=$('d-link').value,txt='ZONE 14 IQ - '+code+' '+url;
+  if(navigator.share)navigator.share({title:'ZONE 14 IQ',text:txt,url:url}).catch(function(){});
   else{try{navigator.clipboard.writeText(txt);}catch(x){}Z.toast(Z.t('copied'));}
  }
 });

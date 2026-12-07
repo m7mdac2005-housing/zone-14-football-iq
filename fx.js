@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - game feel: GOAL celebration, combo streak, red-card flash, crowd sound
+// ZONE 14 IQ - game feel: GOAL celebration, combo streak, red-card flash, crowd sound
 (function(){
 'use strict';
 let combo=0,best=0,ac=null;

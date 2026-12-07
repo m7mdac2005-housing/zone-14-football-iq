@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - versus, daily, boards, wiring (uses window.__z14 and __z14t)
+// ZONE 14 IQ - versus, daily, boards, wiring (uses window.__z14 and __z14t)
 (function(){
 'use strict';
 const Z=window.__z14, ZT=window.__z14t;

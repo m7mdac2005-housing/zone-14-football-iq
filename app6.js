@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - server daily challenge, weekly missions, monthly season
+// ZONE 14 IQ - server daily challenge, weekly missions, monthly season
 (function(){
 'use strict';
 const Z=window.__z14;

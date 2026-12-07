@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - Supabase: cloud accounts, server-side scoring, global leaderboard, question reports
+// ZONE 14 IQ - Supabase: cloud accounts, server-side scoring, global leaderboard, question reports
 (function(){
 'use strict';
 const SB_URL='https://xgzqsbzknqmgwilpvipa.supabase.co';

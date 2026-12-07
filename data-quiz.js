@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - quiz bank (verified facts, checked Dec 2026)
+// ZONE 14 IQ - quiz bank (verified facts, checked Dec 2026)
 const QUIZ = [
 // ===== تاريخ history =====
 {c:'history',d:1,ar:{q:'مين كسب كأس العالم 2022 في قطر؟',o:['الأرجنتين','فرنسا','البرازيل','ألمانيا']},en:{q:'Who won the 2022 World Cup in Qatar?',o:['Argentina','France','Brazil','Germany']},a:0},

@@ -1,4 +1,4 @@
-// ZONE 14 FOOTBALL IQ - core app
+// ZONE 14 IQ - core app
 (function(){
 'use strict';
 
@@ -13,7 +13,7 @@ ar:{
  m_tact:'Tactical Master',m_tact_sub:'قرارات تكتيكية على الملعب',
  m_versus:'تحدي 1 ضد 1',m_versus_sub:'على نفس الموبايل أو مع صديق',
  m_daily:'التحدي اليومي',m_daily_sub:'تحدي جديد كل يوم',
- m_board:'الترتيب',m_board_sub:'ترتيب Football IQ العالمي',
+ m_board:'الترتيب',m_board_sub:'ترتيب IQ العالمي',
  m_badges:'الإنجازات',m_badges_sub:'الأوسمة اللي كسبتها',
  beta_note:'نسخة تجريبية (MVP) — سجّل حساب سحابي من الملف الشخصي عشان نقاطك تدخل الترتيب العالمي.',
  pick_diff:'اختار مستوى الصعوبة',d_easy:'سهل',d_mid:'متوسط',d_hard:'صعب',d_expert:'خبير',
@@ -50,7 +50,7 @@ en:{
  m_tact:'Tactical Master',m_tact_sub:'Tactical decisions on the pitch',
  m_versus:'1 VS 1 Challenge',m_versus_sub:'Same device or with a friend',
  m_daily:'Daily Challenge',m_daily_sub:'A new challenge every day',
- m_board:'Leaderboard',m_board_sub:'Global Football IQ ranking',
+ m_board:'Leaderboard',m_board_sub:'Global IQ ranking',
  m_badges:'Achievements',m_badges_sub:'Badges you earned',
  beta_note:'Beta build (MVP) — create a cloud account from your profile so your XP enters the global leaderboard.',
  pick_diff:'Pick a difficulty',d_easy:'Easy',d_mid:'Medium',d_hard:'Hard',d_expert:'Expert',
@@ -370,8 +370,8 @@ document.addEventListener('click',function(e){
  if(e.target&&e.target.closest&&e.target.closest('#btn-sound')){soundOn=!soundOn;localStorage.setItem('z14iq_sound',soundOn?'on':'off');const u=document.querySelector('#btn-sound use');if(u)u.setAttribute('href',soundOn?'#i-sound':'#i-soundoff');sfx.click();}
  if(e.target&&(e.target.id==='btn-copy-link'||e.target.id==='btn-copy-link2')){const inp=e.target.previousElementSibling;if(inp){inp.select();try{navigator.clipboard.writeText(inp.value);}catch(err){document.execCommand('copy');}toast(t('copied'));}}
  if(e.target&&e.target.id==='r-share'){
-  const txt='ZONE 14 FOOTBALL IQ — '+document.getElementById('r-title').textContent+' '+document.getElementById('r-score').textContent+' — '+location.href;
-  if(navigator.share){navigator.share({title:'ZONE 14 FOOTBALL IQ',text:txt,url:location.href}).catch(()=>{});}
+  const txt='ZONE 14 IQ — '+document.getElementById('r-title').textContent+' '+document.getElementById('r-score').textContent+' — '+location.href;
+  if(navigator.share){navigator.share({title:'ZONE 14 IQ',text:txt,url:location.href}).catch(()=>{});}
   else{try{navigator.clipboard.writeText(txt);}catch(err){}toast(t('copied'));}
  }
  if(e.target&&(e.target.id==='btn-start'||e.target.classList.contains('menu-card')||e.target.classList.contains('diff-btn')))sfx.click();
