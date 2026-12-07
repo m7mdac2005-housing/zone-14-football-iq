@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 FOOTBALL IQ</title>
 <meta name="theme-color" content="#05070c">
-<link rel="manifest" href="manifest.json?v=9">
+<link rel="manifest" href="manifest.json?v=10">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -106,8 +106,8 @@
     <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="m_versus"></h2></header>
     <div class="pad">
       <div id="v-names" class="hidden" style="margin-bottom:12px">
-        <input id="v-name1" maxlength="16" placeholder="اسم اللاعب 1" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px;font-family:inherit;font-size:14px;margin-bottom:8px">
-        <input id="v-name2" maxlength="16" placeholder="اسم اللاعب 2" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px;font-family:inherit;font-size:14px;margin-bottom:8px">
+        <input id="v-name1" maxlength="16" placeholder="اسم اللاعب 1" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px;font-family:inherit;font-size:16px;margin-bottom:8px">
+        <input id="v-name2" maxlength="16" placeholder="اسم اللاعب 2" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px;font-family:inherit;font-size:16px;margin-bottom:8px">
         <button class="btn btn-primary" id="v-go" data-i18n="start" style="width:100%"></button>
       </div>
       <button class="menu-card red wide" id="v-local"><span class="mc-icon">📱</span><span class="mc-title" data-i18n="v_local"></span><span class="mc-sub" data-i18n="v_local_sub"></span></button>
@@ -175,7 +175,7 @@
 </div>
 <script>
 window.__z14v='8';
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=9").catch(()=>{});}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10").catch(()=>{});}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -185,10 +185,10 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=9"></script>
-<script src="data-tactical.js?v=9"></script>
-<script src="app.js?v=9"></script>
-<script src="app2.js?v=9"></script>
-<script src="app3.js?v=9"></script>
+<script src="data-quiz.js?v=10"></script>
+<script src="data-tactical.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="app2.js?v=10"></script>
+<script src="app3.js?v=10"></script>
 </body>
 </html>

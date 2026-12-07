@@ -68,7 +68,7 @@ en:{
 
 /* ---------- sound engine (WebAudio, offline) ---------- */
 let audioCtx=null,soundOn=localStorage.getItem('z14iq_sound')!=='off';
-function ac(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}return audioCtx;}
+function ac(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state==='suspended'){try{audioCtx.resume();}catch(e){}}return audioCtx;}
 function beep(f,d,type,vol,when){
  if(!soundOn)return;const c=ac();if(!c)return;
  const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;
