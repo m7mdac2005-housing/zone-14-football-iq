@@ -240,3 +240,14 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 
 #q-count,#t-count{direction:ltr;unicode-bidi:isolate}
 .badge.locked{opacity:.72}.badge.locked svg{color:#9db0c8}
+
+.hero-sub{color:#e3ebf5!important;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+@media (max-width:380px){
+ .topbar{gap:4px}
+ .brand{font-size:12.5px;letter-spacing:1.5px;gap:5px;min-width:0;white-space:nowrap}
+ .brand img{width:28px}
+ .top-actions{gap:5px}
+ .top-actions .chip,.top-actions button{padding-inline:8px;min-width:0}
+ .hero-title{max-width:88%}.hero-sub{max-width:92%}
+}
+@media (min-width:900px){.hero-card{max-width:100%}}
