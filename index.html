@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 — Football IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=13">
+<link rel="manifest" href="manifest.json?v=14">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo.svg?v=13" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=13">
+<link rel="icon" href="logo.svg?v=14" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -42,7 +42,7 @@
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=13" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=14" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>FOOTBALL IQ</h1>
       <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
       <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
@@ -60,7 +60,7 @@
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo.svg?v=13" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b></div>
+      <div class="brand"><img src="logo.svg?v=14" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b></div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -149,6 +149,7 @@
       </div>
       <button class="menu-card red wide" id="v-local"><span class="mc-icon"><svg><use href="#i-versus"/></svg></span><span class="mc-title" data-i18n="v_local"></span><span class="mc-sub" data-i18n="v_local_sub"></span></button>
       <button class="menu-card blue wide" id="v-friend"><span class="mc-icon"><svg><use href="#i-share"/></svg></span><span class="mc-title" data-i18n="v_friend"></span><span class="mc-sub" data-i18n="v_friend_sub"></span></button>
+      <button class="menu-card green wide" id="v-online"><span class="mc-icon"><svg><use href="#i-trophy"/></svg></span><span class="mc-title" id="v-online-t">ماتش أونلاين</span><span class="mc-sub" id="v-online-s">غرفة بكود، ضد صاحبك على موبايله</span></button>
       <div id="friend-area" class="hidden">
         <p class="hint" data-i18n="v_friend_how"></p>
         <div id="friend-link-box" class="link-box hidden"><input id="friend-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link" data-i18n="copy"></button></div>
@@ -168,6 +169,46 @@
       <div class="opts" id="v-opts"></div>
       <div class="center hidden" id="v-handover"><p data-i18n="pass_phone"></p><button class="btn btn-primary" id="v-ready" data-i18n="ready"></button></div>
     </div>
+  </section>
+
+
+  <!-- Online duel lobby -->
+  <section id="scr-duel" class="screen">
+    <header class="bar-back"><button class="btn-ghost" id="d-back">‹</button><h2 id="d-title"></h2></header>
+    <div class="pad">
+      <div id="d-login" class="hidden"><p class="hint" id="d-login-t"></p><button class="btn btn-primary" id="d-gologin" style="width:100%"></button></div>
+      <div id="d-menu">
+        <button class="btn btn-primary big" id="d-create" style="width:100%;margin-bottom:14px"></button>
+        <p class="hint" id="d-or" style="text-align:center"></p>
+        <input id="d-code" maxlength="5" dir="ltr" autocomplete="off" autocapitalize="characters" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:14px;font-family:inherit;font-size:22px;letter-spacing:6px;text-align:center;margin-bottom:8px;text-transform:uppercase">
+        <button class="btn btn-ghost2" id="d-join" style="width:100%"></button>
+      </div>
+      <div id="d-wait" class="hidden center">
+        <p class="hint" id="d-wait-t"></p>
+        <div id="d-room" dir="ltr" style="font-size:44px;font-weight:800;letter-spacing:10px;color:var(--gold);margin:10px 0"></div>
+        <div class="link-box"><input id="d-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link" data-i18n="copy"></button></div>
+        <button class="btn btn-ghost2" id="d-share" style="margin-top:10px"></button>
+        <p class="hint" id="d-wait-s" style="margin-top:14px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Online duel play -->
+  <section id="scr-duel-play" class="screen">
+    <div class="quiz-top">
+      <div class="q-progress"><div id="dp-bar"></div></div>
+      <div class="q-meta"><span id="dp-count"></span><span id="dp-score"></span>
+        <div class="timer-ring" id="dp-ring"><svg width="56" height="56" viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="24" fill="none" stroke-width="5"/><circle class="ring-fg" id="dp-ringfg" cx="28" cy="28" r="24" fill="none" stroke-width="5" stroke-dasharray="150.8" stroke-dashoffset="0"/></svg><div class="ring-num" id="dp-timer">15</div></div>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="turn-banner" id="dp-names"></div>
+      <div class="hint center" id="dp-status" style="min-height:22px"></div>
+      <h2 class="q-text" id="dp-text"></h2>
+      <div class="pitch-wrap hidden" id="dp-pitch-wrap"><svg id="dp-pitch" viewBox="0 0 105 68" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="opts" id="dp-opts"></div>
+    </div>
+    <div id="dp-count-ov" class="hidden" style="position:fixed;inset:0;background:rgba(5,10,20,.92);display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:50"><div id="dp-count-n" style="font-size:96px;font-weight:800;color:var(--gold)"></div><div id="dp-count-t" class="hint"></div></div>
   </section>
 
   <!-- Results -->
@@ -255,8 +296,8 @@
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='13';
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});}
+window.__z14v='14';
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=14").catch(()=>{});}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -266,12 +307,13 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=13"></script>
-<script src="data-tactical.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="app2.js?v=13"></script>
+<script src="data-quiz.js?v=14"></script>
+<script src="data-tactical.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="app2.js?v=14"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app3.js?v=13"></script>
-<script src="app4.js?v=13"></script>
+<script src="app3.js?v=14"></script>
+<script src="app4.js?v=14"></script>
+<script src="app5.js?v=14"></script>
 </body>
 </html>

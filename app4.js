@@ -102,5 +102,5 @@ function wire(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wire();renderAcct();});
 else{wire();renderAcct();}
-window.__z14s={login:login,signup:signup,logout:logout,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
+window.__z14s={rpc:function(n,x){return sb.rpc(n,x);},login:login,signup:signup,logout:logout,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
 })();
