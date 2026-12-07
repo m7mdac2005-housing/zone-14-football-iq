@@ -45,3 +45,8 @@
   };
  });
 })();
+;(function(){
+ var ab=document.getElementById('acct-box');
+ if(ab&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){if(window.__z14card)window.__z14card.render();},120);}).observe(ab,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});}
+ var dc=document.getElementById('d-code');if(dc&&!dc.placeholder)dc.placeholder='كود الغرفة';
+})();
