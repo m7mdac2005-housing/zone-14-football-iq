@@ -185,3 +185,6 @@ body{background:linear-gradient(rgba(3,10,9,.25),rgba(3,10,9,.62)),url(img/bg_ai
 .bnav{background:rgba(6,14,12,.92)!important;border:1px solid rgba(46,229,157,.25)!important}
 .bnav button.on{color:#7dffb8!important;background:rgba(46,229,157,.16)!important;box-shadow:0 0 14px rgba(46,229,157,.55),inset 0 0 0 1px rgba(46,229,157,.6)}
 .chip.gold{color:#7dffb8}
+#hh-xp{direction:ltr;unicode-bidi:isolate}
+.menu-card[data-go=daily]{min-height:120px;background-position:50% 38%!important}
+.foot-note{background:rgba(8,18,16,.7);border:1px solid rgba(46,229,157,.3);border-radius:16px;padding:12px 14px;color:#dbe7f2!important}
