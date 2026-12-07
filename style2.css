@@ -251,3 +251,4 @@ html[dir=ltr] .menu-card{background-position:right center!important}
  .hero-title{max-width:88%}.hero-sub{max-width:92%}
 }
 @media (min-width:900px){.hero-card{max-width:100%}}
+@media (max-width:400px){.bnav{padding-inline:4px;gap:0}.bnav>*{flex:1 1 0;min-width:0;padding-inline:2px}.bnav>* span{font-size:10.5px;white-space:nowrap}}
