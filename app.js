@@ -5,7 +5,7 @@
 /* ---------- i18n ---------- */
 const I = {
 ar:{
- tagline:'Football From A Different Angle · كورة من زاوية مختلفة',start:'يلا نلعب ⚽',
+ tagline:'Football From A Different Angle · كورة من زاوية مختلفة',start:'يلا نلعب',
  m_quiz:'Football Quiz',m_quiz_sub:'اختبر معلوماتك الكروية · 10 أسئلة',
  m_tact:'Tactical Master',m_tact_sub:'قرارات تكتيكية على الملعب',
  m_versus:'تحدي 1 ضد 1',m_versus_sub:'على نفس الموبايل أو مع صديق',
@@ -13,29 +13,33 @@ ar:{
  m_board:'الترتيب',m_board_sub:'أعلى النتائج (على جهازك)',
  m_badges:'الإنجازات',m_badges_sub:'الأوسمة اللي كسبتها',
  beta_note:'نسخة تجريبية أولى (MVP) — النقاط والترتيب بيتسجلوا على جهازك. الحسابات والترتيب العام جايين قريب.',
- pick_diff:'اختار مستوى الصعوبة',d_easy:'سهل 😎',d_mid:'متوسط ⚽',d_hard:'صعب 🔥',d_expert:'خبير 🧠',
+ pick_diff:'اختار مستوى الصعوبة',d_easy:'سهل',d_mid:'متوسط',d_hard:'صعب',d_expert:'خبير',
  quiz_rules:'10 أسئلة · لكل سؤال 15 ثانية · الإجابة الصح 100 نقطة + بونص سرعة لحد 50',
  why:'التفسير التكتيكي',ans_explain:'ليه؟',src_label:'المصدر',next:'التالي',home:'الرئيسية',play_again:'العب تاني',
  v_local:'على نفس الموبايل',v_local_sub:'لاعبين بالدور · 3 جولات',
  v_friend:'تحدي صديق برابط',v_friend_sub:'العب وابعتله لينك بنتيجتك',
  v_friend_how:'هتلعب 10 أسئلة، وبعدها يظهرلك لينك تبعته لصاحبك. هو يلعب نفس الأسئلة ويشوف مين كسب. (النتايج على الشرف في النسخة دي)',
- share:'شارك نتيجتك 📣',copied:'اتنسخ!', copy:'نسخ',pass_phone:'ادّي الموبايل للاعب التاني 👇',ready:'أنا جاهز',
+ share:'شارك نتيجتك',copied:'اتنسخ!', copy:'نسخ',pass_phone:'ادّي الموبايل للاعب التاني',ready:'أنا جاهز',
  profile:'الملف الشخصي',your_name:'اسمك',save:'حفظ',
  board_note:'الترتيب ده محلي على جهازك بس في النسخة الأولى. الترتيب العام هييجي مع الحسابات.',
- correct:'صح! ✅',wrong:'غلط ❌',time_up:'الوقت خلص ⏰',
+ correct:'صح!',wrong:'غلط',time_up:'الوقت خلص',
  cats:{history:'تاريخ الكورة',clubs:'أندية ومنتخبات',tournaments:'بطولات ونهائيات',players:'لاعيبة ومدربين',rules:'قوانين وإحصائيات',tactics:'خطط وتشكيلات'},
- daily_done:'لعبت تحدي النهارده ✅ ارجع بكرة',streak:'سلسلة الأيام',level:'مستوى',
+ daily_done:'لعبت تحدي النهارده، ارجع بكرة',streak:'سلسلة الأيام',level:'مستوى',
  hello:'أهلًا',guest:'ضيف',xp:'نقطة خبرة',
- r_great:'ممتاز! 🏆',r_good:'كويس جدًا 👏',r_ok:'مش وحش 💪',r_bad:'ركز أكتر 📚',
- win:'كسبان! 🏆',lose:'خسران 😢',draw:'تعادل 🤝',
- v_round1:'الجولة 1: أسئلة كورة (5)',v_round2:'الجولة 2: تكتيك (3)',v_round3:'الجولة الفاصلة ⚡',
- v_final:'النتيجة النهائية',challenge_me:'العب وتحداني 💪',your_score:'نتيجتك',friend_score:'نتيجة صاحبك',
+ r_great:'ممتاز!',r_good:'كويس جدًا',r_ok:'مش وحش',r_bad:'ركز أكتر',
+ win:'كسبان!',lose:'خسران',draw:'تعادل',
+ v_round1:'الجولة 1: أسئلة كورة (5)',v_round2:'الجولة 2: تكتيك (3)',v_round3:'الجولة الفاصلة',
+ v_final:'النتيجة النهائية',challenge_me:'العب وتحداني',your_score:'نتيجتك',friend_score:'نتيجة صاحبك',
  badge_first:{n:'أول خطوة',d:'لعبت أول ماتش'},badge_sharp:{n:'قناص',d:'10/10 في كويز'},
  badge_tact:{n:'عبقري تكتيكي',d:'5 إجابات تكتيكية صح ورا بعض'},badge_streak3:{n:'مواظب',d:'سلسلة 3 أيام'},
- badge_vs:{n:'المتحدي',d:'كسبت ماتش 1 ضد 1'},badge_daily:{n:'يومي',d:'لعبت التحدي اليومي'}
+ badge_vs:{n:'المتحدي',d:'كسبت ماتش 1 ضد 1'},badge_daily:{n:'يومي',d:'لعبت التحدي اليومي'},main_mode:'الوضع الرئيسي',play_now:'العب دلوقتي',tagline2:'Think Like a Manager · فكّر كمدرب',m_profile_sub:'مستواك وإحصائياتك',
+ d_easy_s:'للإحماء',d_mid_s:'التحدي المعتاد',d_hard_s:'لأهل الكورة',d_expert_s:'للعباقرة بس',
+ ft:'FULL TIME · صافرة النهاية',career:'مسيرتك',st_played:'ماتش',st_acc:'الدقة',st_wins:'فوز 1v1',st_perfect:'علامة كاملة',st_tact:'تكتيك صح',
+ next_rank:'الرتبة الجاية',correct_l:'صح',acc_l:'الدقة',days_l:'أيام',
+ ranks:['المبتدئ','الواعد','المحلل','التكتيكي','الاستراتيجي','عبقري كرة القدم']
 },
 en:{
- tagline:'Football From A Different Angle',start:'Let\'s play ⚽',
+ tagline:'Football From A Different Angle',start:'Let\'s play',
  m_quiz:'Football Quiz',m_quiz_sub:'Test your football knowledge · 10 questions',
  m_tact:'Tactical Master',m_tact_sub:'Tactical decisions on the pitch',
  m_versus:'1 VS 1 Challenge',m_versus_sub:'Same device or with a friend',
@@ -43,26 +47,31 @@ en:{
  m_board:'Leaderboard',m_board_sub:'Top scores (on this device)',
  m_badges:'Achievements',m_badges_sub:'Badges you earned',
  beta_note:'Early MVP build — scores and leaderboard are stored on this device. Accounts and global ranking are coming soon.',
- pick_diff:'Pick a difficulty',d_easy:'Easy 😎',d_mid:'Medium ⚽',d_hard:'Hard 🔥',d_expert:'Expert 🧠',
+ pick_diff:'Pick a difficulty',d_easy:'Easy',d_mid:'Medium',d_hard:'Hard',d_expert:'Expert',
  quiz_rules:'10 questions · 15 seconds each · correct answer = 100 pts + up to 50 speed bonus',
  why:'Tactical explanation',ans_explain:'Why?',src_label:'Source',next:'Next',home:'Home',play_again:'Play again',
  v_local:'Same device',v_local_sub:'Two players taking turns · 3 rounds',
  v_friend:'Challenge a friend by link',v_friend_sub:'Play, then send them a link with your score',
  v_friend_how:'You play 10 questions, then you get a link to send your friend. They play the same questions and see who won. (Scores are on the honor system in this build)',
- share:'Share your score 📣',copied:'Copied!', copy:'Copy',pass_phone:'Pass the phone to the other player 👇',ready:'I\'m ready',
+ share:'Share your score',copied:'Copied!', copy:'Copy',pass_phone:'Pass the phone to the other player',ready:'I\'m ready',
  profile:'Profile',your_name:'Your name',save:'Save',
  board_note:'This leaderboard is local to this device in the first build. Global ranking comes with accounts.',
- correct:'Correct! ✅',wrong:'Wrong ❌',time_up:'Time\'s up ⏰',
+ correct:'Correct!',wrong:'Wrong',time_up:'Time\'s up',
  cats:{history:'History',clubs:'Clubs & Nations',tournaments:'Tournaments',players:'Players & Coaches',rules:'Rules & Stats',tactics:'Formations'},
- daily_done:'You played today\'s challenge ✅ come back tomorrow',streak:'day streak',level:'Level',
+ daily_done:'You played today\'s challenge, come back tomorrow',streak:'day streak',level:'Level',
  hello:'Hello',guest:'Guest',xp:'XP',
- r_great:'Excellent! 🏆',r_good:'Very good 👏',r_ok:'Not bad 💪',r_bad:'Focus more 📚',
- win:'You win! 🏆',lose:'You lose 😢',draw:'Draw 🤝',
- v_round1:'Round 1: Quiz (5)',v_round2:'Round 2: Tactical (3)',v_round3:'Tiebreaker ⚡',
- v_final:'Final score',challenge_me:'Beat me if you can 💪',your_score:'Your score',friend_score:'Friend\'s score',
+ r_great:'Excellent!',r_good:'Very good',r_ok:'Not bad',r_bad:'Focus more',
+ win:'You win!',lose:'You lose',draw:'Draw',
+ v_round1:'Round 1: Quiz (5)',v_round2:'Round 2: Tactical (3)',v_round3:'Tiebreaker',
+ v_final:'Final score',challenge_me:'Beat me if you can',your_score:'Your score',friend_score:'Friend\'s score',
  badge_first:{n:'First step',d:'Played your first match'},badge_sharp:{n:'Sharpshooter',d:'10/10 in a quiz'},
  badge_tact:{n:'Tactical Genius',d:'5 tactical answers right in a row'},badge_streak3:{n:'Regular',d:'3-day streak'},
  badge_vs:{n:'Challenger',d:'Won a 1 VS 1 match'},badge_daily:{n:'Daily',d:'Played the daily challenge'}
+,main_mode:'MAIN MODE',play_now:'Play now',tagline2:'Think Like a Manager',m_profile_sub:'Your level and stats',
+ d_easy_s:'Warm-up',d_mid_s:'The usual test',d_hard_s:'For football people',d_expert_s:'Geniuses only',
+ ft:'FULL TIME',career:'Your career',st_played:'Matches',st_acc:'Accuracy',st_wins:'1v1 wins',st_perfect:'Perfect scores',st_tact:'Tactical right',
+ next_rank:'Next rank',correct_l:'Correct',acc_l:'Accuracy',days_l:'days',
+ ranks:['Rookie','Prospect','Analyst','Tactician','Strategist','Football Genius']
 }};
 
 
@@ -122,8 +131,25 @@ const profile={
  get badges(){return store.get('badges',[])},
  get streak(){return store.get('streak',{count:0,last:''})},
  get tactRow(){return store.get('tactrow',0)},
- set tactRow(v){store.set('tactrow',v)}
+ set tactRow(v){store.set('tactrow',v)},
+ get stats(){return store.get('stats',{played:0,correct:0,total:0,wins:0,perfect:0,tact:0})},
+ set stats(v){store.set('stats',v)}
 };
+function statAdd(patch){
+ const st=profile.stats;
+ for(const k in patch)st[k]=(st[k]||0)+patch[k];
+ profile.stats=st;
+}
+function rankOf(st,xp){
+ const acc=st.total>0?st.correct/st.total*100:0;
+ if(st.played>=40&&acc>=85&&st.tact>=50)return 5;
+ if(st.played>=20&&acc>=75&&st.tact>=25)return 4;
+ if(acc>=65&&st.tact>=10)return 3;
+ if(st.total>=20&&acc>=50)return 2;
+ if(st.played>=5)return 1;
+ return 0;
+}
+const RANK_XP=[0,150,400,800,1500,2600];
 function t(k){return I[lang][k]!==undefined?I[lang][k]:k;}
 function catName(c){return I[lang].cats[c]||c;}
 function levelOf(xp){return Math.floor(Math.sqrt(xp/300))+1;}
@@ -176,11 +202,13 @@ function applyLang(){
  document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=t(el.getAttribute('data-i18n'));if(typeof v==='string')el.textContent=v;});
  setTxt('btn-lang',(lang==='ar')?'EN':'ع');
- setTxt('hello-name',t('hello')+' '+(profile.name||t('guest'))+' 👋');
+ setTxt('hello-name',t('hello')+' '+(profile.name||t('guest')));
  const sc=touchStreak();
- setTxt('streak-line','🔥 '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak')));
+ const sl=document.getElementById('streak-line');
+ if(sl)sl.innerHTML='<svg><use href="#i-flame"/></svg> '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak'));
  setTxt('chip-level','Lv '+levelOf(profile.xp));
- setTxt('btn-sound',soundOn?'🔊':'🔇');
+ const si=document.querySelector('#btn-sound use');
+ if(si)si.setAttribute('href',soundOn?'#i-sound':'#i-soundoff');
  const p1=document.getElementById('v-name1'),p2=document.getElementById('v-name2');
  if(p1)p1.placeholder=(lang==='ar')?'اسم اللاعب 1':'Player 1 name';
  if(p2)p2.placeholder=(lang==='ar')?'اسم اللاعب 2':'Player 2 name';
@@ -207,7 +235,7 @@ function renderQ(){
  const q=Q.qs[Q.i];
  document.getElementById('q-bar').style.width=(Q.i/Q.qs.length*100)+'%';
  document.getElementById('q-count').textContent=(Q.i+1)+' / '+Q.qs.length;
- document.getElementById('q-score').textContent=Q.score+' ⭐';
+ document.getElementById('q-score').textContent=Q.score;
  document.getElementById('q-explain').classList.add('hidden');
  document.getElementById('q-cat').textContent=catName(q.c);
  document.getElementById('q-text').textContent=q[lang].q;
@@ -253,7 +281,7 @@ function answerQ(idx,q){
   else if(i===idx){b.classList.remove('dim');b.classList.add('wrong');}
  });
  Q.score+=pts;
- document.getElementById('q-score').textContent=Q.score+' ⭐';
+ document.getElementById('q-score').textContent=Q.score;
  if(pts>0){const pop=document.createElement('div');pop.className='score-pop';pop.textContent='+'+pts;document.body.appendChild(pop);setTimeout(()=>pop.remove(),950);}
  const hasE=!!q.e;
  if(hasE){
@@ -267,28 +295,41 @@ function answerQ(idx,q){
 }
 function endQuiz(){
  clearInterval(timerInt);
- addXP(Math.round(Q.score/10)+Q.correct*5);
+ const gained=Math.round(Q.score/10)+Q.correct*5;
+ addXP(gained);
  award('first');
- if(Q.mode==='quiz'&&Q.correct===Q.qs.length&&Q.qs.length>=10)award('sharp');
+ const perfect=(Q.correct===Q.qs.length&&Q.qs.length>=10);
+ if(Q.mode==='quiz'&&perfect)award('sharp');
  if(Q.mode==='quiz'||Q.mode==='daily'){saveScore(Q.mode,Q.score);}
  if(Q.mode==='daily')award('daily');
+ statAdd({played:1,correct:Q.correct,total:Q.qs.length,perfect:perfect?1:0});
  if(Q.onDone){Q.onDone(Q);return;}
  const ratio=Q.correct/Q.qs.length;
  showResult({
-  emoji:ratio>=0.8?'🏆':ratio>=0.5?'👏':'📚',
+  verdict:ratio>=0.8?'win':ratio>=0.4?'ok':'bad',
   title:ratio>=0.8?t('r_great'):ratio>=0.6?t('r_good'):ratio>=0.4?t('r_ok'):t('r_bad'),
   score:Q.score,
-  detail:Q.correct+' / '+Q.qs.length+' ✅',
-  xp:'+'+(Math.round(Q.score/10)+Q.correct*5)+' '+t('xp')
+  stats:[{v:Q.correct+'/'+Q.qs.length,k:t('correct_l')},{v:Math.round(ratio*100)+'%',k:t('acc_l')},{v:levelOf(profile.xp),k:t('level')}],
+  detail:catName(Q.qs[0]?Q.qs[0].c:'')||'',
+  xp:'+'+gained+' '+t('xp')
  });
 }
 function showResult(o){
- document.getElementById('r-emoji').textContent=o.emoji;
+ const vEl=document.getElementById('r-emoji');
+ const verdict=o.verdict||(o.emoji==='🏆'||o.emoji==='🧠'||o.emoji==='⚔️'?'win':(o.emoji==='😢'||o.emoji==='📚'?'bad':'ok'));
+ const ico=verdict==='win'?'#i-trophy':verdict==='ok'?'#i-medal':'#i-target';
+ vEl.className='r-verdict'+(verdict==='win'?'':' silver');
+ vEl.innerHTML='<svg><use href="'+ico+'"/></svg>';
  document.getElementById('r-title').textContent=o.title;
  const scEl=document.getElementById('r-score');
- (function countUp(target){let cur=0;const steps=Math.min(40,target);if(steps<=0){scEl.textContent=target;return;}const inc=target/steps;const iv=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(iv);}scEl.textContent=Math.round(cur);},28);})(o.score||0);
+ if(typeof o.score==='number'){
+  (function countUp(target){let cur=0;const steps=Math.min(40,Math.max(1,target));const inc=target/steps;const iv=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(iv);}scEl.textContent=Math.round(cur);},28);})(o.score);
+ }else{scEl.textContent=o.score!==undefined&&o.score!==null?o.score:'';}
+ const stBox=document.getElementById('r-stats');
+ if(o.stats&&o.stats.length){stBox.style.display='';stBox.innerHTML=o.stats.map(function(x){return '<div class="r-stat"><b>'+x.v+'</b><span>'+x.k+'</span></div>';}).join('');}
+ else{stBox.style.display='none';stBox.innerHTML='';}
  sfx.whistle();buzz([80,60,80]);
- if((o.score||0)>0&&(o.emoji==='🏆'||o.emoji==='🧠'||o.emoji==='⚔️'))setTimeout(confetti,250);
+ if((o.score||0)>0&&verdict==='win')setTimeout(confetti,250);
  document.getElementById('r-detail').innerHTML=o.detail||'';
  document.getElementById('r-xp').textContent=o.xp||'';
  const ch=document.getElementById('r-challenge');
@@ -298,15 +339,15 @@ function showResult(o){
  show('result');
 }
 document.addEventListener('click',function(e){
- if(e.target&&e.target.id==='btn-sound'){soundOn=!soundOn;localStorage.setItem('z14iq_sound',soundOn?'on':'off');e.target.textContent=soundOn?'🔊':'🔇';sfx.click();}
+ if(e.target&&e.target.closest&&e.target.closest('#btn-sound')){soundOn=!soundOn;localStorage.setItem('z14iq_sound',soundOn?'on':'off');const u=document.querySelector('#btn-sound use');if(u)u.setAttribute('href',soundOn?'#i-sound':'#i-soundoff');sfx.click();}
  if(e.target&&(e.target.id==='btn-copy-link'||e.target.id==='btn-copy-link2')){const inp=e.target.previousElementSibling;if(inp){inp.select();try{navigator.clipboard.writeText(inp.value);}catch(err){document.execCommand('copy');}toast(t('copied'));}}
  if(e.target&&e.target.id==='r-share'){
-  const txt='ZONE 14 FOOTBALL IQ ⚽ — '+document.getElementById('r-title').textContent+' '+document.getElementById('r-score').textContent+' ⭐ '+location.href;
+  const txt='ZONE 14 FOOTBALL IQ — '+document.getElementById('r-title').textContent+' '+document.getElementById('r-score').textContent+' — '+location.href;
   if(navigator.share){navigator.share({title:'ZONE 14 FOOTBALL IQ',text:txt,url:location.href}).catch(()=>{});}
   else{try{navigator.clipboard.writeText(txt);}catch(err){}toast(t('copied'));}
  }
  if(e.target&&(e.target.id==='btn-start'||e.target.classList.contains('menu-card')||e.target.classList.contains('diff-btn')))sfx.click();
 });
 window.__z14ready=true;
-window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,logErr:logErr,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress};
+window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,logErr:logErr,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress,statAdd:statAdd,rankOf:rankOf,RANK_XP:RANK_XP};
 })();

@@ -95,11 +95,13 @@ function endVersus(){
  const w=V.p[0].s>V.p[1].s?0:V.p[1].s>V.p[0].s?1:-1;
  Z.addXP(100);Z.award('first');if(w>=0)Z.award('vs');
  const lang=Z.getLang();
+ Z.statAdd({played:1,correct:V.p[0].c,total:V.r1.length+V.r2.length+V.p[0].c,wins:(w===0)?1:0});
  Z.showResult({
-  emoji:w>=0?'🏆':'🤝',
+  verdict:w===0?'win':w===1?'bad':'ok',
   title:w>=0?((V.p[w].n||(w===0?'Player 1':'Player 2'))+' '+(lang==='ar'?'كسب!':'wins!')):Z.t('draw'),
   score:V.p[0].s+' - '+V.p[1].s,
-  detail:Z.t('v_final'),
+  stats:[{v:V.p[0].c,k:(V.p[0].n||'P1')+' '+Z.t('correct_l')},{v:V.p[1].c,k:(V.p[1].n||'P2')+' '+Z.t('correct_l')},{v:V.p[0].s+V.p[1].s,k:Z.t('v_final')}],
+  detail:'',
   xp:'+100 XP',
   again:startVersusLocal
  });
@@ -115,7 +117,7 @@ function startFriendChallenge(){
   const name=Z.profile.name||'Z14';
   const link=location.origin+location.pathname+'#c='+seed+'-'+Q.score+'-'+b64(name);
   Z.showResult({
-   emoji:'🔗',
+   verdict:'ok',
    title:Z.getLang()==='ar'?'ابعت اللينك لصاحبك!':'Send the link to your friend!',
    score:Q.score,
    detail:Z.t('v_friend_how'),
@@ -134,8 +136,9 @@ function handleIncomingChallenge(hash){
   alert(theirName+': '+Z.t('challenge_me')+' ('+theirScore+' ⭐)');
   Z.startQuiz({questions:qs,mode:'friend',onDone:function(Q){
    const win=Q.score>theirScore,draw=Q.score===theirScore;
+   Z.statAdd({wins:win?1:0});
    Z.showResult({
-    emoji:win?'🏆':draw?'🤝':'😢',
+    verdict:win?'win':draw?'ok':'bad',
     title:win?Z.t('win'):draw?Z.t('draw'):Z.t('lose'),
     score:Q.score+' - '+theirScore,
     detail:Z.t('your_score')+': '+Q.score+'<br>'+theirName+': '+theirScore,
@@ -158,10 +161,11 @@ function startDaily(){
  Z.startQuiz({questions:qs,mode:'daily',onDone:function(Q){
   Z.store.set(key,Q.score);
   Z.showResult({
-   emoji:'📅',
+   verdict:Q.correct>=8?'win':'ok',
    title:Z.t('m_daily'),
    score:Q.score,
-   detail:Q.correct+' / '+Q.qs.length+' ✅',
+   stats:[{v:Q.correct+'/'+Q.qs.length,k:Z.t('correct_l')},{v:Math.round(Q.correct/Q.qs.length*100)+'%',k:Z.t('acc_l')},{v:Z.store.get('streak',{count:0}).count,k:Z.t('days_l')}],
+   detail:'',
    xp:'+'+(Math.round(Q.score/10)+Q.correct*5)+' XP',
    again:function(){Z.show('home');}
   });
@@ -178,15 +182,16 @@ function renderBoard(){
  b.forEach(function(r,i){
   const d=document.createElement('div');
   d.className='board-row'+((r.n===me&&me)?' me':'');
-  d.innerHTML='<span class="board-rank">'+(i+1)+'</span><span>'+r.n+'</span><span class="q-cat">'+(r.m==='daily'?'📅':'❓')+'</span><span>'+r.s+' ⭐</span>';
+  const mode=Z.t(r.m==='daily'?'m_daily':'m_quiz');
+  d.innerHTML='<span class="board-rank">'+(i+1)+'</span><span class="board-name">'+r.n+'<small>'+mode+'</small></span><span class="board-score">'+r.s+'</span>';
   box.appendChild(d);
  });
 }
 function renderBadges(){
  const got=Z.profile.badges;
  const defs=[
-  {id:'first',icon:'👣'},{id:'sharp',icon:'🎯'},{id:'tact',icon:'🧠'},
-  {id:'streak3',icon:'🔥'},{id:'vs',icon:'⚔️'},{id:'daily',icon:'📅'}
+  {id:'first',icon:'i-flag'},{id:'sharp',icon:'i-target'},{id:'tact',icon:'i-tactics'},
+  {id:'streak3',icon:'i-flame'},{id:'vs',icon:'i-versus'},{id:'daily',icon:'i-daily'}
  ];
  const box=document.getElementById('badge-list');box.innerHTML='';
  defs.forEach(function(d){
@@ -194,16 +199,30 @@ function renderBadges(){
   const has=got.indexOf(d.id)>=0;
   const el=document.createElement('div');
   el.className='badge'+(has?'':' locked');
-  el.innerHTML='<div class="b-ico">'+d.icon+'</div><div class="b-n">'+(info.n||d.id)+'</div><div class="b-d">'+(info.d||'')+'</div>';
+  el.innerHTML='<svg><use href="#'+d.icon+'"/></svg><b>'+(info.n||d.id)+'</b><small>'+(info.d||'')+'</small>';
   box.appendChild(el);
  });
 }
 function renderProfile(){
- document.getElementById('p-name').value=Z.profile.name;
+ const pnEl=document.getElementById('p-name');
+ pnEl.value=Z.profile.name;pnEl.placeholder=Z.t('your_name');
  const xp=Z.profile.xp;
+ const st=Z.profile.stats;
+ const rk=Z.rankOf(st,xp),ranks=Z.t('ranks');
+ const av=document.getElementById('p-avatar');
+ av.textContent=(Z.profile.name||'Z').trim().charAt(0).toUpperCase()||'Z';
  document.getElementById('p-level').textContent=Z.t('level')+' '+Z.levelOf(xp);
+ document.getElementById('p-rank').textContent=ranks[rk]||rk;
  document.getElementById('p-xpbar').style.width=Z.levelProgress(xp)+'%';
  document.getElementById('p-xpnum').textContent=xp+' XP';
+ const nx=document.getElementById('p-nextrank');
+ if(rk<5){nx.textContent=Z.t('next_rank')+': '+(ranks[rk+1]||'')+' · '+Math.max(0,Z.RANK_XP[rk+1]-xp)+' XP';}
+ else nx.textContent=ranks[5];
+ const acc=st.total>0?Math.round(st.correct/st.total*100)+'%':'0%';
+ const set=function(id,v){const e=document.getElementById(id);if(e)e.textContent=v;};
+ set('st-played',st.played||0);set('st-acc',acc);
+ set('st-streak',Z.store.get('streak',{count:0}).count);
+ set('st-wins',st.wins||0);set('st-perfect',st.perfect||0);set('st-tact',st.tact||0);
 }
 
 /* ---------- wiring ---------- */
@@ -219,6 +238,7 @@ function bind(){
    else if(g==='daily')startDaily();
    else if(g==='leaderboard'){renderBoard();Z.show('leaderboard');}
    else if(g==='badges'){renderBadges();Z.show('badges');}
+   else if(g==='profile'){renderProfile();Z.show('profile');}
   });
  });
  on('btn-start',function(){Z.show('home');});
@@ -271,6 +291,8 @@ document.addEventListener('DOMContentLoaded',function(){
   if(m[1]==='quiz')Z.startQuiz({questions:Z.pickQuestions(10,0,'test'),mode:'quiz'});
   else if(m[1]==='tactical')ZT.startTactical({seed:'test'});
   else if(m[1]==='versus')startVersusLocal();
+  else if(m[1]==='result')Z.showResult({verdict:'win',title:Z.t('r_great'),score:1250,stats:[{v:'9/10',k:Z.t('correct_l')},{v:'90%',k:Z.t('acc_l')},{v:'4',k:Z.t('level')}],detail:'',xp:'+170 XP'});
+  else if(m[1]==='profile'){renderProfile();Z.show('profile');}
   else Z.show(m[1]);
  }
 });

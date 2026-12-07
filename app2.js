@@ -125,7 +125,8 @@ document.addEventListener('click',function(e){
    Z.addXP(T.correct*15);
    Z.award('first');
    if(T.onDone){T.onDone(T);return;}
-   Z.showResult({emoji:T.correct>=T.list.length*0.7?'🧠':'📋',title:'Tactical Master',score:T.score,detail:T.correct+' / '+T.list.length+' ✅',xp:'+'+(T.correct*15)+' XP'});
+   Z.statAdd({played:1,correct:T.correct,total:T.list.length,tact:T.correct});
+   Z.showResult({verdict:T.correct>=T.list.length*0.7?'win':'ok',title:'Tactical Master',score:T.score,stats:[{v:T.correct+'/'+T.list.length,k:Z.t('correct_l')},{v:Math.round(T.correct/T.list.length*100)+'%',k:Z.t('acc_l')},{v:Z.levelOf(Z.profile.xp),k:Z.t('level')}],detail:'',xp:'+'+(T.correct*15)+' XP'});
   }else renderT();
  }
 });

@@ -3,40 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ZONE 14 FOOTBALL IQ</title>
-<meta name="theme-color" content="#05070c">
-<link rel="manifest" href="manifest.json?v=10">
+<title>ZONE 14 — Football IQ</title>
+<meta name="theme-color" content="#070b12">
+<link rel="manifest" href="manifest.json?v=11">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="ZONE 14 FOOTBALL IQ - اختبر ذكاءك الكروي: أسئلة، تكتيك، تحديات يومية">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2e4d' transform='rotate(-6 32 32)'/%3E%3Ctext x='32' y='44' font-size='30' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'%3E14%3C/text%3E%3C/svg%3E">
+<meta name="description" content="ZONE 14 — Think Like a Manager: كورة من زاوية مختلفة">
+<link rel="icon" href="logo.svg?v=11" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></symbol>
+ <symbol id="i-quiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1 1-1.1 1.9"/><circle cx="12" cy="16.9" r=".4" fill="currentColor"/></symbol>
+ <symbol id="i-tactics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M12 4.5v15M3.5 12h17"/><circle cx="12" cy="12" r="2.6"/></symbol>
+ <symbol id="i-versus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5.2m0 0L6.8 9.6M9.2 12l-2.4 2.4M20 12h-5.2m0 0l2.4-2.4M14.8 12l2.4 2.4"/></symbol>
+ <symbol id="i-daily" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.3 14.6l2 2 3.8-4"/></symbol>
+ <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5H5.2a2.8 2.8 0 0 0 2.9 3.6M16 5h2.8a2.8 2.8 0 0 1-2.9 3.6M12 12.5V15M9 20h6M10 15h4l-.7 5h-2.6z"/></symbol>
+ <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5"/><path d="M12 12.6l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z" fill="currentColor" stroke="none"/><path d="M8.7 10 5 3.5h4l3 5 3-5h4l-3.7 6.5"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5.3 20a6.8 6.8 0 0 1 13.4 0"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.8v4.4h3.2L11.5 19V5L7.2 9.8z" fill="currentColor" stroke="none"/><path d="M14.5 9.2a4 4 0 0 1 0 5.6M17.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+ <symbol id="i-soundoff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9.8v4.4h3.2L11.5 19V5L7.2 9.8z" fill="currentColor" stroke="none"/><path d="M15 9.5l6 5.8M21 9.5l-6 5.8"/></symbol>
+ <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c.9 2.6-1.9 4-1.9 6.6a4.7 4.7 0 0 0 9.4.2c.1-2-1-3.6-2.1-4.6-.4 1.4-1.3 2-2.3 2.1.6-1.9-.9-3.7-3.1-4.3z"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.8V21M6 4.6h11.2l-2.6 3.4 2.6 3.4H6"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="5.6" r="2.4"/><circle cx="18" cy="18.4" r="2.4"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></symbol>
+</svg>
+<div class="stadium"><div class="st-light l"><i></i></div><div class="st-light r"><i></i></div><div class="st-pitch"></div><div class="st-vignette"></div></div>
 <div id="app">
 
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <span class="splash-ball" style="top:12%;left:14%">⚽</span><span class="splash-ball" style="top:22%;right:12%;animation-delay:1.4s">⚽</span><span class="splash-ball" style="bottom:26%;left:10%;animation-delay:2.6s;font-size:16px">🥅</span>
-      <div class="logo-badge">14</div>
-      <h1 class="game-title">ZONE 14<br>FOOTBALL IQ</h1>
-      <p class="tagline" data-i18n="tagline">Football From A Different Angle · كورة من زاوية مختلفة</p>
-      <button class="btn btn-primary big btn-shine" id="btn-start" data-i18n="start">يلا نلعب ⚽</button>
+      <img class="splash-logo" src="logo.svg?v=11" alt="ZONE 14">
+      <h1 class="game-title">ZONE <b>14</b><br>FOOTBALL IQ</h1>
+      <p class="tagline" data-i18n="tagline">Football From A Different Angle</p>
+      <button class="btn btn-primary big" id="btn-start"><svg><use href="#i-play"/></svg><span data-i18n="start">يلا نلعب</span></button>
+      <p class="kickoff-note" data-i18n="tagline2">Think Like a Manager</p>
     </div>
   </section>
 
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><span class="mini-badge">14</span> ZONE 14 IQ</div>
+      <div class="brand"><img src="logo.svg?v=11" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b></div>
       <div class="top-actions">
-        <button class="chip" id="chip-profile" title="Profile"><span id="chip-level">Lv 1</span> ⚽</button>
-        <button class="chip" id="btn-sound" title="Sound">🔊</button>
+        <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
+        <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
         <button class="chip" id="btn-lang">EN</button>
       </div>
     </header>
@@ -44,13 +64,20 @@
       <div class="hello" id="hello-name"></div>
       <div class="streak" id="streak-line"></div>
     </div>
+    <button class="hero-card" data-go="quiz-setup">
+      <span class="hero-tag" data-i18n="main_mode">الوضع الرئيسي</span>
+      <span class="hero-title" data-i18n="m_quiz">Football Quiz</span>
+      <span class="hero-sub" data-i18n="m_quiz_sub">اختبر معلوماتك الكروية</span>
+      <span class="hero-cta"><svg><use href="#i-play"/></svg><span data-i18n="play_now">العب دلوقتي</span></span>
+      <svg class="hero-ball" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7.4l2.8 2-1 3.3h-3.6l-1-3.3zM12 3v4.4M4.9 9.5l4-.1M6.2 18.1l2.5-3.6M17.8 18.1l-2.5-3.6M19.1 9.5l-4-.1"/></svg>
+    </button>
     <div class="menu-grid">
-      <button class="menu-card red" data-go="quiz-setup"><span class="mc-icon">❓</span><span class="mc-title" data-i18n="m_quiz"></span><span class="mc-sub" data-i18n="m_quiz_sub"></span></button>
-      <button class="menu-card blue" data-go="tactical"><span class="mc-icon">📋</span><span class="mc-title" data-i18n="m_tact"></span><span class="mc-sub" data-i18n="m_tact_sub"></span></button>
-      <button class="menu-card yellow" data-go="versus"><span class="mc-icon">⚔️</span><span class="mc-title" data-i18n="m_versus"></span><span class="mc-sub" data-i18n="m_versus_sub"></span></button>
-      <button class="menu-card green" data-go="daily"><span class="mc-icon">📅</span><span class="mc-title" data-i18n="m_daily"></span><span class="mc-sub" data-i18n="m_daily_sub"></span></button>
-      <button class="menu-card dark" data-go="leaderboard"><span class="mc-icon">🏆</span><span class="mc-title" data-i18n="m_board"></span><span class="mc-sub" data-i18n="m_board_sub"></span></button>
-      <button class="menu-card dark" data-go="badges"><span class="mc-icon">🎖️</span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
+      <button class="menu-card blue" data-go="tactical"><span class="mc-icon"><svg><use href="#i-tactics"/></svg></span><span class="mc-title" data-i18n="m_tact"></span><span class="mc-sub" data-i18n="m_tact_sub"></span></button>
+      <button class="menu-card red" data-go="versus"><span class="mc-icon"><svg><use href="#i-versus"/></svg></span><span class="mc-title" data-i18n="m_versus"></span><span class="mc-sub" data-i18n="m_versus_sub"></span></button>
+      <button class="menu-card green" data-go="daily"><span class="mc-icon"><svg><use href="#i-daily"/></svg></span><span class="mc-title" data-i18n="m_daily"></span><span class="mc-sub" data-i18n="m_daily_sub"></span></button>
+      <button class="menu-card yellow" data-go="leaderboard"><span class="mc-icon"><svg><use href="#i-trophy"/></svg></span><span class="mc-title" data-i18n="m_board"></span><span class="mc-sub" data-i18n="m_board_sub"></span></button>
+      <button class="menu-card dark" data-go="badges"><span class="mc-icon"><svg><use href="#i-medal"/></svg></span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
+      <button class="menu-card dark" data-go="profile"><span class="mc-icon"><svg><use href="#i-user"/></svg></span><span class="mc-title" data-i18n="profile"></span><span class="mc-sub" data-i18n="m_profile_sub"></span></button>
     </div>
     <p class="foot-note" data-i18n="beta_note"></p>
   </section>
@@ -61,10 +88,10 @@
     <div class="pad">
       <h3 data-i18n="pick_diff"></h3>
       <div class="diff-grid">
-        <button class="diff-btn" data-diff="1" data-i18n="d_easy"></button>
-        <button class="diff-btn" data-diff="2" data-i18n="d_mid"></button>
-        <button class="diff-btn" data-diff="3" data-i18n="d_hard"></button>
-        <button class="diff-btn" data-diff="4" data-i18n="d_expert"></button>
+        <button class="diff-btn" data-diff="1"><span data-i18n="d_easy"></span><small data-i18n="d_easy_s"></small></button>
+        <button class="diff-btn" data-diff="2"><span data-i18n="d_mid"></span><small data-i18n="d_mid_s"></small></button>
+        <button class="diff-btn" data-diff="3"><span data-i18n="d_hard"></span><small data-i18n="d_hard_s"></small></button>
+        <button class="diff-btn" data-diff="4"><span data-i18n="d_expert"></span><small data-i18n="d_expert_s"></small></button>
       </div>
       <p class="hint" data-i18n="quiz_rules"></p>
     </div>
@@ -110,8 +137,8 @@
         <input id="v-name2" maxlength="16" placeholder="اسم اللاعب 2" style="width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--white);padding:12px;font-family:inherit;font-size:16px;margin-bottom:8px">
         <button class="btn btn-primary" id="v-go" data-i18n="start" style="width:100%"></button>
       </div>
-      <button class="menu-card red wide" id="v-local"><span class="mc-icon">📱</span><span class="mc-title" data-i18n="v_local"></span><span class="mc-sub" data-i18n="v_local_sub"></span></button>
-      <button class="menu-card blue wide" id="v-friend"><span class="mc-icon">🔗</span><span class="mc-title" data-i18n="v_friend"></span><span class="mc-sub" data-i18n="v_friend_sub"></span></button>
+      <button class="menu-card red wide" id="v-local"><span class="mc-icon"><svg><use href="#i-versus"/></svg></span><span class="mc-title" data-i18n="v_local"></span><span class="mc-sub" data-i18n="v_local_sub"></span></button>
+      <button class="menu-card blue wide" id="v-friend"><span class="mc-icon"><svg><use href="#i-share"/></svg></span><span class="mc-title" data-i18n="v_friend"></span><span class="mc-sub" data-i18n="v_friend_sub"></span></button>
       <div id="friend-area" class="hidden">
         <p class="hint" data-i18n="v_friend_how"></p>
         <div id="friend-link-box" class="link-box hidden"><input id="friend-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link" data-i18n="copy"></button></div>
@@ -136,14 +163,18 @@
   <!-- Results -->
   <section id="scr-result" class="screen">
     <div class="pad center">
-      <div class="result-badge" id="r-emoji">🏆</div>
-      <h2 id="r-title"></h2>
-      <div class="r-score" id="r-score"></div>
-      <div class="r-detail" id="r-detail"></div>
-      <div class="r-xp" id="r-xp"></div>
-      <div id="r-challenge" class="link-box hidden"><input id="r-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link2" data-i18n="copy"></button></div>
-      <button class="btn btn-ghost2" id="r-share" data-i18n="share"></button>
-      <button class="btn btn-primary big btn-shine" id="r-again" data-i18n="play_again"></button>
+      <div class="result-slab">
+        <div class="ft-tag" data-i18n="ft">FULL TIME · صافرة النهاية</div>
+        <div class="r-verdict" id="r-emoji"><svg><use href="#i-trophy"/></svg></div>
+        <h2 id="r-title"></h2>
+        <div class="r-score" id="r-score"></div>
+        <div class="r-stats" id="r-stats"></div>
+        <div class="r-detail" id="r-detail"></div>
+        <div><span class="r-xp" id="r-xp"></span></div>
+        <div id="r-challenge" class="link-box hidden"><input id="r-link" readonly dir="ltr"><button class="btn btn-primary" id="btn-copy-link2" data-i18n="copy"></button></div>
+      </div>
+      <button class="btn btn-primary big" id="r-again" data-i18n="play_again"></button>
+      <button class="btn btn-ghost2" id="r-share"><svg style="width:17px;height:17px"><use href="#i-share"/></svg> <span data-i18n="share"></span></button>
       <button class="btn btn-ghost2" data-go="home" data-i18n="home"></button>
     </div>
   </section>
@@ -164,18 +195,41 @@
   <section id="scr-profile" class="screen">
     <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="profile"></h2></header>
     <div class="pad">
-      <label data-i18n="your_name"></label>
-      <input id="p-name" maxlength="20">
-      <button class="btn btn-primary" id="p-save" data-i18n="save"></button>
-      <div class="xp-box"><div class="xp-level" id="p-level"></div><div class="xp-bar"><div id="p-xpbar"></div></div><div class="xp-num" id="p-xpnum"></div></div>
+      <div class="p-card">
+        <div class="p-head">
+          <div class="p-avatar" id="p-avatar">Z</div>
+          <div class="p-name-in">
+            <input id="p-name" maxlength="20">
+            <button class="btn btn-primary" id="p-save" data-i18n="save"></button>
+          </div>
+        </div>
+        <div class="xp-box">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="xp-level" id="p-level"></span>
+            <span class="xp-level" id="p-rank" style="color:var(--gold)"></span>
+          </div>
+          <div class="xp-bar"><div id="p-xpbar"></div></div>
+          <div class="xp-num" id="p-xpnum"></div>
+          <div class="xp-num" id="p-nextrank"></div>
+        </div>
+      </div>
+      <div class="p-sec" data-i18n="career">مسيرتك</div>
+      <div class="stat-grid">
+        <div class="stat-cell"><b id="st-played">0</b><span data-i18n="st_played">ماتش</span></div>
+        <div class="stat-cell"><b id="st-acc">0%</b><span data-i18n="st_acc">الدقة</span></div>
+        <div class="stat-cell"><b id="st-streak">0</b><span data-i18n="streak">سلسلة الأيام</span></div>
+        <div class="stat-cell"><b id="st-wins">0</b><span data-i18n="st_wins">فوز 1v1</span></div>
+        <div class="stat-cell"><b id="st-perfect">0</b><span data-i18n="st_perfect">علامة كاملة</span></div>
+        <div class="stat-cell"><b id="st-tact">0</b><span data-i18n="st_tact">تكتيك صح</span></div>
+      </div>
     </div>
   </section>
 
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='8';
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=10").catch(()=>{});}
+window.__z14v='11';
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=11").catch(()=>{});}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -185,10 +239,10 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=10"></script>
-<script src="data-tactical.js?v=10"></script>
-<script src="app.js?v=10"></script>
-<script src="app2.js?v=10"></script>
-<script src="app3.js?v=10"></script>
+<script src="data-quiz.js?v=11"></script>
+<script src="data-tactical.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="app2.js?v=11"></script>
+<script src="app3.js?v=11"></script>
 </body>
 </html>
