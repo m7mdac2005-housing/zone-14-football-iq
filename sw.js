@@ -1,4 +1,4 @@
-const CACHE='z14iq-v46';
+const CACHE='z14iq-v47';
 const ASSETS=['./','index.html','style.css','style2.css','app.js','fx.js','app2.js','app3.js','app4.js','app5.js','app6.js','app7.js','app8.js','app9.js','data-quiz.js','data-tactical.js','logo.svg','img/bg_ai.webp','img/hero_ai.webp','img/c_tactical_ai.webp','img/c_versus_ai.webp','img/c_daily_ai.webp','img/c_daily2_ai.webp','img/c_board_ai.webp','img/c_badges_ai.webp','img/c_profile_ai.webp','img/bg.webp','img/hero.webp','img/c_tactical.webp','img/c_versus.webp','img/c_daily.webp','img/c_mission.webp','img/c_board.webp','img/c_badges.webp','img/c_profile.webp','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()).catch(()=>{}));

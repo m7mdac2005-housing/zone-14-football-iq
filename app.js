@@ -222,7 +222,7 @@ function show(id){
    if(!window.confirm(lang==='ar'?'تخرج من اللعبة؟ التقدم هيضيع.':'Leave the game? Progress will be lost.'))return;
    clearInterval(timerInt);
   }
-  const back=document.querySelector('#scr-'+id+' .bar-back');
+  const back=document.querySelector('#scr-'+id+' .bar-back button');
   if(back){back.click();return;}
   show('home');
  });
