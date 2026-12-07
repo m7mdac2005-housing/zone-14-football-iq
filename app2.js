@@ -105,10 +105,11 @@ function answerT(idx,sc){
  const btns=box.querySelectorAll('.opt');
  const ok=(idx===sc.a);
  if(ok){
-  T.correct++;T.score+=150;Z.sfx.correct();Z.buzz(30);
+  T.correct++;T.score+=150;Z.buzz(30);
   const row=(Z.store.get('tactrow',0))+1;Z.store.set('tactrow',row);
   if(row>=5)Z.award('tact');
- }else{Z.store.set('tactrow',0);Z.sfx.wrong();Z.buzz([60,40,60]);}
+ }else{Z.store.set('tactrow',0);Z.buzz([60,40,60]);}
+ if(window.__z14fx)window.__z14fx.result(ok);
  btns.forEach(b=>b.classList.add('dim'));
  sc[lang].o.forEach((txt,i)=>{
   const b=Array.from(btns).find(x=>x.lastChild&&x.lastChild.textContent===txt);

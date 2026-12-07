@@ -160,7 +160,8 @@ function showReveal(){
   if(oi===D.correct)b.classList.add('correct');
   else if(mine&&mine.a===oi)b.classList.add('wrong');
  });
- if(mine&&mine.ok){Z.sfx.correct();Z.buzz(30);}else{Z.sfx.wrong();Z.buzz([60,40,60]);}
+ if(window.__z14fx)window.__z14fx.result(!!(mine&&mine.ok));
+ Z.buzz(mine&&mine.ok?30:[60,40,60]);
  const f=function(x){return x?(x.ok?'+'+x.pts:'✗'):'—';};
  const msg=T('you')+': '+f(mine)+'   ·   '+T('opp')+': '+f(theirs);
  $('dp-status').textContent=msg;

@@ -298,8 +298,9 @@ function answerQ(idx,q){
  btns.forEach(b=>b.classList.add('dim'));
  let pts=0;
  const elapsed=(Date.now()-Q.startT)/1000;
- if(idx===q.a){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;sfx.correct();buzz(30);}
- else{sfx.wrong();buzz([60,40,60]);}
+ if(window.__z14fx)window.__z14fx.result(idx===q.a);
+ if(idx===q.a){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;buzz(30);}
+ else{buzz([60,40,60]);}
  q[lang].o.forEach((txt,i)=>{
   const b=Array.from(btns).find(x=>x.lastChild&&x.lastChild.textContent===txt);
   if(!b)return;
