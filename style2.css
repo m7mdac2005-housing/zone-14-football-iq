@@ -227,3 +227,7 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 .p-card{border-color:rgba(46,229,157,.35)!important;background:linear-gradient(160deg,rgba(14,32,38,.95),rgba(10,18,28,.97))!important;box-shadow:0 0 16px rgba(46,229,157,.12)!important}
 .bar-back h2{position:relative;padding-inline-start:12px}
 .bar-back h2::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:4px;border-radius:3px;background:#2ee59d;box-shadow:0 0 8px #2ee59d}
+#r-again{background:linear-gradient(180deg,#35f0a8,#14a56c)!important;color:#04281b!important;box-shadow:0 8px 26px rgba(46,229,157,.35)!important}
+#p-save{background:linear-gradient(180deg,#35f0a8,#14a56c)!important;color:#04281b!important}
+.r-verdict{background:rgba(46,229,157,.14)!important;box-shadow:0 0 26px rgba(46,229,157,.3)!important}
+.r-verdict svg{color:#7dffc8!important;stroke:#7dffc8!important}
