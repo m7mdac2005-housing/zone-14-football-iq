@@ -6,6 +6,8 @@
 const I = {
 ar:{
  tagline:'Football From A Different Angle · كورة من زاوية مختلفة',start:'يلا نلعب',
+ tagline3:'فكّر. حلّل. اتخذ القرار.',sm_quiz:'كويز',sm_tact:'تكتيك',sm_vs:'1 ضد 1',sm_daily:'يومي',
+ sec_modes:'أوضاع اللعب',sec_compete:'التنافس',sec_you:'مسيرتك',
  m_quiz:'Football Quiz',m_quiz_sub:'اختبر معلوماتك الكروية · 10 أسئلة',
  m_tact:'Tactical Master',m_tact_sub:'قرارات تكتيكية على الملعب',
  m_versus:'تحدي 1 ضد 1',m_versus_sub:'على نفس الموبايل أو مع صديق',
@@ -40,6 +42,8 @@ ar:{
 },
 en:{
  tagline:'Football From A Different Angle',start:'Let\'s play',
+ tagline3:'Think. Solve. Decide.',sm_quiz:'Quiz',sm_tact:'Tactics',sm_vs:'1 VS 1',sm_daily:'Daily',
+ sec_modes:'GAME MODES',sec_compete:'COMPETE',sec_you:'YOUR CAREER',
  m_quiz:'Football Quiz',m_quiz_sub:'Test your football knowledge · 10 questions',
  m_tact:'Tactical Master',m_tact_sub:'Tactical decisions on the pitch',
  m_versus:'1 VS 1 Challenge',m_versus_sub:'Same device or with a friend',

@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 — Football IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=12">
+<link rel="manifest" href="manifest.json?v=13">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo.svg?v=12" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=12">
+<link rel="icon" href="logo.svg?v=13" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -42,18 +42,25 @@
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=12" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=13" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>FOOTBALL IQ</h1>
+      <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
+      <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
       <p class="tagline" data-i18n="tagline">Football From A Different Angle</p>
       <button class="btn btn-primary big" id="btn-start"><svg><use href="#i-play"/></svg><span data-i18n="start">يلا نلعب</span></button>
-      <p class="kickoff-note" data-i18n="tagline2">Think Like a Manager</p>
+      <div class="splash-modes">
+        <span><svg><use href="#i-quiz"/></svg><b data-i18n="sm_quiz">كويز</b></span>
+        <span><svg><use href="#i-tactics"/></svg><b data-i18n="sm_tact">تكتيك</b></span>
+        <span><svg><use href="#i-versus"/></svg><b data-i18n="sm_vs">1 ضد 1</b></span>
+        <span><svg><use href="#i-daily"/></svg><b data-i18n="sm_daily">يومي</b></span>
+      </div>
     </div>
   </section>
 
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo.svg?v=12" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b></div>
+      <div class="brand"><img src="logo.svg?v=13" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b></div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -72,11 +79,14 @@
       <svg class="hero-ball" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7.4l2.8 2-1 3.3h-3.6l-1-3.3zM12 3v4.4M4.9 9.5l4-.1M6.2 18.1l2.5-3.6M17.8 18.1l-2.5-3.6M19.1 9.5l-4-.1"/></svg>
     </button>
     <div class="menu-grid">
+      <div class="menu-sec" data-i18n="sec_modes">أوضاع اللعب</div>
       <button class="menu-card blue" data-go="tactical"><span class="mc-icon"><svg><use href="#i-tactics"/></svg></span><span class="mc-title" data-i18n="m_tact"></span><span class="mc-sub" data-i18n="m_tact_sub"></span></button>
       <button class="menu-card red" data-go="versus"><span class="mc-icon"><svg><use href="#i-versus"/></svg></span><span class="mc-title" data-i18n="m_versus"></span><span class="mc-sub" data-i18n="m_versus_sub"></span></button>
       <button class="menu-card green" data-go="daily"><span class="mc-icon"><svg><use href="#i-daily"/></svg></span><span class="mc-title" data-i18n="m_daily"></span><span class="mc-sub" data-i18n="m_daily_sub"></span></button>
+      <div class="menu-sec" data-i18n="sec_compete">التنافس</div>
       <button class="menu-card yellow" data-go="leaderboard"><span class="mc-icon"><svg><use href="#i-trophy"/></svg></span><span class="mc-title" data-i18n="m_board"></span><span class="mc-sub" data-i18n="m_board_sub"></span></button>
-      <button class="menu-card dark" data-go="badges"><span class="mc-icon"><svg><use href="#i-medal"/></svg></span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
+      <div class="menu-sec" data-i18n="sec_you">مسيرتك</div>
+      <button class="menu-card purple" data-go="badges"><span class="mc-icon"><svg><use href="#i-medal"/></svg></span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
       <button class="menu-card dark" data-go="profile"><span class="mc-icon"><svg><use href="#i-user"/></svg></span><span class="mc-title" data-i18n="profile"></span><span class="mc-sub" data-i18n="m_profile_sub"></span></button>
     </div>
     <p class="foot-note" data-i18n="beta_note"></p>
@@ -228,8 +238,8 @@
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='12';
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=12").catch(()=>{});}
+window.__z14v='13';
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=13").catch(()=>{});}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -239,10 +249,10 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=12"></script>
-<script src="data-tactical.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="app2.js?v=12"></script>
-<script src="app3.js?v=12"></script>
+<script src="data-quiz.js?v=13"></script>
+<script src="data-tactical.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="app2.js?v=13"></script>
+<script src="app3.js?v=13"></script>
 </body>
 </html>

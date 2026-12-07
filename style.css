@@ -5,7 +5,7 @@
  --line:#223048; --line2:#2e3f5c;
  --white:#f4f7fb; --muted:#8fa1b8; --muted2:#5c6f88;
  --red:#ff2e4d; --red2:#c81e3a; --gold:#ffd166; --gold2:#e8a020;
- --blue:#4da3ff; --green:#3ee6a8; --pitch:#0e5c38;
+ --blue:#4da3ff; --green:#3ee6a8; --pitch:#0e5c38; --purple:#b78bff;
  --r:18px;
  --f-ar:'Cairo',system-ui,sans-serif; --f-en:'Rajdhani','Cairo',sans-serif;
 }
@@ -71,8 +71,18 @@ input{font-family:inherit}
 .splash-logo{width:168px;height:auto;filter:drop-shadow(0 18px 44px rgba(255,46,77,.35)) drop-shadow(0 4px 14px rgba(0,0,0,.5));margin-bottom:20px}
 .game-title{font-family:var(--f-en);font-weight:700;font-size:clamp(38px,10vw,52px);line-height:1;letter-spacing:4px;text-shadow:0 4px 26px rgba(0,0,0,.6)}
 .game-title b{color:var(--gold);font-weight:700}
-.tagline{color:var(--muted);font-size:14px;margin:10px 0 30px;letter-spacing:.4px}
+.tagline-core{color:var(--gold);font-weight:800;font-size:19px;margin:12px 0 4px;letter-spacing:.5px;text-shadow:0 2px 14px rgba(232,160,32,.35)}
+.tagline-steps{color:var(--white);font-weight:700;font-size:15px;margin:0 0 6px;letter-spacing:.3px}
+.tagline{color:var(--muted);font-size:12.5px;margin:2px 0 26px;letter-spacing:.4px}
 .kickoff-note{margin-top:16px;color:var(--muted2);font-size:12px;letter-spacing:.3px}
+.splash-modes{display:flex;gap:9px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.splash-modes span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+ background:rgba(16,24,38,.72);border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:700;
+ box-shadow:0 4px 12px rgba(2,5,10,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.splash-modes svg{width:15px;height:15px;color:var(--gold)}
+.splash-modes b{font-weight:800;color:var(--white)}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.splash-logo{animation:logoFloat 6s ease-in-out infinite}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;
@@ -131,6 +141,8 @@ input{font-family:inherit}
 .hero-cta svg{width:18px;height:18px}
 .hero-ball{position:absolute;bottom:-4px;inset-inline-end:10px;width:58px;height:58px;opacity:.32;transform:rotate(-12deg)}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.menu-sec{grid-column:1/-1;margin:10px 0 -2px;font-family:var(--f-en);font-weight:700;font-size:12.5px;letter-spacing:2.2px;color:var(--muted2);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.menu-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .menu-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;
  background:linear-gradient(165deg,var(--panel2),var(--panel) 60%);border:1px solid var(--line);border-radius:var(--r);padding:15px 14px 14px;
  box-shadow:0 6px 18px rgba(2,5,10,.45),inset 0 1px 0 rgba(255,255,255,.05);
@@ -147,6 +159,12 @@ input{font-family:inherit}
 .menu-card.yellow .mc-icon{background:rgba(255,209,102,.13);color:var(--gold)}
 .menu-card.green .mc-icon{background:rgba(62,230,168,.12);color:var(--green)}
 .menu-card.dark .mc-icon{background:rgba(143,161,184,.12);color:var(--muted)}
+.menu-card.purple .mc-icon{background:rgba(183,139,255,.13);color:var(--purple)}
+.menu-card.red{border-inline-start:3px solid rgba(255,46,77,.75);background:linear-gradient(165deg,rgba(255,46,77,.09),var(--panel) 55%)}
+.menu-card.blue{border-inline-start:3px solid rgba(77,163,255,.75);background:linear-gradient(165deg,rgba(77,163,255,.09),var(--panel) 55%)}
+.menu-card.yellow{border-inline-start:3px solid rgba(255,209,102,.75);background:linear-gradient(165deg,rgba(255,209,102,.09),var(--panel) 55%)}
+.menu-card.green{border-inline-start:3px solid rgba(62,230,168,.7);background:linear-gradient(165deg,rgba(62,230,168,.08),var(--panel) 55%)}
+.menu-card.purple{border-inline-start:3px solid rgba(183,139,255,.75);background:linear-gradient(165deg,rgba(183,139,255,.09),var(--panel) 55%)}
 .menu-card::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:3px;width:38%;opacity:.85;
  border-end-start-radius:var(--r)}
 .menu-card.red::after{background:var(--red)}.menu-card.blue::after{background:var(--blue)}
