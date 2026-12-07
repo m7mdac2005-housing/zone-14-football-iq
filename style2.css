@@ -92,3 +92,12 @@ body:has(#scr-home.active) .bnav{display:flex}
 .r-score{font-size:60px;background:linear-gradient(180deg,#fff,#ffd166);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bar-back h2{font-size:22px}
 .btn-ghost{background:rgba(22,32,47,.75);border:1px solid rgba(255,255,255,.1);border-radius:14px}
+.brand{direction:ltr}
+/* logo direction B: minimal ball-brain + clean wordmark */
+.game-title{font-family:'Montserrat','Cairo',sans-serif;font-weight:800;font-size:40px;letter-spacing:10px;line-height:1.15;background:none;-webkit-text-fill-color:#f4f7fb;color:#f4f7fb;filter:none;text-shadow:0 0 30px rgba(46,229,157,.25)}
+.game-title b{-webkit-text-fill-color:#2ee59d;color:#2ee59d;text-shadow:0 0 22px rgba(46,229,157,.55)}
+.splash-logo{width:190px;filter:drop-shadow(0 0 34px rgba(46,229,157,.45)) drop-shadow(0 14px 30px rgba(0,0,0,.6))}
+.brand{font-family:'Montserrat','Cairo',sans-serif;font-weight:800;letter-spacing:3px;font-size:16px}
+.brand b{color:#2ee59d!important}
+.brand img{width:40px;filter:drop-shadow(0 0 12px rgba(46,229,157,.45))}
+.tagline-core{color:#2ee59d!important;text-shadow:none}

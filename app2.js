@@ -69,7 +69,10 @@ function startTactical(opts){
  let arr=TACTICAL.slice();
  const r=Z.seededRand(opts.seed||('t'+Date.now()+Math.random()));
  for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}
- T={list:arr.slice(0,opts.count||Math.min(8,arr.length)),i:0,correct:0,score:0,onDone:opts.onDone,ans:{}};
+ const need=opts.count||Math.min(8,arr.length);const picked=[],gs={};
+ arr.forEach(function(s){if(picked.length<need&&!gs[s.g||('i'+TACTICAL.indexOf(s))]){gs[s.g||('i'+TACTICAL.indexOf(s))]=1;picked.push(s);}});
+ arr.forEach(function(s){if(picked.length<need&&picked.indexOf(s)<0)picked.push(s);});
+ T={list:picked,i:0,correct:0,score:0,onDone:opts.onDone,ans:{}};
  Z.show('tactical');renderT();
 }
 function renderT(){
