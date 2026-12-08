@@ -6,13 +6,13 @@ const S=function(){return window.__z14s;};
 const TX={
  ar:{title:'غرفة أصحاب',sub:'اختار نوع الأسئلة والمستوى وعدد اللاعبين',cat:'نوع الأسئلة',lvl:'المستوى',cnt:'عدد الأسئلة',max:'عدد اللاعبين',create:'اعمل الغرفة',
   c_mixed:'مختلط',c_tactical:'تكتيك',c_history:'تاريخ',c_clubs:'أندية',c_players:'لاعبين',c_rules:'قواعد',c_tournaments:'بطولات',
-  l_0:'أي مستوى',l_1:'سهل',l_2:'متوسط',l_3:'صعب',l_4:'خبير',tact_note:'التكتيك مستواه مختلط',
+  l_0:'أي مستوى',l_1:'سهل',l_2:'متوسط',l_3:'صعب',l_4:'خبير',tact_note:'التكتيك مستواه مختلط',tact_note2:'المستوى بيتطبق على أسئلة الكويز بس',multi:'اختار واحدة أو أكتر',
   room:'الغرفة',invite:'ابعت اللينك لأصحابك',players:'اللاعبين',host:'صاحب الغرفة',start:'ابدأ الماتش',need:'محتاج لاعبين على الأقل',wait_host:'مستني صاحب الغرفة يبدأ...',
   share:'شارك اللينك',copied:'اتنسخ',full:'الغرفة مليانة',started:'الماتش بدأ فعلاً',nf:'الكود غلط أو الغرفة اتقفلت',err:'مشكلة في الاتصال، جرب تاني',
   login:'لازم حساب عشان تلعب',ans:'جاوبت.. مستني الباقي',you:'أنت',begin:'الماتش هيبدأ',rank:'المركز',of:'من',correct_l:'صح',xp:'XP',again:'غرفة جديدة',final:'الترتيب النهائي',pts:'نقطة'},
  en:{title:'Friends room',sub:'Pick the question type, level and player count',cat:'Question type',lvl:'Level',cnt:'Questions',max:'Players',create:'Create room',
   c_mixed:'Mixed',c_tactical:'Tactics',c_history:'History',c_clubs:'Clubs',c_players:'Players',c_rules:'Rules',c_tournaments:'Tournaments',
-  l_0:'Any level',l_1:'Easy',l_2:'Medium',l_3:'Hard',l_4:'Expert',tact_note:'Tactics mixes levels',
+  l_0:'Any level',l_1:'Easy',l_2:'Medium',l_3:'Hard',l_4:'Expert',tact_note:'Tactics mixes levels',tact_note2:'The level applies to the quiz packs only',multi:'pick one or more',
   room:'Room',invite:'Send the link to your friends',players:'Players',host:'Host',start:'Start match',need:'Need at least 2 players',wait_host:'Waiting for the host to start...',
   share:'Share link',copied:'Copied',full:'Room is full',started:'The match already started',nf:'Wrong code or the room is closed',err:'Connection problem, try again',
   login:'You need an account to play',ans:'Answered.. waiting for the others',you:'You',begin:'Match starts in',rank:'Place',of:'of',correct_l:'correct',xp:'XP',again:'New room',final:'Final ranking',pts:'pts'}
@@ -35,12 +35,20 @@ function chips(id,items,cur,onpick){
 }
 function renderSetup(){
  $('ps-title').textContent=T('title');$('ps-sub').textContent=T('sub');
- $('ps-l-cat').textContent=T('cat');$('ps-l-lvl').textContent=T('lvl');$('ps-l-cnt').textContent=T('cnt');$('ps-l-max').textContent=T('max');
- chips('ps-cat',CATS.map(function(c){return {v:c,t:T('c_'+c)};}),sel.cat,function(v){sel.cat=v;renderSetup();});
+ $('ps-l-cat').textContent=T('cat')+' ('+T('multi')+')';$('ps-l-lvl').textContent=T('lvl');$('ps-l-cnt').textContent=T('cnt');$('ps-l-max').textContent=T('max');
+ (function(){const box=$('ps-cat');box.innerHTML='';const cur=String(sel.cat);
+  CATS.forEach(function(c){const on=c==='mixed'?cur==='mixed':cur.split(',').indexOf(c)>=0;
+   const b=document.createElement('button');b.type='button';b.className='pchip'+(on?' on':'');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=T('c_'+c);
+   b.onclick=function(){
+    if(c==='mixed'){sel.cat='mixed';}else{let set=cur==='mixed'?[]:cur.split(',');const i=set.indexOf(c);if(i>=0)set.splice(i,1);else set.push(c);
+     set.sort(function(x,y){return CATS.indexOf(x)-CATS.indexOf(y);});sel.cat=set.length?set.join(','):'mixed';}
+    renderSetup();};box.appendChild(b);});})();
  chips('ps-lvl',[0,1,2,3,4].map(function(c){return {v:c,t:T('l_'+c)};}),sel.diff,function(v){sel.diff=v;renderSetup();});
- $('ps-lvl-note').textContent=sel.cat==='tactical'?T('tact_note'):'';
+ $('ps-lvl-note').textContent=sel.cat==='tactical'?T('tact_note'):(sel.cat.indexOf('tactical')>=0?T('tact_note2'):'');
  $('ps-lvl').classList.toggle('dimmed',sel.cat==='tactical');
- let avail=999;try{if(sel.cat!=='tactical'&&sel.cat!=='mixed'&&typeof QUIZ!=='undefined'){avail=QUIZ.filter(function(q){return q.c===sel.cat&&(!sel.diff||q.d===sel.diff);}).length;}else if(sel.cat==='mixed'&&sel.diff&&typeof QUIZ!=='undefined'){avail=QUIZ.filter(function(q){return q.d===sel.diff;}).length;}}catch(e){}
+ let avail=999;try{if(sel.cat!=='tactical'&&typeof QUIZ!=='undefined'){const cs=sel.cat==='mixed'?null:sel.cat.split(',');const hasT=cs&&cs.indexOf('tactical')>=0;
+   const n=QUIZ.filter(function(q){return (!cs||cs.indexOf(q.c)>=0)&&(!sel.diff||q.d===sel.diff);}).length;
+   const nt=(sel.cat==='mixed'||hasT)&&typeof TACTICAL!=='undefined'?TACTICAL.length:0;avail=n+nt;}}catch(e){}
  const cnts=[5,10,15,20].filter(function(c){return c<=avail;});if(!cnts.length)cnts.push(5);
  if(cnts.indexOf(sel.count)<0)sel.count=cnts[cnts.length-1];
  chips('ps-cnt',cnts.map(function(c){return {v:c,t:String(c)};}),sel.count,function(v){sel.count=v;renderSetup();});
@@ -107,7 +115,7 @@ function roomUi(){
  bt.classList.toggle('hidden',!isHost);
  bt.textContent=D.board.length<2?T('need'):T('start');bt.disabled=D.board.length<2;
  $('pr-wait').textContent=isHost?'':T('wait_host');
- const meta=[T('c_'+D.cat),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' سؤال'].filter(Boolean).join(' · ');
+ const meta=[String(D.cat).split(',').map(function(x){return T('c_'+x);}).join(' + '),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' سؤال'].filter(Boolean).join(' · ');
  $('pr-meta').textContent=meta;
 }
 function itemOf(id){const n=parseInt(id.slice(1),10);if(id[0]==='t')return {type:'t',s:TACTICAL[n]};return {type:'q',q:QUIZ[n]};}

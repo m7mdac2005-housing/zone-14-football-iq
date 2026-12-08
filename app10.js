@@ -14,10 +14,29 @@
    box.appendChild(b);
   });
  }
+ function toggleCat(cur,v){
+  if(v==='mixed')return 'mixed';
+  let set=(cur&&cur!=='mixed')?String(cur).split(','):[];
+  const i=set.indexOf(v);if(i>=0)set.splice(i,1);else set.push(v);
+  if(!set.length)return 'mixed';
+  const order=CATS.map(function(c){return c[0];});
+  set.sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
+  return set.join(',');
+ }
+ function chipsM(box,get,set){
+  box.innerHTML='';const cur=String(get());
+  CATS.forEach(function(it){
+   const on=it[0]==='mixed'?cur==='mixed':cur.split(',').indexOf(it[0])>=0;
+   const b=document.createElement('button');b.type='button';b.className='pchip'+(on?' on':'');b.setAttribute('aria-pressed',on?'true':'false');
+   b.textContent=en()?it[2]:it[1];
+   b.onclick=function(){set(toggleCat(get(),it[0]));chipsM(box,get,set);};
+   box.appendChild(b);
+  });
+ }
  function buildSolo(){
   const box=document.getElementById('qs-cats');if(!box)return;
-  const t=document.getElementById('qs-cat-t');if(t)t.textContent=en()?'Pack':'الباقة';
-  chips(box,CATS,function(){return window.__qcat;},function(v){window.__qcat=v;});
+  const t=document.getElementById('qs-cat-t');if(t)t.textContent=en()?'Packs (pick one or more)':'الباقات (اختار واحدة أو أكتر)';
+  chipsM(box,function(){return window.__qcat;},function(v){window.__qcat=v;});
  }
  function buildDuel(){
   const menu=document.getElementById('d-menu');if(!menu)return;
@@ -27,9 +46,9 @@
    box.innerHTML='<div class="ps-l" id="d-pack-c" style="margin-top:0"></div><div class="pchips" id="d-pack-cc"></div><div class="ps-l" id="d-pack-l"></div><div class="pchips" id="d-pack-ll"></div>';
    menu.insertBefore(box,menu.firstChild);
   }
-  document.getElementById('d-pack-c').textContent=en()?'Pack':'الباقة';
+  document.getElementById('d-pack-c').textContent=en()?'Packs (pick one or more)':'الباقات (اختار واحدة أو أكتر)';
   document.getElementById('d-pack-l').textContent=en()?'Level':'المستوى';
-  chips(document.getElementById('d-pack-cc'),CATS,function(){return window.__dpack.cat;},function(v){window.__dpack.cat=v;});
+  chipsM(document.getElementById('d-pack-cc'),function(){return window.__dpack.cat;},function(v){window.__dpack.cat=v;});
   chips(document.getElementById('d-pack-ll'),DIFFS,function(){return window.__dpack.diff;},function(v){window.__dpack.diff=v;});
  }
  document.addEventListener('click',function(e){

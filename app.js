@@ -262,8 +262,9 @@ setTimeout(syncSeen,4000);
 function pickQuestions(n,diff,seed,pool,cat){
  pool=pool||QUIZ;
  if(cat==='mixed')cat=null;
- let arr=pool.filter(q=>(!diff||q.d===diff)&&(!cat||q.c===cat));
- if(arr.length<n&&cat)arr=pool.filter(q=>q.c===cat);
+ const cats=cat?String(cat).split(','):null;
+ let arr=pool.filter(q=>(!diff||q.d===diff)&&(!cats||cats.indexOf(q.c)>=0));
+ if(arr.length<n&&cats)arr=pool.filter(q=>cats.indexOf(q.c)>=0);
  if(arr.length<n)arr=pool.filter(q=>!diff||q.d===diff);
  if(arr.length<n)arr=pool.slice();
  // seeded picks (daily, friend challenge) must stay identical for everyone; solo, bot and local versus picks are tracked
