@@ -271,3 +271,6 @@ html[dir=ltr] .menu-card{background-position:right center!important}
  .game-title{font-size:28px}
  .tagline-steps{display:none}
 }
+
+/* v74 result score reads "mine - theirs" left to right in Arabic too */
+#r-score{direction:ltr;unicode-bidi:isolate}
