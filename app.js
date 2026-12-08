@@ -124,7 +124,7 @@ function confetti(){
 
 /* ---------- state ---------- */
 const LS='z14iq_';
-let lang=localStorage.getItem(LS+'lang')||'ar';
+let lang=(function(){try{var l=localStorage.getItem(LS+'lang');return (l==='ar'||l==='en')?l:'ar';}catch(e){return 'ar';}})();
 const store={
  get(k,d){try{const v=localStorage.getItem(LS+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
  set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
@@ -156,8 +156,8 @@ function rankOf(st,xp){
  return 0;
 }
 const RANK_XP=[0,150,400,800,1500,2600];
-function t(k){return I[lang][k]!==undefined?I[lang][k]:k;}
-function catName(c){return I[lang].cats[c]||c;}
+function t(k){const d=I[lang]||I.ar;return d[k]!==undefined?d[k]:k;}
+function catName(c){return (I[lang]||I.ar).cats[c]||c;}
 function levelOf(xp){return Math.floor(Math.sqrt(xp/300))+1;}
 function levelProgress(xp){const l=levelOf(xp);const lo=300*(l-1)*(l-1),hi=300*l*l;return Math.min(100,Math.round((xp-lo)/(hi-lo)*100));}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
