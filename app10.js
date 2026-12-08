@@ -50,3 +50,16 @@
  if(ab&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){if(window.__z14card)window.__z14card.render();},120);}).observe(ab,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']});}
  var dc=document.getElementById('d-code');if(dc&&!dc.placeholder)dc.placeholder='كود الغرفة';
 })();
+
+/* v68 English fixes: strings outside the i18n table follow the current language */
+(function(){
+ function L(){try{return window.__z14.getLang();}catch(e){return 'ar';}}
+ var M={ar:{t:'ماتش أونلاين',s:'غرفة بكود، ضد صاحبك على موبايله',p:'غرفة جماعية (لحد 8)',c:'كود الغرفة'},
+        en:{t:'Online Match',s:'Private room with a code, play a friend on their phone',p:'Group room (up to 8)',c:'Room code'}};
+ function sync(){try{var m=M[L()]||M.ar;
+  var a=document.getElementById('v-online-t');if(a&&a.textContent!==m.t)a.textContent=m.t;
+  var b=document.getElementById('v-online-s');if(b&&b.textContent!==m.s)b.textContent=m.s;
+  var p=document.getElementById('d-party');if(p&&p.textContent!==m.p)p.textContent=m.p;
+  var c=document.getElementById('d-code');if(c&&c.placeholder!==m.c)c.placeholder=m.c;}catch(e){}}
+ sync();setInterval(sync,500);
+})();
