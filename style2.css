@@ -255,3 +255,19 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 @media (max-width:400px){.bnav>*{min-width:0!important;flex:1 1 0!important;padding-inline:2px!important}.bnav>* span{font-size:10.5px!important}}
 .r-stat b{direction:ltr;unicode-bidi:isolate;display:block}
 #dp-count,#dp-count-n{direction:ltr;unicode-bidi:isolate}
+
+/* v62 short screens: keep the play button visible and reachable */
+#scr-splash{overflow-y:auto}
+@media (max-height:760px){
+ .splash-inner{padding:14px 20px}
+ .splash-logo{width:120px;margin-bottom:8px}
+ .game-title{font-size:34px;margin:6px 0}
+ .tagline{display:none}
+ .splash-modes{margin-top:12px}
+ #btn-start{margin-top:10px}
+}
+@media (max-height:600px){
+ .splash-logo{width:84px}
+ .game-title{font-size:28px}
+ .tagline-steps{display:none}
+}
