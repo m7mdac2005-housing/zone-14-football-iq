@@ -6,13 +6,13 @@ const S=function(){return window.__z14s;};
 const TX={
  ar:{title:'غرفة أصحاب',sub:'اختار نوع الأسئلة والمستوى وعدد اللاعبين',cat:'نوع الأسئلة',lvl:'المستوى',cnt:'عدد الأسئلة',max:'عدد اللاعبين',create:'اعمل الغرفة',
   c_mixed:'مختلط',c_tactical:'تكتيك',c_history:'تاريخ',c_clubs:'أندية',c_players:'لاعبين',c_rules:'قواعد',c_tournaments:'بطولات',
-  l_0:'أي مستوى',l_1:'سهل',l_2:'متوسط',l_3:'صعب',l_4:'خبير',tact_note:'التكتيك مستواه مختلط',tact_note2:'المستوى بيتطبق على أسئلة الكويز بس',multi:'اختار واحدة أو أكتر',
+  l_0:'أي مستوى',l_1:'سهل',l_2:'متوسط',l_3:'صعب',l_4:'خبير',tact_note:'التكتيك مستواه مختلط',tact_note2:'المستوى بيتطبق على أسئلة الكويز بس',multi:'اختار واحدة أو أكتر',capnote:'الحد الأقصى لهذه الباقة والمستوى: {n} سؤال (عشان من غير تكرار ولا خلط)',qword:'سؤال',
   room:'الغرفة',invite:'ابعت اللينك لأصحابك',players:'اللاعبين',host:'صاحب الغرفة',start:'ابدأ الماتش',need:'محتاج لاعبين على الأقل',wait_host:'مستني صاحب الغرفة يبدأ...',
   share:'شارك اللينك',copied:'اتنسخ',full:'الغرفة مليانة',started:'الماتش بدأ فعلاً',nf:'الكود غلط أو الغرفة اتقفلت',err:'مشكلة في الاتصال، جرب تاني',
   login:'لازم حساب عشان تلعب',ans:'جاوبت.. مستني الباقي',you:'أنت',begin:'الماتش هيبدأ',rank:'المركز',of:'من',correct_l:'صح',xp:'XP',again:'غرفة جديدة',final:'الترتيب النهائي',pts:'نقطة'},
  en:{title:'Friends room',sub:'Pick the question type, level and player count',cat:'Question type',lvl:'Level',cnt:'Questions',max:'Players',create:'Create room',
   c_mixed:'Mixed',c_tactical:'Tactics',c_history:'History',c_clubs:'Clubs',c_players:'Players',c_rules:'Rules',c_tournaments:'Tournaments',
-  l_0:'Any level',l_1:'Easy',l_2:'Medium',l_3:'Hard',l_4:'Expert',tact_note:'Tactics mixes levels',tact_note2:'The level applies to the quiz packs only',multi:'pick one or more',
+  l_0:'Any level',l_1:'Easy',l_2:'Medium',l_3:'Hard',l_4:'Expert',tact_note:'Tactics mixes levels',tact_note2:'The level applies to the quiz packs only',multi:'pick one or more',capnote:'Maximum for this pack and level: {n} questions (so nothing repeats or mixes)',qword:'questions',
   room:'Room',invite:'Send the link to your friends',players:'Players',host:'Host',start:'Start match',need:'Need at least 2 players',wait_host:'Waiting for the host to start...',
   share:'Share link',copied:'Copied',full:'Room is full',started:'The match already started',nf:'Wrong code or the room is closed',err:'Connection problem, try again',
   login:'You need an account to play',ans:'Answered.. waiting for the others',you:'You',begin:'Match starts in',rank:'Place',of:'of',correct_l:'correct',xp:'XP',again:'New room',final:'Final ranking',pts:'pts'}
@@ -53,7 +53,7 @@ function renderSetup(){
  if(cnts.indexOf(sel.count)<0)sel.count=cnts[cnts.length-1];
  chips('ps-cnt',cnts.map(function(c){return {v:c,t:String(c)};}),sel.count,function(v){sel.count=v;renderSetup();});
  let cn=$('ps-cnt-note');if(!cn){cn=document.createElement('p');cn.id='ps-cnt-note';cn.className='hint';$('ps-cnt').parentNode.insertBefore(cn,$('ps-cnt').nextSibling);}
- cn.textContent=cnts.length<4?('الحد الأقصى لهذه الباقة والمستوى: '+cnts[cnts.length-1]+' سؤال (عشان من غير تكرار ولا خلط)'):'';
+ cn.textContent=cnts.length<4?(T('capnote').replace('{n}',cnts[cnts.length-1])):'';
  chips('ps-max',[2,4,6,8].map(function(c){return {v:c,t:String(c)};}),sel.max,function(v){sel.max=v;renderSetup();});
  $('ps-create').textContent=T('create');
 }
@@ -115,7 +115,7 @@ function roomUi(){
  bt.classList.toggle('hidden',!isHost);
  bt.textContent=D.board.length<2?T('need'):T('start');bt.disabled=D.board.length<2;
  $('pr-wait').textContent=isHost?'':T('wait_host');
- const meta=[String(D.cat).split(',').map(function(x){return T('c_'+x);}).join(' + '),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' سؤال'].filter(Boolean).join(' · ');
+ const meta=[String(D.cat).split(',').map(function(x){return T('c_'+x);}).join(' + '),D.cat==='tactical'?'':T('l_'+D.diff),D.qids.length+' '+T('qword')].filter(Boolean).join(' · ');
  $('pr-meta').textContent=meta;
 }
 function itemOf(id){const n=parseInt(id.slice(1),10);if(id[0]==='t')return {type:'t',s:TACTICAL[n]};return {type:'q',q:QUIZ[n]};}
