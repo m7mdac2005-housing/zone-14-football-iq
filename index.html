@@ -2,21 +2,41 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){
+function mk(){var d={};return {getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}};}
+['localStorage','sessionStorage'].forEach(function(n){var ok=false;try{var s=window[n];s.setItem('__t','1');s.removeItem('__t');ok=true;}catch(e){}
+ if(!ok){try{Object.defineProperty(window,n,{value:mk(),configurable:true});}catch(e){}}});
+window.__errs=[];
+function banner(m){try{window.__errs.push(m);var b=document.getElementById('z14err');
+ if(!b){b=document.createElement('div');b.id='z14err';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;background:#7a1020;color:#fff;font:12px/1.4 sans-serif;padding:8px 10px;border-radius:10px;direction:ltr;text-align:left';
+ (document.body||document.documentElement).appendChild(b);}
+ b.textContent='Error: '+m+' (tap to reload)';b.onclick=function(){location.reload();};}catch(e){}}
+window.addEventListener('error',function(e){banner((e.message||'error')+' '+((e.filename||'').split('/').pop())+':'+(e.lineno||''));});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;banner('promise: '+(r&&r.message||r));});
+function go(){var sp=document.getElementById('scr-splash');if(!sp||!/active/.test(sp.className))return;
+ var hm=document.getElementById('scr-home');if(!hm)return;
+ [].forEach.call(document.querySelectorAll('.screen.active'),function(x){x.classList.remove('active');});hm.classList.add('active');window.scrollTo(0,0);}
+function hook(ev){document.addEventListener(ev,function(e){var t=e.target&&e.target.closest&&e.target.closest('#btn-start');if(t){setTimeout(go,350);}},true);}
+hook('click');hook('touchend');
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=62">
+<link rel="manifest" href="manifest.json?v=63">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 IQ — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo.svg?v=62" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=62">
+<link rel="icon" href="logo.svg?v=63" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=63">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Montserrat:wght@800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=62">
-<link rel="stylesheet" href="style2.css?v=62">
+<link rel="stylesheet" href="style.css?v=63">
+<link rel="stylesheet" href="style2.css?v=63">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -52,7 +72,7 @@
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=62" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=63" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>IQ</h1>
       <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
       <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
@@ -70,7 +90,7 @@
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo.svg?v=62" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
+      <div class="brand"><img src="logo.svg?v=63" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -363,8 +383,8 @@
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='62';
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=62").catch(()=>{});}
+window.__z14v='63';
+try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=63").catch(function(){});}}catch(e){}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -374,19 +394,19 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=62"></script>
-<script src="data-tactical.js?v=62"></script>
-<script src="fx.js?v=62"></script>
-<script src="app.js?v=62"></script>
-<script src="app2.js?v=62"></script>
+<script src="data-quiz.js?v=63"></script>
+<script src="data-tactical.js?v=63"></script>
+<script src="fx.js?v=63"></script>
+<script src="app.js?v=63"></script>
+<script src="app2.js?v=63"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app3.js?v=62"></script>
-<script src="app4.js?v=62"></script>
-<script src="app5.js?v=62"></script>
-<script src="app6.js?v=62"></script>
-<script src="app7.js?v=62"></script>
-<script src="app8.js?v=62"></script>
-<script src="app9.js?v=62"></script>
-<script src="app10.js?v=62"></script>
+<script src="app3.js?v=63"></script>
+<script src="app4.js?v=63"></script>
+<script src="app5.js?v=63"></script>
+<script src="app6.js?v=63"></script>
+<script src="app7.js?v=63"></script>
+<script src="app8.js?v=63"></script>
+<script src="app9.js?v=63"></script>
+<script src="app10.js?v=63"></script>
 </body>
 </html>
