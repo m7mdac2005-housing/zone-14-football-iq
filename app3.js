@@ -267,12 +267,7 @@ function bind(){
  on('btn-lang',function(){Z.setLang(Z.getLang()==='ar'?'en':'ar');});
  on('chip-profile',function(){renderProfile();Z.show('profile');});
  on('p-save',function(){const pn=document.getElementById('p-name');Z.profile.name=pn?pn.value.trim():'';Z.applyLang();Z.show('home');});
- document.querySelectorAll('.diff-btn').forEach(function(b){
-  b.onclick=function(){
-   const d=parseInt(b.getAttribute('data-diff'),10);
-   Z.startQuiz({questions:Z.pickQuestions(10,d),mode:'quiz',diff:d});
-  };
- });
+ /* diff buttons are bound in app10.js (pack aware) */
  on('v-local',function(){
   const nm=document.getElementById('v-names');
   if(nm&&nm.classList.contains('hidden')){nm.classList.remove('hidden');const n1=document.getElementById('v-name1');if(n1)n1.value=Z.profile.name||'';return;}
