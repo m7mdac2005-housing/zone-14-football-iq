@@ -124,7 +124,7 @@ function confetti(){
 
 /* ---------- state ---------- */
 const LS='z14iq_';
-let lang=(function(){try{var l=localStorage.getItem(LS+'lang');return (l==='ar'||l==='en')?l:'ar';}catch(e){return 'ar';}})();
+let lang=(function(){try{var l=localStorage.getItem(LS+'lang');if(l)l=String(l).replace(/["']/g,'').toLowerCase();return (l==='ar'||l==='en')?l:'ar';}catch(e){return 'ar';}})();
 const store={
  get(k,d){try{const v=localStorage.getItem(LS+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
  set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}}
