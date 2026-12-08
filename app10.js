@@ -82,3 +82,18 @@
   var c=document.getElementById('d-code');if(c&&c.placeholder!==m.c)c.placeholder=m.c;}catch(e){}}
  sync();setInterval(sync,500);
 })();
+
+/* v72 multi-pack wording: shared pool, a round may not include every selected pack */
+(function(){
+ function L(){try{return window.__z14.getLang();}catch(e){return 'ar';}}
+ var H={ar:'الأسئلة بتتسحب من الباقات اللي اخترتها كلها مع بعض (مجموعة واحدة)، فممكن الجولة ما تجيبش سؤال من كل باقة.',
+        en:'Questions are drawn from one shared pool of all selected packs, so a round may not include every selected pack.'};
+ function put(id){var box=document.getElementById(id);if(!box||!box.parentNode)return;
+  var hid='mph-'+id,p=document.getElementById(hid);
+  if(!p){p=document.createElement('p');p.id=hid;p.className='hint';p.style.cssText='margin:6px 0 4px;font-size:12px;opacity:.85';box.parentNode.insertBefore(p,box.nextSibling);}
+  var multi=String(id==='qs-cats'?window.__qcat:id==='d-pack-cc'?(window.__dpack||{}).cat:'x').indexOf(',')>=0;
+  if(id==='ps-cat')multi=true;
+  var t=H[L()]||H.ar;if(p.textContent!==t)p.textContent=t;}
+ function sync(){try{put('qs-cats');put('d-pack-cc');put('ps-cat');}catch(e){}}
+ sync();setInterval(sync,500);
+})();
