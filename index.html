@@ -25,18 +25,18 @@ hook('click');hook('touchend');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=89">
+<link rel="manifest" href="manifest.json?v=90">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 IQ — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo.svg?v=89" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=89">
+<link rel="icon" href="logo.svg?v=90" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=90">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Montserrat:wght@800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=89">
-<link rel="stylesheet" href="style2.css?v=89">
+<link rel="stylesheet" href="style.css?v=90">
+<link rel="stylesheet" href="style2.css?v=90">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +73,7 @@ hook('click');hook('touchend');
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=89" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=90" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>IQ</h1>
       <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
       <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
@@ -91,7 +91,7 @@ hook('click');hook('touchend');
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo.svg?v=89" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
+      <div class="brand"><img src="logo.svg?v=90" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -127,6 +127,7 @@ hook('click');hook('touchend');
       <div class="menu-sec" data-i18n="sec_compete">التنافس</div>
       <button class="menu-card green" id="btn-missions"><span class="mc-icon"><svg><use href="#i-target"/></svg></span><span class="mc-title" id="mm-card-t">المهام والموسم</span><span class="mc-sub" id="mm-card-s">مهام الأسبوع وموسم الشهر</span></button>
       <button class="menu-card yellow" data-go="leaderboard"><span class="mc-icon"><svg><use href="#i-trophy"/></svg></span><span class="mc-title" data-i18n="m_board"></span><span class="mc-sub" data-i18n="m_board_sub"></span></button>
+      <button class="menu-card yellow" id="btn-league"><span class="mc-icon"><svg><use href="#i-trophy"/></svg></span><span class="mc-title" id="lg-card-t">دوري الأصحاب</span><span class="mc-sub" id="lg-card-s"></span></button>
       <div class="menu-sec" data-i18n="sec_you">مسيرتك</div>
       <button class="menu-card purple" data-go="badges"><span class="mc-icon"><svg><use href="#i-medal"/></svg></span><span class="mc-title" data-i18n="m_badges"></span><span class="mc-sub" data-i18n="m_badges_sub"></span></button>
       <button class="menu-card dark" data-go="profile"><span class="mc-icon"><svg><use href="#i-user"/></svg></span><span class="mc-title" data-i18n="profile"></span><span class="mc-sub" data-i18n="m_profile_sub"></span></button>
@@ -351,6 +352,11 @@ hook('click');hook('touchend');
     <div class="pad"><div id="privacy-box" class="co-msg"></div></div>
   </section>
 
+  <section id="scr-league" class="screen">
+    <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2>Friends League</h2></header>
+    <div class="pad"><div id="league-box"></div></div>
+  </section>
+
   <!-- Profile -->
   <section id="scr-profile" class="screen">
     <header class="bar-back"><button class="btn-ghost" data-go="home">‹</button><h2 data-i18n="profile"></h2></header>
@@ -405,8 +411,8 @@ hook('click');hook('touchend');
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='89';
-try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=89").catch(function(){});}}catch(e){}
+window.__z14v='90';
+try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=90").catch(function(){});}}catch(e){}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -416,22 +422,23 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=89"></script>
-<script src="data-tactical.js?v=89"></script>
-<script src="fx.js?v=89"></script>
-<script src="app.js?v=89"></script>
-<script src="app2.js?v=89"></script>
+<script src="data-quiz.js?v=90"></script>
+<script src="data-tactical.js?v=90"></script>
+<script src="fx.js?v=90"></script>
+<script src="app.js?v=90"></script>
+<script src="app2.js?v=90"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="app3.js?v=89"></script>
-<script src="app4.js?v=89"></script>
-<script src="app5.js?v=89"></script>
-<script src="app6.js?v=89"></script>
-<script src="app7.js?v=89"></script>
-<script src="app8.js?v=89"></script>
-<script src="app9.js?v=89"></script>
-<script src="app10.js?v=89"></script>
-<script src="app11.js?v=89"></script>
-<script src="app12.js?v=89"></script>
-<script src="app13.js?v=89"></script>
+<script src="app3.js?v=90"></script>
+<script src="app4.js?v=90"></script>
+<script src="app5.js?v=90"></script>
+<script src="app6.js?v=90"></script>
+<script src="app7.js?v=90"></script>
+<script src="app8.js?v=90"></script>
+<script src="app9.js?v=90"></script>
+<script src="app10.js?v=90"></script>
+<script src="app11.js?v=90"></script>
+<script src="app12.js?v=90"></script>
+<script src="app13.js?v=90"></script>
+<script src="app14.js?v=90"></script>
 </body>
 </html>
