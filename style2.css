@@ -373,3 +373,23 @@ html.lite .splash-logo,html.lite .game-title,html.lite .brand img{filter:none!im
 html.lite .stadium::after,html.lite .st-beam{display:none}
 .timer-ring{contain:strict;transform:translateZ(0)}
 #confetti{will-change:transform}
+
+/* ---- desktop / laptop layout (>=1000px). Phones are untouched. ---- */
+@media (min-width:1000px){
+ #app{max-width:700px}
+ #app:has(#scr-home.active){max-width:1180px}
+ #scr-home.active{display:grid;grid-template-columns:minmax(340px,430px) 1fr;column-gap:28px;align-content:start;padding:0 32px 40px}
+ #scr-home>.topbar,#scr-home>.foot-note{grid-column:1/-1}
+ #scr-home>.home-hero,#scr-home>.hero-card{grid-column:1}
+ #scr-home>.menu-grid{grid-column:2;grid-row:2/span 4;grid-template-columns:repeat(3,1fr);gap:10px!important;align-content:start}
+ #scr-home>.menu-grid .menu-sec{grid-column:1/-1;margin-top:6px}
+ #scr-home>.menu-grid .menu-sec:first-child{margin-top:0}
+ #scr-home>.hero-card{align-self:start;min-height:210px}
+ #scr-home .menu-card:hover{transform:translateY(-2px);border-color:rgba(46,229,157,.55)}
+ #scr-home .menu-card{transition:transform .15s,border-color .15s}
+ #scr-home .menu-card[data-go=daily],#scr-home #btn-coach,#scr-home .menu-card.wide{grid-column:auto;min-height:0}
+ #scr-home>.hero-card{position:sticky;top:16px;min-height:260px}
+ .st-pitch{opacity:.35}
+ .bnav{display:none!important}
+ .stadium::before{background:radial-gradient(90% 70% at 50% -10%,#1a3159 0%,#0b1426 50%,#070c16 85%)}
+}
