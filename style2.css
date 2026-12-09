@@ -330,3 +330,5 @@ html[dir=rtl] #scr-versus .menu-card.wide{padding:14px 14px 14px 40px!important}
 /* v85 coach card full width */
 #btn-coach{grid-column:1/-1}
 #btn-coach{background-image:url(img/c_coach.svg)!important;background-size:cover!important;background-position:right center!important}
+#btn-wwyd{background-image:linear-gradient(135deg,rgba(77,163,255,.2),#0d1420 70%)!important}
+#btn-wwyd::before{display:none!important}
