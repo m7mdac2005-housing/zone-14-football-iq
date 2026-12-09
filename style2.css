@@ -371,3 +371,5 @@ html.lite *,html.lite *::before,html.lite *::after{animation:none!important;back
 html.lite .menu-card,html.lite .hero-card,html.lite .hero-cta,html.lite .btn-primary{box-shadow:none!important}
 html.lite .splash-logo,html.lite .game-title,html.lite .brand img{filter:none!important}
 html.lite .stadium::after,html.lite .st-beam{display:none}
+.timer-ring{contain:strict;transform:translateZ(0)}
+#confetti{will-change:transform}

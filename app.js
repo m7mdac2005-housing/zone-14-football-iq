@@ -113,12 +113,13 @@ function confetti(){
  const ctx=cv.getContext('2d');
  const colors=['#ff2e4d','#ffd166','#4da3ff','#3ee6a8','#ffffff','#ff6b35'];
  const ps=[];
- for(let i=0;i<140;i++)ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:5+Math.random()*7,h:8+Math.random()*10,c:colors[i%colors.length],vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2});
+ const lite=document.documentElement.classList.contains('lite');const N=lite?30:70,F=lite?110:150;
+ for(let i=0;i<N;i++)ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,w:5+Math.random()*7,h:8+Math.random()*10,c:colors[i%colors.length],vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2});
  let frames=0;
  (function anim(){
   ctx.clearRect(0,0,cv.width,cv.height);
   ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
-  if(++frames<240)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
+  if(++frames<F)requestAnimationFrame(anim);else ctx.clearRect(0,0,cv.width,cv.height);
  })();
 }
 
