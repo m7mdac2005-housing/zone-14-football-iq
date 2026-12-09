@@ -393,3 +393,7 @@ html.lite .stadium::after,html.lite .st-beam{display:none}
  .bnav{display:none!important}
  .stadium::before{background:radial-gradient(90% 70% at 50% -10%,#1a3159 0%,#0b1426 50%,#070c16 85%)}
 }
+
+/* narrow phones: top bar must not wrap or clip */
+.chip{white-space:nowrap}
+@media (max-width:400px){.topbar{gap:6px}.top-actions{gap:5px!important}.top-actions .chip{padding-inline:9px;min-width:0}.brand{font-size:13px!important;letter-spacing:.5px!important;gap:6px;white-space:nowrap;min-width:0}.brand img{width:30px;height:30px}}
