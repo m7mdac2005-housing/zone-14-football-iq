@@ -329,3 +329,4 @@ html[dir=rtl] #scr-versus .menu-card.wide{padding:14px 14px 14px 40px!important}
 .st-danger{border-color:rgba(255,46,77,.4)}
 /* v85 coach card full width */
 #btn-coach{grid-column:1/-1}
+#btn-coach{background-image:url(img/c_coach.svg)!important;background-size:cover!important;background-position:right center!important}
