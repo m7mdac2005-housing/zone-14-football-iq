@@ -302,3 +302,7 @@ html[dir=rtl] #scr-versus .menu-card.wide{padding:14px 14px 14px 40px!important}
 #scr-versus .menu-card .mc-icon{display:grid!important;margin:0!important}
 #scr-versus .menu-card .mc-title{max-width:100%!important;font-size:17px!important}
 #scr-versus .menu-card .mc-sub{max-width:100%!important;white-space:normal!important;font-size:12.5px!important;-webkit-line-clamp:3}
+/* v78 splash emphasis */
+.tagline-core{font-size:20px!important;font-weight:900!important;letter-spacing:.2px;text-shadow:0 0 18px rgba(46,229,157,.35)!important}
+.tagline-steps{font-size:14px;font-weight:700;color:#e8eef7}
+@media (max-height:600px){.tagline-core{font-size:16px!important}}
