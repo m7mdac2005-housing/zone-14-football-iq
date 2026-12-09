@@ -25,16 +25,16 @@ hook('click');hook('touchend');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=109">
+<link rel="manifest" href="manifest.json?v=110">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 IQ — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo.svg?v=109" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=109">
-<link rel="stylesheet" href="fonts.css?v=109">
-<link rel="stylesheet" href="style.css?v=109">
-<link rel="stylesheet" href="style2.css?v=109">
+<link rel="icon" href="logo.svg?v=110" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=110">
+<link rel="stylesheet" href="fonts.css?v=110">
+<link rel="stylesheet" href="style.css?v=110">
+<link rel="stylesheet" href="style2.css?v=110">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +71,7 @@ hook('click');hook('touchend');
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=109" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=110" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>IQ</h1>
       <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
       <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
@@ -89,7 +89,7 @@ hook('click');hook('touchend');
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo.svg?v=109" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
+      <div class="brand"><img src="logo.svg?v=110" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -113,6 +113,11 @@ hook('click');hook('touchend');
       <span class="hero-cta"><svg><use href="#i-play"/></svg><span data-i18n="play_now">العب دلوقتي</span></span>
       <svg class="hero-ball" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M12 7.4l2.8 2-1 3.3h-3.6l-1-3.3zM12 3v4.4M4.9 9.5l4-.1M6.2 18.1l2.5-3.6M17.8 18.1l-2.5-3.6M19.1 9.5l-4-.1"/></svg>
     </button>
+    <div class="desk-quick" aria-label="Quick start">
+      <button class="dq" data-go="daily"><svg><use href="#i-daily"/></svg><span data-i18n="m_daily">Daily Challenge</span></button>
+      <button class="dq" data-go="versus"><svg><use href="#i-versus"/></svg><span data-i18n="m_versus">1 VS 1</span></button>
+      <button class="dq" data-go="leaderboard"><svg><use href="#i-trophy"/></svg><span data-i18n="nv_top">Leaderboard</span></button>
+    </div>
     <div class="menu-grid">
       <div class="menu-sec" data-i18n="sec_modes">أوضاع اللعب</div>
       <button class="menu-card blue" data-go="tactical"><span class="mc-icon"><svg><use href="#i-tactics"/></svg></span><span class="mc-title" data-i18n="m_tact"></span><span class="mc-sub" data-i18n="m_tact_sub"></span></button>
@@ -423,8 +428,8 @@ hook('click');hook('touchend');
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='109';
-try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=109").catch(function(){});}}catch(e){}
+window.__z14v='110';
+try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=110").catch(function(){});}}catch(e){}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -434,29 +439,29 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=109"></script>
-<script src="data-tactical.js?v=109"></script>
-<script src="fx.js?v=109"></script>
-<script src="app.js?v=109"></script>
-<script src="app2.js?v=109"></script>
-<script src="vendor-supabase.js?v=109"></script>
-<script src="app3.js?v=109"></script>
-<script src="app4.js?v=109"></script>
-<script src="app5.js?v=109"></script>
-<script src="app6.js?v=109"></script>
-<script src="app7.js?v=109"></script>
-<script src="app8.js?v=109"></script>
-<script src="app9.js?v=109"></script>
-<script src="app10.js?v=109"></script>
-<script src="app11.js?v=109"></script>
-<script src="app12.js?v=109"></script>
-<script src="app13.js?v=109"></script>
-<script src="app14.js?v=109"></script>
-<script src="app15.js?v=109"></script>
-<script src="app16.js?v=109"></script>
-<script src="app17.js?v=109"></script>
-<script src="app18.js?v=109"></script>
-<script src="app19.js?v=109"></script>
-<script src="app20.js?v=109"></script>
+<script src="data-quiz.js?v=110"></script>
+<script src="data-tactical.js?v=110"></script>
+<script src="fx.js?v=110"></script>
+<script src="app.js?v=110"></script>
+<script src="app2.js?v=110"></script>
+<script src="vendor-supabase.js?v=110"></script>
+<script src="app3.js?v=110"></script>
+<script src="app4.js?v=110"></script>
+<script src="app5.js?v=110"></script>
+<script src="app6.js?v=110"></script>
+<script src="app7.js?v=110"></script>
+<script src="app8.js?v=110"></script>
+<script src="app9.js?v=110"></script>
+<script src="app10.js?v=110"></script>
+<script src="app11.js?v=110"></script>
+<script src="app12.js?v=110"></script>
+<script src="app13.js?v=110"></script>
+<script src="app14.js?v=110"></script>
+<script src="app15.js?v=110"></script>
+<script src="app16.js?v=110"></script>
+<script src="app17.js?v=110"></script>
+<script src="app18.js?v=110"></script>
+<script src="app19.js?v=110"></script>
+<script src="app20.js?v=110"></script>
 </body>
 </html>

@@ -397,3 +397,11 @@ html.lite .stadium::after,html.lite .st-beam{display:none}
 /* narrow phones: top bar must not wrap or clip */
 .chip{white-space:nowrap}
 @media (max-width:400px){.topbar{gap:6px}.top-actions{gap:5px!important}.top-actions .chip{padding-inline:9px;min-width:0}.brand{font-size:13px!important;letter-spacing:.5px!important;gap:6px;white-space:nowrap;min-width:0}.brand img{width:30px;height:30px}}
+
+.desk-quick{display:none}
+@media (min-width:1000px){
+ #scr-home>.desk-quick{grid-column:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;align-self:start}
+ .dq{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border-radius:16px;background:rgba(14,24,38,.9);border:1px solid rgba(46,229,157,.25);color:#e8f0f8;font-weight:800;font-size:13px;transition:transform .15s,border-color .15s}
+ .dq svg{width:26px;height:26px;color:#7dffb8}
+ .dq:hover{transform:translateY(-2px);border-color:rgba(46,229,157,.6)}
+}
