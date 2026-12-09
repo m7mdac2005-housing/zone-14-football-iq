@@ -12,6 +12,8 @@ function render(){
  $('st-title').textContent=A?'الإعدادات':'Settings';
  var h='';
  h+='<div class="st-row"><span>'+(A?'الصوت':'Sound')+'</span><button class="pchip'+(soundOn()?' on':'')+'" id="st-sound">'+(soundOn()?(A?'شغال':'On'):(A?'مقفول':'Off'))+'</button></div>';
+ var lt=window.__z14lite&&window.__z14lite.isOn();
+ h+='<div class="st-row"><span>'+(A?'الوضع السلس':'Smooth mode')+'<small>'+(A?'يقلل المؤثرات لو موبايلك تقيل.':'Fewer effects if your phone feels slow.')+'</small></span><button class="pchip'+(lt?' on':'')+'" id="st-lite">'+(lt?(A?'شغال':'On'):(A?'مقفول':'Off'))+'</button></div>';
  h+='<div class="st-row"><span>'+(A?'اللغة':'Language')+'</span><button class="pchip" id="st-lang">'+(A?'English':'العربية')+'</button></div>';
  h+='<div class="st-row"><span>'+(A?'سياسة الخصوصية':'Privacy policy')+'</span><button class="pchip" id="st-priv">'+(A?'افتح':'Open')+'</button></div>';
  h+='<div class="st-row st-danger"><span>'+(A?'مسح بياناتك على الجهاز':'Erase data on this device')+'<small>'+(A?'النقاط والإحصائيات والمدرب. الحساب السحابي لا يتأثر.':'Points, stats and coach data. Your cloud account is not affected.')+'</small></span><button class="pchip" id="st-reset">'+(armed?(A?'اضغط تاني للتأكيد':'Tap again to confirm'):(A?'مسح':'Erase'))+'</button></div>';
@@ -41,10 +43,11 @@ function privacy(){
  Z.show('privacy');
 }
 document.addEventListener('click',function(e){
- var t=e.target&&e.target.closest?e.target.closest('#btn-settings,#st-sound,#st-lang,#st-priv,#st-reset,#pv-back'):null;if(!t)return;
+ var t=e.target&&e.target.closest?e.target.closest('#btn-settings,#st-sound,#st-lite,#st-lang,#st-priv,#st-reset,#pv-back'):null;if(!t)return;
  var id=t.id;
  if(id==='btn-settings')open();
  else if(id==='st-sound'){var s=$('btn-sound');if(s)s.click();setTimeout(render,0);}
+ else if(id==='st-lite'){window.__z14lite.set(!window.__z14lite.isOn());render();}
  else if(id==='st-lang'){Z.setLang(ar()?'en':'ar');render();}
  else if(id==='st-priv')privacy();
  else if(id==='pv-back'){render();Z.show('settings');}

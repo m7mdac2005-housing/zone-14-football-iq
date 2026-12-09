@@ -80,7 +80,7 @@
   var b=document.getElementById('v-online-s');if(b&&b.textContent!==m.s)b.textContent=m.s;
   var p=document.getElementById('d-party');if(p&&p.textContent!==m.p)p.textContent=m.p;
   var c=document.getElementById('d-code');if(c&&c.placeholder!==m.c)c.placeholder=m.c;}catch(e){}}
- sync();setInterval(sync,500);
+ sync();setInterval(function(){if(!document.hidden)sync();},2000);
 })();
 
 /* v72 multi-pack wording: shared pool, a round may not include every selected pack */
@@ -95,5 +95,5 @@
   if(id==='ps-cat')multi=true;
   var t=H[L()]||H.ar;if(p.textContent!==t)p.textContent=t;}
  function sync(){try{put('qs-cats');put('d-pack-cc');put('ps-cat');}catch(e){}}
- sync();setInterval(sync,500);
+ sync();setInterval(function(){if(!document.hidden)sync();},2000);
 })();
