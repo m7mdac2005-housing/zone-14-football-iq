@@ -109,11 +109,12 @@ function axes(){
  return [v(k,5),tac,tac,v(f,3),v(r,2)];
 }
 function radar(vals){
- var cx=130,cy=120,R=88,n=5,pts=[],grid='',lab='';
+ var cx=160,cy=125,R=82,n=5,SH=[['Knowledge','المعرفة'],['Tactics','التكتيك'],['Decisions','القرار'],['Formations','التشكيلات'],['Reading','قراءة اللعب']],pts=[],grid='',lab='';
  for(var g=1;g<=4;g++){var p=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;p.push((cx+Math.cos(a)*R*g/4).toFixed(1)+','+(cy+Math.sin(a)*R*g/4).toFixed(1));}grid+='<polygon points="'+p.join(' ')+'" fill="none" stroke="rgba(255,255,255,.14)"/>';}
  for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;grid+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.14)"/>';
+  var lx=cx+Math.cos(a)*(R+16),ly=cy+Math.sin(a)*(R+16)+4,an=Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle';lab+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'" fill="#cfe0ee" font-size="11" font-weight="700" direction="ltr">'+(ar()?(vals[i]==null?'':'\u2066'+vals[i]+'%\u2069 ')+SH[i][1]:SH[i][0]+(vals[i]==null?'':' '+vals[i]+'%'))+'</text>';
   var vv=vals[i]==null?0:vals[i];pts.push((cx+Math.cos(a)*R*vv/100).toFixed(1)+','+(cy+Math.sin(a)*R*vv/100).toFixed(1));}
- return '<svg viewBox="0 0 260 240" class="rd-svg" aria-hidden="true">'+grid+'<polygon points="'+pts.join(' ')+'" fill="rgba(46,229,157,.28)" stroke="#2ee59d" stroke-width="2"/></svg>';
+ return '<svg viewBox="-30 0 380 250" class="rd-svg" aria-hidden="true">'+grid+'<polygon points="'+pts.join(' ')+'" fill="rgba(46,229,157,.28)" stroke="#2ee59d" stroke-width="2"/>'+lab+'</svg>';
 }
 function renderIQ(){
  var pad=document.querySelector('#scr-profile .pad');if(!pad)return;
