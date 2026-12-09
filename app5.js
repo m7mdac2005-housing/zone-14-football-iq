@@ -263,6 +263,7 @@ window.__z14d={ensure:ensureAcct,open:openLobby,state:function(){return D;}};
 })();
 
 (function(){
+ const Z=window.__z14;
  function draw(){
   const b=document.getElementById('d-botlv');if(!b)return;
   const ar=Z.getLang()==='ar',cur=Z.store.get('botlv',2);
