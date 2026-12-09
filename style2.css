@@ -293,3 +293,12 @@ html[dir=rtl] #scr-versus .menu-card::after{transform:translateY(-50%) rotate(-1
 #scr-duel #d-or::before,#scr-duel #d-or::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
 #scr-duel #d-room{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);border-radius:18px;padding:12px 0 12px 10px}
 #d-pack{padding:12px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+#scr-versus .menu-card.wide{display:grid!important;min-height:92px!important;padding:14px 40px 14px 14px!important;background-image:none!important;justify-content:stretch!important}
+html[dir=rtl] #scr-versus .menu-card.wide{padding:14px 14px 14px 40px!important}
+#scr-versus .menu-card.wide::before{display:none!important}
+#scr-versus .menu-card.red{background:linear-gradient(165deg,rgba(255,46,77,.16),#0d1420 60%)!important}
+#scr-versus .menu-card.blue{background:linear-gradient(165deg,rgba(77,163,255,.16),#0d1420 60%)!important}
+#scr-versus .menu-card.green{background:linear-gradient(165deg,rgba(62,230,168,.16),#0d1420 60%)!important}
+#scr-versus .menu-card .mc-icon{display:grid!important;margin:0!important}
+#scr-versus .menu-card .mc-title{max-width:100%!important;font-size:17px!important}
+#scr-versus .menu-card .mc-sub{max-width:100%!important;white-space:normal!important;font-size:12.5px!important;-webkit-line-clamp:3}
