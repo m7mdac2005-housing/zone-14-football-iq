@@ -22,7 +22,7 @@ async function signup(u,pin){
 async function login(u,pin){
  if(!sb)return{err:'offline'};
  const r=await sb.rpc('login',{p_username:(u||'').trim(),p_pin:String(pin||'')});
- if(r.error)return{err:'err'};
+ if(r.error)return{err:/too_many_attempts/.test(r.error.message)?'locked':'err'};
  const row=(r.data&&r.data[0])||null;
  if(!row)return{err:'wrong'};
  acct=row;saveAcct();renderAcct();
@@ -86,7 +86,7 @@ function wire(){
  if(lb)lb.onclick=async function(){
   const u=document.getElementById('acct-user').value,p=document.getElementById('acct-pin').value;
   lb.disabled=true;const r=await login(u,p);lb.disabled=false;
-  if(!r.ok)toast2(tt(r.err==='wrong'?'acct_err_wrong':'acct_err'));
+  if(!r.ok)toast2(tt(r.err==='wrong'?'acct_err_wrong':r.err==='locked'?'acct_err_locked':'acct_err'));
  };
  const sgn=document.getElementById('acct-signup');
  if(sgn)sgn.onclick=async function(){
