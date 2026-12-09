@@ -51,7 +51,8 @@ async function openLobby(autoCode,mode){
 }
 async function botRoom(){
  const a=acct();if(!a)return;
- const r=await rpc('create_bot_duel',{p_player:a.id});
+ const lv=Z.store.get('botlv',2);
+ const r=await rpc('create_bot_duel',{p_player:a.id,p_level:lv});
  if(r.error||!r.data){Z.toast(T('err'));return;}
  code=r.data;startPoll();
 }
@@ -259,4 +260,17 @@ try{
  if(bm&&!m){setTimeout(function(){openLobby(null,'bot');},900);}
 }catch(e){}
 window.__z14d={ensure:ensureAcct,open:openLobby,state:function(){return D;}};
+})();
+
+(function(){
+ function draw(){
+  const b=document.getElementById('d-botlv');if(!b)return;
+  const ar=Z.getLang()==='ar',cur=Z.store.get('botlv',2);
+  const names=ar?['سهل','متوسط','صعب']:['Easy','Medium','Hard'];
+  b.innerHTML='';
+  names.forEach(function(n,i){const x=document.createElement('button');x.type='button';x.className='pchip'+(cur===i+1?' on':'');x.textContent=n;x.onclick=function(){Z.store.set('botlv',i+1);draw();};b.appendChild(x);});
+ }
+ const s=document.getElementById('scr-duel');
+ if(s)new MutationObserver(function(){if(s.classList.contains('active'))draw();}).observe(s,{attributes:true,attributeFilter:['class']});
+ draw();
 })();
