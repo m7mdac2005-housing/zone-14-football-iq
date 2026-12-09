@@ -96,5 +96,36 @@ if(b){b.addEventListener('click',openCoach);
  var tt=$('co-card-t'),ss=$('co-card-s');
  function lab(){if(tt)tt.textContent=ar()?'المدرب الذكي':'AI Coach';if(ss)ss.textContent=ar()?'يحلل مستواك ويقولك تشتغل على إيه':'Analyses your level and what to train';}
  lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
-window.__z14coach={rec:rec,render:render,analyze:analyze};
+
+/* ---- IQ profile radar (5 axes) from coach data ---- */
+var AX=[['Football Knowledge','المعرفة الكروية'],['Tactical Awareness','الوعي التكتيكي'],['Decision Making','اتخاذ القرار'],['Formation Knowledge','معرفة التشكيلات'],['Match Reading','قراءة اللعب']];
+var READ=['trap','zone14','channel','shadow','pressheight','linedepth','cover','lastman'];
+function sum(m,keys){var c=0,t=0;keys.forEach(function(k){var a=m[k];if(a&&a[1]){c+=a[0];t+=a[1];}});return [c,t];}
+function axes(){
+ var c=load(),qk=Object.keys(c.q).filter(function(k){return k!=='tactics';}),tk=Object.keys(c.t);
+ var k=sum(c.q,qk),ta=sum(c.t,tk),f=sum(c.q,['tactics']),r=sum(c.t,READ);
+ function v(x,min){return x[1]>=min?Math.round(x[0]/x[1]*100):null;}
+ var tac=v(ta,3);
+ return [v(k,5),tac,tac,v(f,3),v(r,2)];
+}
+function radar(vals){
+ var cx=130,cy=120,R=88,n=5,pts=[],grid='',lab='';
+ for(var g=1;g<=4;g++){var p=[];for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n;p.push((cx+Math.cos(a)*R*g/4).toFixed(1)+','+(cy+Math.sin(a)*R*g/4).toFixed(1));}grid+='<polygon points="'+p.join(' ')+'" fill="none" stroke="rgba(255,255,255,.14)"/>';}
+ for(var i=0;i<n;i++){var a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;grid+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="rgba(255,255,255,.14)"/>';
+  var vv=vals[i]==null?0:vals[i];pts.push((cx+Math.cos(a)*R*vv/100).toFixed(1)+','+(cy+Math.sin(a)*R*vv/100).toFixed(1));}
+ return '<svg viewBox="0 0 260 240" class="rd-svg" aria-hidden="true">'+grid+'<polygon points="'+pts.join(' ')+'" fill="rgba(46,229,157,.28)" stroke="#2ee59d" stroke-width="2"/></svg>';
+}
+function renderIQ(){
+ var pad=document.querySelector('#scr-profile .pad');if(!pad)return;
+ var w=$('iqradar');if(!w){w=document.createElement('div');w.id='iqradar';w.className='co-msg iqradar';var ref=$('iqcard-wrap');if(ref&&ref.nextSibling)pad.insertBefore(w,ref.nextSibling);else pad.insertBefore(w,pad.firstChild);}
+ var vals=axes(),known=vals.filter(function(x){return x!=null;}),ov=known.length?Math.round(known.reduce(function(a,b){return a+b;},0)/known.length):null,h='';
+ h+='<b>'+(ar()?'بروفايل الـ IQ الكروي':'Football IQ profile')+'</b>'+radar(vals);
+ h+='<div class="rd-ov">'+(ov==null?'--':ov)+'<small>/100</small></div>';
+ for(var i=0;i<5;i++)h+='<div class="co-row"><span>'+AX[i][ar()?1:0]+'</span><b>'+(vals[i]==null?'--':vals[i])+'</b>'+bar(vals[i]||0)+'</div>';
+ if(known.length<5)h+='<p class="rd-note">'+(ar()?'العب أكتر (كويز وتكتيك) عشان باقي المحاور تظهر.':'Play more quiz and tactical rounds to unlock the remaining axes.')+'</p>';
+ w.innerHTML=h;
+}
+var ps=$('scr-profile');
+if(ps)new MutationObserver(function(){if(ps.classList.contains('active'))setTimeout(renderIQ,30);}).observe(ps,{attributes:true,attributeFilter:['class']});
+window.__z14coach={rec:rec,render:render,analyze:analyze,axes:axes};
 })();
