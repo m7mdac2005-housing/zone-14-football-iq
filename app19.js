@@ -36,7 +36,7 @@ function play(i){
   var left=nextIdx(c);
   Z.showResult({verdict:win?'win':'bad',title:win?(ar()?'كسبت المباراة':'Match won'):(ar()?'خسرت المباراة':'Match lost'),score:Q.score,
    stats:[{v:ok+'/5',k:Z.t('correct_l')},{v:ok>=5?'3':ok>=m.w+1?'2':win?'1':'0',k:ar()?'نجوم':'Stars'},{v:Math.min(left+1,10)+'/10',k:ar()?'المباراة الجاية':'Next match'}],
-   detail:win?(left>=M.length?(ar()?'خلصت الموسم كله!':'You finished the season!'):''):(ar()?'محتاج '+m.w+' إجابات صح. حاول تاني.':'You needed '+m.w+' correct. Try again.'),xp:''});
+   detail:win?(left>=M.length?(ar()?'خلصت الموسم كله!':'You finished the season!'):''):(ar()?'محتاج '+m.w+' إجابات صح. حاول تاني.':'You needed '+m.w+' correct. Try again.'),xp:'+'+(Math.round(Q.score/10)+Q.correct*5)+' XP',again:function(){if(win)open();else play(i);}});
  }});
 }
 function open(){var h=document.querySelector('#scr-career h2');if(h)h.textContent=ar()?'وضع المسيرة':'Career Mode';render();Z.show('career');}
