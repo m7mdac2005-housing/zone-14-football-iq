@@ -47,13 +47,14 @@ Q(2,'الخصم ماسك خط وسط من خمسة لاعبين وإنت عاي�
  ['4-2-3-1 with a ten between the lines','5-3-2 with a very deep defensive line','4-4-2 with two flat banks of four only','3-5-2 crowding the middle with extra bodies'],
  'لاعب بين الخطوط بيستلم في مساحة الخصم الضيقة ويدور بسرعة.','A player between the lines receives in the pocket and turns quickly.')
 ];
+function fx(t){return t.replace(/\d(?:-\d)+/g,function(m){return '\u2066'+m+'\u2069';});}
 function start(){
  var arr=BANK.slice();
  for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}
  arr=arr.slice(0,6).map(function(q){
   var idx=[0,1,2,3];for(var i=3;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
   return {c:q.c,d:q.d,s:q.s,e:q.e,f:q.f,a:idx.indexOf(0),
-   ar:{q:q.ar.q,o:idx.map(function(k){return q.ar.o[k];})},en:{q:q.en.q,o:idx.map(function(k){return q.en.o[k];})}};});
+   ar:{q:fx(q.ar.q),o:idx.map(function(k){return fx(q.ar.o[k]);})},en:{q:q.en.q,o:idx.map(function(k){return q.en.o[k];})}};});
  Z.startQuiz({questions:arr,mode:'quiz',diff:0,timePer:30});
 }
 var b=$('btn-form');
