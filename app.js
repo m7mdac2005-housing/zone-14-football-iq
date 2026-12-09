@@ -7,7 +7,7 @@ const I = {
 ar:{
  tagline:'Football From A Different Angle · كورة من زاوية مختلفة',start:'يلا نلعب',
  tagline3:'فكّر. حلّل. اتخذ القرار.',nv_home:'الرئيسية',nv_quiz:'كويز',nv_tact:'تكتيك',nv_vs:'1 ضد 1',nv_top:'الترتيب',nv_me:'أنت',sm_quiz:'كويز',sm_tact:'تكتيك',sm_vs:'1 ضد 1',sm_daily:'يومي',
- sec_modes:'أوضاع اللعب',sec_compete:'التنافس',sec_you:'مسيرتك',
+ sec_modes:'أوضاع اللعب',sec_ai:'ذكاء ZONE 14',sec_compete:'التنافس',sec_you:'مسيرتك',
  acct_title:'الحساب السحابي',acct_user:'اسم اللاعب',acct_pin:'الرمز السري PIN',acct_login:'دخول',acct_signup:'حساب جديد',acct_logout:'تسجيل خروج',acct_hint:'سجّل حساب عشان نقاطك تتحفظ على السيرفر وتدخل الترتيب العالمي',acct_err:'حصلت مشكلة، جرّب تاني',acct_err_taken:'الاسم ده محجوز',acct_err_wrong:'اسم أو رمز غلط',xp_synced:'محفوظة في حسابك',report_ask:'إيه المشكلة في السؤال ده؟ (اختياري)',report_sent:'وصل بلاغك، شكرًا 🚩',
  m_quiz:'Football Quiz',m_quiz_sub:'اختبر معلوماتك الكروية · 10 أسئلة',
  m_tact:'Tactical Master',m_tact_sub:'قرارات تكتيكية على الملعب',
@@ -44,7 +44,7 @@ ar:{
 en:{
  tagline:'Football From A Different Angle',start:'Let\'s play',
  tagline3:'Think. Solve. Decide.',nv_home:'Home',nv_quiz:'Quiz',nv_tact:'Tactics',nv_vs:'1v1',nv_top:'Ranks',nv_me:'You',sm_quiz:'Quiz',sm_tact:'Tactics',sm_vs:'1 VS 1',sm_daily:'Daily',
- sec_modes:'GAME MODES',sec_compete:'COMPETE',sec_you:'YOUR CAREER',
+ sec_modes:'GAME MODES',sec_ai:'ZONE 14 AI',sec_compete:'COMPETE',sec_you:'YOUR CAREER',
  acct_title:'Cloud account',acct_user:'Player name',acct_pin:'PIN code',acct_login:'Log in',acct_signup:'Sign up',acct_logout:'Log out',acct_hint:'Create an account so your XP is saved on the server and you enter the global leaderboard',acct_err:'Something went wrong, try again',acct_err_taken:'That name is taken',acct_err_wrong:'Wrong name or PIN',xp_synced:'saved to your account',report_ask:'What is wrong with this question? (optional)',report_sent:'Report sent, thanks',
  m_quiz:'Football Quiz',m_quiz_sub:'Test your football knowledge · 10 questions',
  m_tact:'Tactical Master',m_tact_sub:'Tactical decisions on the pitch',
