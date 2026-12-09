@@ -46,8 +46,8 @@ document.addEventListener('click',async function(e){
  if(t.id==='btn-league')open();
  else if(t.classList.contains('lg-open'))board(t.getAttribute('data-c'));
  else if(t.hasAttribute('data-p')&&cur){period=t.getAttribute('data-p');board(cur);}
- else if(t.id==='lg-create'&&a){var n=($('lg-name').value||'').trim();var r=await rpc('league_create',{p_player:a.id,p_name:n});if(r.error||!r.data){Z.toast(errMsg(r.error));return;}board(r.data);}
- else if(t.id==='lg-join'&&a){var c=($('lg-code').value||'').trim().toUpperCase();if(c.length<4)return;var r2=await rpc('league_join',{p_player:a.id,p_code:c});if(r2.error||!r2.data){Z.toast(errMsg(r2.error));return;}board(r2.data.code);}
+ else if(t.id==='lg-create'&&a){if(t.disabled)return;t.disabled=true;t.textContent='...';var n=($('lg-name').value||'').trim();var r=await rpc('league_create',{p_player:a.id,p_name:n});if(r.error||!r.data){Z.toast(errMsg(r.error));t.disabled=false;t.textContent=T('إنشاء','Create');return;}board(r.data);}
+ else if(t.id==='lg-join'&&a){var c=($('lg-code').value||'').trim().toUpperCase();if(c.length<4||t.disabled)return;t.disabled=true;t.textContent='...';var r2=await rpc('league_join',{p_player:a.id,p_code:c});if(r2.error||!r2.data){Z.toast(errMsg(r2.error));t.disabled=false;t.textContent=T('دخول','Join');return;}board(r2.data.code);}
  else if(t.id==='lg-leave'&&a&&cur){await rpc('league_leave',{p_player:a.id,p_code:cur});list();}
 });
 var b=$('btn-league');
