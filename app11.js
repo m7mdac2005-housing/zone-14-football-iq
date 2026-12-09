@@ -131,5 +131,21 @@ var wb=$('btn-wwyd');
 if(wb){wb.addEventListener('click',function(){window.__z14t.startTactical({count:5});});
  var wt=$('ww-t'),ws=$('ww-s');function wl(){if(wt)wt.textContent=ar()?'هتعمل إيه؟':'What Would You Do?';if(ws)ws.textContent=ar()?'5 مواقف سريعة، قرارك هو اللي بيفرق':'5 quick match situations, your call decides';}
  wl();var lb2=$('btn-lang');if(lb2)lb2.addEventListener('click',function(){setTimeout(wl,0);});}
+
+/* ---- coach note on the result screen ---- */
+var rs=$('scr-result');
+if(rs)new MutationObserver(function(){
+ if(!rs.classList.contains('active'))return;
+ setTimeout(function(){
+  var d=$('r-detail');if(!d)return;var old=$('co-note');if(old)old.remove();
+  var a=analyze();if(a.total<10)return;
+  var line='';
+  if(a.th.length&&a.th[0].p<60)line=(ar()?'نصيحة المدرب: ':'Coach tip: ')+tname(a.th[0].k)+'. '+tip(a.th[0].k);
+  else if(a.cats.length&&a.cats[0].p<70)line=(ar()?'نصيحة المدرب: اشتغل على ':'Coach tip: work on ')+catLabel(a.cats[0].k)+' ('+a.cats[0].p+'%).';
+  if(!line)return;
+  var n=document.createElement('div');n.id='co-note';n.className='co-msg';n.style.marginTop='12px';n.style.textAlign='start';n.innerHTML='<p>'+esc(line)+'</p>';
+  d.parentNode.insertBefore(n,d.nextSibling);
+ },350);
+}).observe(rs,{attributes:true,attributeFilter:['class']});
 window.__z14coach={rec:rec,render:render,analyze:analyze,axes:axes};
 })();
