@@ -331,6 +331,7 @@ function renderQ(){
 function answerQ(idx,q){
  if(Q.answered)return;Q.answered=true;
  Q.ans['q'+QUIZ.indexOf(q)]=String(idx);
+ try{if(window.__z14coach)window.__z14coach.rec('q',q.c,idx===q.a);}catch(e){}
  const btns=document.querySelectorAll('#q-opts .opt');
  btns.forEach(b=>b.classList.add('dim'));
  let pts=0;

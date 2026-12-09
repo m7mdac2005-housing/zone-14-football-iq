@@ -306,3 +306,16 @@ html[dir=rtl] #scr-versus .menu-card.wide{padding:14px 14px 14px 40px!important}
 .tagline-core{font-size:20px!important;font-weight:900!important;letter-spacing:.2px;text-shadow:0 0 18px rgba(46,229,157,.35)!important}
 .tagline-steps{font-size:14px;font-weight:700;color:#e8eef7}
 @media (max-height:600px){.tagline-core{font-size:16px!important}}
+/* v79 AI coach */
+#btn-coach{background-image:linear-gradient(135deg,rgba(46,229,157,.2),#0d1420 70%)!important}
+#btn-coach::before{display:none!important}
+.co-msg{background:#101a2b;border:1px solid rgba(46,229,157,.35);border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#eef4fb}
+.co-msg b{display:block;color:#2ee59d;margin-bottom:6px;font-size:14px}
+.co-msg p{margin:0;line-height:1.7;font-size:14.5px}
+.co-ans{border-color:rgba(255,209,102,.4)}.co-ans b{color:#ffd166}
+.co-h{margin:18px 0 10px;font-size:15px;color:#fff}
+.co-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:10px;color:#e3edf7;font-size:14px}
+.co-row b{color:#fff}
+.co-bar{grid-column:1/-1;height:7px;border-radius:6px;background:#1a2638;overflow:hidden}
+.co-bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee59d,#4da3ff);border-radius:6px}
+.co-btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}

@@ -107,6 +107,7 @@ function answerT(idx,sc){
  const box=document.getElementById('t-opts');
  const btns=box.querySelectorAll('.opt');
  const ok=(idx===sc.a);
+ try{if(window.__z14coach)window.__z14coach.rec('t',(sc.g&&!/^b\d+$/.test(sc.g))?sc.g:'',ok);}catch(e){}
  if(ok){
   T.correct++;T.score+=150;Z.buzz(30);
   const row=(Z.store.get('tactrow',0))+1;Z.store.set('tactrow',row);
