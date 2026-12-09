@@ -268,6 +268,7 @@ function pickQuestions(n,diff,seed,pool,cat){
  if(arr.length<n&&cats)arr=pool.filter(q=>cats.indexOf(q.c)>=0);
  if(arr.length<n)arr=pool.filter(q=>!diff||q.d===diff);
  if(arr.length<n)arr=pool.slice();
+ {const sn=new Set();arr=arr.filter(q=>{const k=String(q.en&&q.en.q||'').toLowerCase().replace(/[^a-z0-9]/g,'');if(!k)return true;if(sn.has(k))return false;sn.add(k);return true;});}
  // seeded picks (daily, friend challenge) must stay identical for everyone; solo, bot and local versus picks are tracked
  const track=pool===QUIZ&&(seed===undefined||seed===null||String(seed).indexOf('vs')===0);
  const r=seededRand(seed||(Math.random()+':'+Date.now()));
@@ -289,7 +290,7 @@ function pickQuestions(n,diff,seed,pool,cat){
  return out;
 }
 function startQuiz(opts){
- Q={qs:opts.questions,i:0,score:0,correct:0,mode:opts.mode||'quiz',diff:opts.diff||0,onDone:opts.onDone,timePer:opts.timePer||15,answered:false,ans:{}};
+ Q={salt:Math.random().toString(36).slice(2),qs:opts.questions,i:0,score:0,correct:0,mode:opts.mode||'quiz',diff:opts.diff||0,onDone:opts.onDone,timePer:opts.timePer||15,answered:false,ans:{}};
  show('quiz');renderQ();
 }
 function renderQ(){
@@ -304,7 +305,7 @@ function renderQ(){
  document.getElementById('q-text').textContent=q[lang].q;
  const box=document.getElementById('q-opts');box.innerHTML='';
  const opts=q[lang].o.map((txt,idx)=>({txt,idx}));
- const r=seededRand(Q.i+'sh');for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
+ const r=seededRand(Q.salt+'|'+Q.i);for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
  Q.answered=false;
  let timeLeft=Q.timePer;
  const tEl=document.getElementById('q-timer'),ring=document.getElementById('q-ring'),fg=document.getElementById('q-ringfg');
