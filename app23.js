@@ -21,23 +21,26 @@ Z.startQuiz=function(opts){
  return startQuiz.apply(Z,arguments);
 };
 
-/* after the result screen is up, offer the same round as a challenge */
-var showResult=Z.showResult;
-Z.showResult=function(o){
- var r=showResult.apply(Z,arguments);
- try{afterResult(o);}catch(e){}
- return r;
-};
-
-function afterResult(o){
+/* the result screen is rendered by the engine itself, so watch for it instead of hooking internals */
+function watchResult(){
+ var el=document.getElementById('scr-result');
+ if(!el||!window.MutationObserver)return;
+ new MutationObserver(function(){
+  if(el.classList.contains('active'))setTimeout(afterResult,500);
+ }).observe(el,{attributes:true,attributeFilter:['class']});
+}
+function afterResult(){
+ var scr=document.getElementById('scr-result');
+ if(!scr||!scr.classList.contains('active'))return;
  if(replaying||busy)return;
  if(!lastQs||!lastQs.length)return;
- if(!o||typeof o.score!=='number'||o.score<=0)return;
  if(!token())return;
+ var sc=parseInt(String(($('r-score')||{}).textContent||'').replace(/[^0-9]/g,''),10);
+ if(!(sc>0))return;
  var qs=lastQs.slice(0,20);
  if(qs.length<3)return;
  busy=true;
- var p=window.__z14s.rpc('challenge_create',{p_qtxt:qs.map(function(q){return q.en.q;}),p_target:o.score,p_mode:lastMode});
+ var p=window.__z14s.rpc('challenge_create',{p_qtxt:qs.map(function(q){return q.en.q;}),p_target:sc,p_mode:lastMode});
  Promise.resolve(p).then(function(r){
   busy=false;
   if(!r||r.error||!r.data)return;
@@ -107,7 +110,8 @@ function finish(code,d,Q){
   replaying=false;
  }).catch(function(){replaying=false;});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,900);});
-else setTimeout(boot,900);
-try{window.__z14chal={boot:boot,active:function(){return active;}};}catch(e){}
+function init(){watchResult();setTimeout(boot,900);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+try{window.__z14chal={boot:boot,active:function(){return active;},dbg:function(){return {qs:lastQs?lastQs.length:0,tok:token(),busy:busy,active:active,rep:replaying};}};}catch(e){}
 })();
