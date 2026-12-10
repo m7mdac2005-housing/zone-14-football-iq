@@ -7,6 +7,7 @@ let sb=null,acct=null;
 let device=null;
 try{device=localStorage.getItem('z14iq_dev');}catch(e){}
 if(!device){try{device='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('z14iq_dev',device);}catch(e){device='d0';}}
+const TOKEN_SAME={challenge_create:1,challenge_new:1,challenge_submit:1};
 const TOKEN_FNS={submit_quiz:1,submit_daily:1,seen_sync:1,get_missions:1,claim_mission:1,daily_status:1,create_duel:1,create_duel_ex:1,create_bot_duel:1,join_duel:1,duel_state:1,duel_answer:1,party_create:1,party_join:1,party_state:1,party_answer:1,party_start:1,league_create:1,league_join:1,league_board:1,league_my:1,league_leave:1};
 function weakPinMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الرقم السري ضعيف. استخدم 4 أرقام مش متكررة ومش متسلسلة':'Weak PIN. Use 4 digits, not repeated and not in sequence';}
 function needLoginMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الجلسة انتهت. سجّل دخول تاني بنفس الاسم والـPIN':'Session ended. Sign in again with your name and PIN';}
@@ -30,6 +31,13 @@ async function rpcCall(n,x){
   if(!t){needLogin();return {error:{message:'auth'}};}
   a.p_token=t;
   try{const r=await sb.rpc(n+'_v2',a);if(staleClient(r))toast2(reloadMsg());return authFail(r);}catch(e){return {error:e};}
+ }
+ if(TOKEN_SAME[n]){
+  if(a.p_player!==undefined)delete a.p_player;
+  const t2=acct&&acct.token;
+  if(!t2){needLogin();return {error:{message:'auth'}};}
+  a.p_token=t2;
+  try{const r2=await sb.rpc(n,a);return authFail(r2);}catch(e){return {error:e};}
  }
  try{const r=await sb.rpc(n,a);if(staleClient(r))toast2(reloadMsg());return r;}catch(e){return {error:e};}
 }

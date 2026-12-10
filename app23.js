@@ -26,7 +26,7 @@ function watchResult(){
  var el=document.getElementById('scr-result');
  if(!el||!window.MutationObserver)return;
  new MutationObserver(function(){
-  if(el.classList.contains('active'))setTimeout(afterResult,500);
+  if(el.classList.contains('active'))setTimeout(afterResult,1300);
  }).observe(el,{attributes:true,attributeFilter:['class']});
 }
 function afterResult(){
@@ -35,7 +35,7 @@ function afterResult(){
  if(replaying||busy)return;
  if(!lastQs||!lastQs.length)return;
  if(!token())return;
- var sc=parseInt(String(($('r-score')||{}).textContent||'').replace(/[^0-9]/g,''),10);
+ var sc=parseInt(String(($('r-score')||{}).textContent||'').replace(/[^0-9]/g,''),10)||0;
  if(!(sc>0))return;
  var qs=lastQs.slice(0,20);
  if(qs.length<3)return;
