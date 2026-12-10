@@ -218,6 +218,9 @@ html[dir=ltr] .menu-card{background-position:right center!important}
 .q-text::before{background:linear-gradient(90deg,transparent,#2ee59d,transparent)!important}
 .opt{border-color:rgba(46,229,157,.28)!important;background:linear-gradient(160deg,rgba(18,36,44,.95),rgba(10,18,28,.97))!important;box-shadow:0 0 12px rgba(46,229,157,.07),0 6px 16px rgba(0,0,0,.4)!important;padding:14px 14px!important;border-radius:16px!important}
 .opt-letter{background:linear-gradient(160deg,#35f0a8,#16a96f)!important;color:#04281b!important;width:34px;height:34px}
+/* acceptable call in three-tier modes (What Would You Do): needs !important to beat the rule above */
+.opt.partial{border-color:var(--gold)!important;background:linear-gradient(160deg,rgba(255,209,102,.20),rgba(26,21,6,.95))!important}
+.opt.partial .opt-letter{background:linear-gradient(160deg,#ffe6a6,var(--gold))!important;color:#2a1e05!important}
 .opt.correct{background:rgba(46,229,157,.2)!important;border-color:#2ee59d!important}
 .opt.wrong{background:rgba(255,46,77,.18)!important;border-color:#ff2e4d!important}
 .opt.wrong .opt-letter{background:#ff2e4d!important;color:#fff!important}
