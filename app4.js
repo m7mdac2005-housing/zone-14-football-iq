@@ -4,6 +4,29 @@
 const SB_URL='https://xgzqsbzknqmgwilpvipa.supabase.co';
 const SB_KEY='sb_publishable_SDZmS3qbnI4CBUW3Y_xrBw_Cw-WRypd';
 let sb=null,acct=null;
+let device=null;
+try{device=localStorage.getItem('z14iq_dev');}catch(e){}
+if(!device){try{device='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('z14iq_dev',device);}catch(e){device='d0';}}
+const TOKEN_FNS={submit_quiz:1,submit_daily:1,seen_sync:1,get_missions:1,claim_mission:1,daily_status:1,create_duel:1,create_duel_ex:1,create_bot_duel:1,join_duel:1,duel_state:1,duel_answer:1,party_create:1,party_join:1,party_state:1,party_answer:1,party_start:1,league_create:1,league_join:1,league_board:1,league_my:1,league_leave:1};
+function weakPinMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الرقم السري ضعيف. استخدم 4 أرقام مش متكررة ومش متسلسلة':'Weak PIN. Use 4 digits, not repeated and not in sequence';}
+function needLoginMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الجلسة انتهت. سجّل دخول تاني بنفس الاسم والـPIN':'Session ended. Sign in again with your name and PIN';}
+function needLogin(){if(acct&&acct.token){acct.token=null;saveAcct();}renderAcct();}
+function authFail(r){
+ if(r&&r.error&&/auth/.test(String(r.error.message||r.error))){needLogin();toast2(needLoginMsg());}
+ return r;
+}
+async function rpcCall(n,x){
+ if(!sb)return {error:{message:'offline'}};
+ const a=Object.assign({},x||{});
+ if(TOKEN_FNS[n]){
+  if(a.p_player!==undefined)delete a.p_player;
+  const t=acct&&acct.token;
+  if(!t){needLogin();return {error:{message:'auth'}};}
+  a.p_token=t;
+  try{return authFail(await sb.rpc(n+'_v2',a));}catch(e){return {error:e};}
+ }
+ try{return await sb.rpc(n,a);}catch(e){return {error:e};}
+}
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){sb=null;}
 try{acct=JSON.parse(localStorage.getItem('z14iq_acct')||'null');}catch(e){acct=null;}
 function Z(){return window.__z14;}
@@ -15,17 +38,21 @@ function saveAcct(){if(acct)localStorage.setItem('z14iq_acct',JSON.stringify(acc
 async function signup(u,pin){
  if(!sb)return{err:'offline'};
  u=(u||'').trim();
- const r=await sb.rpc('signup',{p_username:u,p_pin:String(pin||'')});
- if(r.error)return{err:/username_taken/.test(r.error.message)?'taken':'err'};
- return login(u,pin);
+ const r=await sb.rpc('signup_v2',{p_username:u,p_pin:String(pin||''),p_device:device});
+ if(r.error){const m=String(r.error.message||'');return{err:/username_taken/.test(m)?'taken':/weak_pin/.test(m)?'weak':'err'};}
+ const d=r.data||null,row=(d&&d.row)||null;
+ if(!row||!d.token)return{err:'err'};
+ acct=row;acct.token=d.token;saveAcct();renderAcct();
+ toast2((tt('hello')||'')+' '+row.username);
+ return{ok:1,row:row};
 }
 async function login(u,pin){
  if(!sb)return{err:'offline'};
- const r=await sb.rpc('login',{p_username:(u||'').trim(),p_pin:String(pin||'')});
+ const r=await sb.rpc('login_v2',{p_username:(u||'').trim(),p_pin:String(pin||''),p_device:device});
  if(r.error)return{err:/too_many_attempts/.test(r.error.message)?'locked':'err'};
- const row=(r.data&&r.data[0])||null;
- if(!row)return{err:'wrong'};
- acct=row;saveAcct();renderAcct();
+ const d=r.data||null,row=(d&&d.row)||null;
+ if(!row||!d.token)return{err:'wrong'};
+ acct=row;acct.token=d.token;saveAcct();renderAcct();
  toast2((tt('hello')||'')+' '+row.username+'');
  return{ok:1,row:row};
 }
@@ -35,7 +62,7 @@ async function syncResult(mode,ans){
  if(!sb||!acct||!ans)return;
  const keys=Object.keys(ans);if(!keys.length)return;
  try{
-  const r=await sb.rpc('submit_quiz',{p_player:acct.id,p_mode:mode,p_answers:ans});
+  const r=await rpcCall('submit_quiz',{p_mode:mode,p_answers:ans});
   if(!r.error&&typeof r.data==='number'&&r.data>0){
    acct.xp=(acct.xp||0)+r.data;acct.level=1+Math.floor(acct.xp/100);saveAcct();
    toast2('+'+r.data+' XP · '+tt('xp_synced'));
@@ -72,7 +99,12 @@ function renderAcct(){
  const sb2=document.getElementById('acct-signup');if(sb2)sb2.textContent=tt('acct_signup');
  const hb=document.getElementById('acct-hint');if(hb)hb.textContent=tt('acct_hint');
  const lo=document.getElementById('acct-logout');if(lo)lo.textContent=tt('acct_logout');
- if(acct){
+ if(acct&&!acct.token){
+  out.classList.remove('hidden');inn.classList.add('hidden');
+  const uu=document.getElementById('acct-user');if(uu&&!uu.value)uu.value=acct.username||'';
+  const hb2=document.getElementById('acct-hint');
+  if(hb2)hb2.textContent=(window.__z14&&window.__z14.isAr&&window.__z14.isAr())?'سجّل دخول تاني بنفس الاسم والـPIN عشان الجلسة القديمة انتهت':'Sign in again with the same name and PIN: the old session ended';
+ }else if(acct){
   out.classList.add('hidden');inn.classList.remove('hidden');
   const nm=document.getElementById('acct-name');if(nm)nm.textContent=acct.username;
   const st=document.getElementById('acct-stats');
@@ -92,7 +124,7 @@ function wire(){
  if(sgn)sgn.onclick=async function(){
   const u=document.getElementById('acct-user').value,p=document.getElementById('acct-pin').value;
   sgn.disabled=true;const r=await signup(u,p);sgn.disabled=false;
-  if(!r.ok)toast2(tt(r.err==='taken'?'acct_err_taken':'acct_err'));
+  if(!r.ok)toast2(r.err==='weak'?weakPinMsg():tt(r.err==='taken'?'acct_err_taken':'acct_err'));
  };
  const lo=document.getElementById('acct-logout');if(lo)lo.onclick=logout;
  document.addEventListener('click',function(e){
@@ -103,5 +135,5 @@ function wire(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wire();renderAcct();});
 else{wire();renderAcct();}
-window.__z14s={rpc:function(n,x){return sb.rpc(n,x);},login:login,signup:signup,logout:logout,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
+window.__z14s={rpc:function(n,x){return rpcCall(n,x);},login:login,signup:signup,logout:logout,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
 })();
