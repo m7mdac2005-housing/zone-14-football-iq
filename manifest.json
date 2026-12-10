@@ -1,16 +1,32 @@
 {
- "name":"ZONE 14 IQ",
- "short_name":"ZONE 14 IQ",
- "description":"Football quiz, tactics and challenges — كورة من زاوية مختلفة",
- "start_url":"./index.html",
- "scope":"./",
- "display":"standalone",
- "dir":"rtl",
- "lang":"ar",
- "background_color":"#090e14",
- "theme_color":"#090e14",
- "icons":[
-  {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
-  {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+ "name": "ZONE 14 IQ",
+ "short_name": "ZONE 14 IQ",
+ "description": "Football quiz, tactics and challenges — كورة من زاوية مختلفة",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "dir": "rtl",
+ "lang": "ar",
+ "background_color": "#090e14",
+ "theme_color": "#090e14",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ]
 }

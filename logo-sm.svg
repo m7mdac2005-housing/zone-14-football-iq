@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="srim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dffd0"/><stop offset=".55" stop-color="#2ee59d"/><stop offset="1" stop-color="#18a6c9"/></linearGradient>
+<radialGradient id="sdisc" cx=".5" cy=".38" r=".72"><stop offset="0" stop-color="#17242f"/><stop offset="1" stop-color="#0a1017"/></radialGradient>
+<radialGradient id="spg" cx=".5" cy=".32" r=".82"><stop offset="0" stop-color="#9dffe0"/><stop offset="1" stop-color="#22d68f"/></radialGradient>
+</defs>
+<circle cx="100" cy="100" r="90" fill="url(#sdisc)" stroke="url(#srim)" stroke-width="12"/>
+<path d="M100 49L149.45 84.93L130.56 143.07H69.44L50.55 84.93Z" fill="url(#spg)" stroke="#1fd68c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M100 80L119.97 94.51L112.34 117.99H87.66L80.03 94.51Z" fill="none" stroke="#08131a" stroke-width="5" stroke-linejoin="round"/>
+<g fill="#08131a"><circle cx="100" cy="80" r="9"/><circle cx="119.97" cy="94.51" r="9"/><circle cx="112.34" cy="117.99" r="9"/><circle cx="87.66" cy="117.99" r="9"/><circle cx="80.03" cy="94.51" r="9"/></g>
+</svg>
