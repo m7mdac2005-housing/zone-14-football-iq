@@ -408,3 +408,15 @@ html.lite .stadium::after,html.lite .st-beam{display:none}
  .dq svg{width:26px;height:26px;color:#7dffb8}
  .dq:hover{transform:translateY(-2px);border-color:rgba(46,229,157,.6)}
 }
+
+/* Analyze My Game: per-category breakdown on the result screen */
+.an-wrap{margin:14px 0 4px;padding:14px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.an-wrap:empty{display:none}
+.an-h{font-size:15px;font-weight:800;color:#fff;margin-bottom:10px}
+.an-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.an-nm{flex:0 0 74px;color:rgba(255,255,255,.72);font-weight:700}
+.an-bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.an-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#35f0a8,#16a96f)}
+.an-v{flex:0 0 38px;text-align:left;font-weight:800;color:#fff;direction:ltr}
+.an-note{margin-top:10px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.8)}
+.an-adv{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--gold)}
