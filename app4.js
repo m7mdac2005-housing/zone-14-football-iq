@@ -72,6 +72,46 @@ async function login(u,pin){
 }
 function logout(){acct=null;saveAcct();renderAcct();}
 
+function closeDeleteDialog(){
+ const w=document.getElementById('del-dlg');if(!w)return;
+ w.classList.add('hidden');
+ const pin=document.getElementById('del-pin');if(pin)pin.value='';
+ const e=document.getElementById('del-err');if(e)e.classList.add('hidden');
+ const g=document.getElementById('del-go');if(g){g.disabled=true;g.textContent=tt('del_go');}
+}
+function openDeleteDialog(){
+ const w=document.getElementById('del-dlg');if(!w)return;
+ document.getElementById('del-title').textContent=tt('del_title');
+ document.getElementById('del-warn').textContent=tt('del_warn');
+ const pin=document.getElementById('del-pin');
+ pin.placeholder=tt('del_pin');pin.value='';
+ document.getElementById('del-cancel').textContent=tt('del_cancel');
+ document.getElementById('del-go').textContent=tt('del_go');
+ document.getElementById('del-go').disabled=true;
+ document.getElementById('del-err').classList.add('hidden');
+ w.classList.remove('hidden');
+ setTimeout(function(){try{pin.focus();}catch(e){}},80);
+}
+async function confirmDelete(){
+ const pin=document.getElementById('del-pin');
+ const err=document.getElementById('del-err');
+ const go=document.getElementById('del-go');
+ const v=(pin&&pin.value||'').trim();
+ if(v.length<4){if(err){err.textContent=tt('del_pin');err.classList.remove('hidden');}return;}
+ go.disabled=true;go.textContent=tt('del_go')+'...';
+ const r=await deleteAccount(v);
+ if(!r.ok){
+  go.disabled=false;go.textContent=tt('del_go');
+  if(err){err.textContent=r.err==='bad_pin'?tt('del_err_pin'):tt('del_err');err.classList.remove('hidden');}
+  return;
+ }
+ closeDeleteDialog();
+ logout();
+ try{Object.keys(localStorage).filter(function(k){return k.indexOf('z14iq_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+ toast2(tt('del_done'));
+ setTimeout(function(){location.reload();},900);
+}
+
 async function deleteAccount(pin){
  if(!sb||!acct||!acct.token)return{err:'auth'};
  const r=await sb.rpc('delete_account_v2',{p_token:acct.token,p_pin:String(pin||'')});
@@ -150,18 +190,13 @@ function wire(){
  };
  const lo=document.getElementById('acct-logout');if(lo)lo.onclick=logout;
  const dl=document.getElementById('acct-delete');
- if(dl)dl.onclick=async function(){
-  const A=window.__z14&&window.__z14.isAr&&window.__z14.isAr();
-  const pin=window.prompt(A?'اكتب الرمز السري تأكيد للحذف':'Type your PIN to confirm deletion');
-  if(pin===null)return;
-  if(!window.confirm(A?'هيتحذف حسابك وكل نتائجه وترتيبك نهائي. متأكد؟':'Your account, all its results and your ranking will be deleted permanently. Are you sure?'))return;
-  dl.disabled=true;const r=await deleteAccount(pin);dl.disabled=false;
-  if(!r.ok){toast2(A?(r.err==='bad_pin'?'الرمز السري غلط':'مش قادر أحذف الحساب دلوقتي'):(r.err==='bad_pin'?'Wrong PIN':'Could not delete the account right now'));return;}
-  logout();
-  try{Object.keys(localStorage).filter(function(k){return k.indexOf('z14iq_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
-  toast2(A?'تم حذف الحساب':'Account deleted');
-  setTimeout(function(){location.reload();},900);
- };
+ if(dl)dl.onclick=openDeleteDialog;
+ const dc=document.getElementById('del-cancel');if(dc)dc.onclick=closeDeleteDialog;
+ const dg=document.getElementById('del-go');if(dg)dg.onclick=confirmDelete;
+ const dp=document.getElementById('del-pin');
+ if(dp)dp.oninput=function(){const g=document.getElementById('del-go');if(g)g.disabled=(dp.value||'').trim().length<4;};
+ const dw=document.getElementById('del-dlg');
+ if(dw)dw.onclick=function(e){if(e.target===dw)closeDeleteDialog();};
  document.addEventListener('click',function(e){
   if(e.target&&e.target.closest&&(e.target.closest('#q-flag')||e.target.closest('#t-flag'))){
    report(window.__z14cur||'');

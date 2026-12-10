@@ -423,3 +423,16 @@ html.lite .stadium::after,html.lite .st-beam{display:none}
 /* v134: destructive account action */
 .acct-del{margin-top:10px;border-color:rgba(255,92,92,.45)!important;color:#ff8a8a!important}
 .acct-del:hover{background:rgba(255,92,92,.12)}
+/* v135: delete account dialog */
+.dlg-wrap{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,8,12,.72);backdrop-filter:blur(6px)}
+.dlg-wrap.hidden{display:none}
+.dlg{width:100%;max-width:380px;background:#101a23;border:1px solid rgba(255,92,92,.35);border-radius:18px;padding:20px 18px 16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.dlg-t{font-weight:800;font-size:17px;color:#ff8a8a;margin-bottom:10px}
+.dlg-b{font-size:14px;line-height:1.75;color:#dfe8f0;margin-bottom:14px}
+.dlg input{width:100%;background:#0a1219;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;color:#fff;font-size:16px;letter-spacing:2px}
+.dlg-e{color:#ff8a8a;font-size:13px;margin-top:8px}
+.dlg-e.hidden{display:none}
+.dlg-a{display:flex;gap:10px;margin-top:16px}
+.dlg-a .btn{flex:1}
+.dlg-danger{background:#e0364f;color:#fff;border:0}
+.dlg-danger:disabled{opacity:.45}

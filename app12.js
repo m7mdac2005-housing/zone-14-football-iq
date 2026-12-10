@@ -30,16 +30,16 @@ function privacy(){
  'لو عملت حساب سحابي (اختياري): بنحفظ اسم اللاعب، الرمز السري كـ hash مشفر (مش بنشوفه)، تقييمك، ونتائج مبارياتك أونلاين عشان الترتيب والمباريات.',
  'مفيش إيميل ولا رقم تليفون ولا موقع، ومفيش إعلانات أو تتبع.',
  'تقدر تمسح بيانات الجهاز من الإعدادات في أي وقت، وتمسح الحساب السحابي وكل نتائجه من شاشة حسابك.',
- 'مسودة: هتتراجع من صاحب اللعبة قبل النشر على أي متجر.'
+ 'الصفحة الكاملة: m7mdac2005-housing.github.io/zone-14-football-iq/privacy.html'
  ]:[
  'ZONE 14 IQ is a football game that runs in your browser.',
  'On your device: points, level, stats and settings are stored locally in the browser only.',
  'If you create a cloud account (optional) we store your player name, your PIN as an encrypted hash (we cannot read it), your rating and your online match results, to power the leaderboard and online matches.',
  'No email, phone number or location is collected, and there are no ads or trackers.',
  'You can erase this device\'s data from Settings at any time, and delete your cloud account and all its results from your account screen.',
- 'Draft: to be reviewed by the game owner before any store release.'
+ 'Full policy: m7mdac2005-housing.github.io/zone-14-football-iq/privacy.html'
  ];
- p.innerHTML=L.map(function(x){return '<p style="margin:0 0 10px;line-height:1.7;font-size:14.5px">'+esc(x)+'</p>';}).join('');
+ p.innerHTML=L.map(function(x){var h='<p style="margin:0 0 10px;line-height:1.7;font-size:14.5px">'+esc(x)+'</p>';if(x.indexOf('privacy.html')>=0){h='<p style="margin:0 0 10px;line-height:1.7;font-size:14.5px"><a href="privacy.html" target="_blank" rel="noopener" style="color:var(--grn)">'+esc(x)+'</a></p>';}return h;}).join('');
  Z.show('privacy');
 }
 document.addEventListener('click',function(e){
