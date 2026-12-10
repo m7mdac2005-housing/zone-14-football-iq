@@ -330,14 +330,18 @@ function answerQ(idx,q){
  btns.forEach(b=>b.classList.add('dim'));
  let pts=0;
  const elapsed=(Date.now()-Q.startT)/1000;
- if(window.__z14fx)window.__z14fx.result(idx===q.a);
- if(idx===q.a){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;buzz(30);}
+ /* tier: 2 best call, 1 acceptable, 0 wrong. Banks without a tier list stay one-answer-only. */
+ const tierOf=function(qq,i){return Array.isArray(qq.t)?(qq.t[i]|0):(i===qq.a?2:0);};
+ const myTier=tierOf(q,idx);
+ if(window.__z14fx)window.__z14fx.result(myTier===2);
+ if(myTier===2){pts=100+Math.max(0,Math.round(50*(1-elapsed/Q.timePer)));Q.correct++;buzz(30);}
+ else if(myTier===1){pts=50;Q.partial=(Q.partial||0)+1;buzz(30);}
  else{buzz([60,40,60]);}
  q[lang].o.forEach((txt,i)=>{
   const b=Array.from(btns).find(x=>x.lastChild&&x.lastChild.textContent===txt);
   if(!b)return;
-  if(i===q.a){b.classList.remove('dim');b.classList.add('correct');}
-  else if(i===idx){b.classList.remove('dim');b.classList.add('wrong');}
+  if(tierOf(q,i)===2){b.classList.remove('dim');b.classList.add('correct');}
+  else if(i===idx){b.classList.remove('dim');b.classList.add(myTier===1?'partial':'wrong');}
  });
  Q.score+=pts;
  document.getElementById('q-score').textContent=Q.score;
@@ -345,8 +349,9 @@ function answerQ(idx,q){
  const hasE=!!q.e;
  if(hasE){
   const okTxt=q[lang].o[q.a];
-  document.getElementById('q-explain-title').textContent=(idx===q.a)?t('ans_explain'):((lang==='en'?'Correct answer: ':'الإجابة الصحيحة: ')+okTxt);
-  document.getElementById('q-explain-text').textContent=(lang==='en'&&q.f)?q.f:q.e;
+  document.getElementById('q-explain-title').textContent=(myTier===2)?t('ans_explain'):(myTier===1?((lang==='en'?'Acceptable call, but the best one is: ':'قرار مقبول، لكن الأفضل: ')+okTxt):((lang==='en'?'Correct answer: ':'الإجابة الصحيحة: ')+okTxt));
+  const tierTxt=q.x&&q.x[lang]&&q.x[lang][myTier];
+  document.getElementById('q-explain-text').textContent=tierTxt||((lang==='en'&&q.f)?q.f:q.e);
   const sEl=document.getElementById('q-src');
   if(q.s){sEl.textContent=t('src_label')+': '+q.s;sEl.style.display='';}else sEl.style.display='none';
   document.getElementById('q-explain').classList.remove('hidden');

@@ -210,6 +210,7 @@ input{font-family:inherit}
 .opt-letter{flex:none;width:30px;height:30px;border-radius:9px;background:var(--panel3);
  display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted)}
 .opt.correct{background:rgba(62,230,168,.12);border-color:var(--green)}
+.opt.partial{background:rgba(255,209,102,.12);border-color:var(--gold)}
 .opt.correct .opt-letter{background:var(--green);color:#06281c}
 .opt.wrong{background:rgba(255,46,77,.12);border-color:var(--red)}
 .opt.wrong .opt-letter{background:var(--red);color:#fff}
