@@ -40,7 +40,7 @@ function afterResult(){
  var qs=lastQs.slice(0,20);
  if(qs.length<3)return;
  busy=true;
- var p=window.__z14s.rpc('challenge_create',{p_qtxt:qs.map(function(q){return q.en.q;}),p_target:sc,p_mode:lastMode});
+ var p=window.__z14s.rpc('challenge_create',{p_qtxt:JSON.stringify(qs.map(function(q){return q.en.q;})),p_target:sc,p_mode:lastMode});
  Promise.resolve(p).then(function(r){
   busy=false;
   if(!r||r.error||!r.data)return;
