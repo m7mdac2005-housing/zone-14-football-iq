@@ -11,6 +11,12 @@ const TOKEN_FNS={submit_quiz:1,submit_daily:1,seen_sync:1,get_missions:1,claim_m
 function weakPinMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الرقم السري ضعيف. استخدم 4 أرقام مش متكررة ومش متسلسلة':'Weak PIN. Use 4 digits, not repeated and not in sequence';}
 function needLoginMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الجلسة انتهت. سجّل دخول تاني بنفس الاسم والـPIN':'Session ended. Sign in again with your name and PIN';}
 function needLogin(){if(acct&&acct.token){acct.token=null;saveAcct();}renderAcct();}
+function staleClient(r){
+ if(!r||!r.error)return false;
+ const c=String(r.error.code||''),m=String(r.error.message||'');
+ return c==='PGRST202'||/does not exist|Could not find the function|schema cache/i.test(m);
+}
+function reloadMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'في تحديث للعبة. اقفل الصفحة وافتحها تاني':'There is an update. Close and reopen the page';}
 function authFail(r){
  if(r&&r.error&&/auth/.test(String(r.error.message||r.error))){needLogin();toast2(needLoginMsg());}
  return r;
@@ -23,9 +29,9 @@ async function rpcCall(n,x){
   const t=acct&&acct.token;
   if(!t){needLogin();return {error:{message:'auth'}};}
   a.p_token=t;
-  try{return authFail(await sb.rpc(n+'_v2',a));}catch(e){return {error:e};}
+  try{const r=await sb.rpc(n+'_v2',a);if(staleClient(r))toast2(reloadMsg());return authFail(r);}catch(e){return {error:e};}
  }
- try{return await sb.rpc(n,a);}catch(e){return {error:e};}
+ try{const r=await sb.rpc(n,a);if(staleClient(r))toast2(reloadMsg());return r;}catch(e){return {error:e};}
 }
 try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){sb=null;}
 try{acct=JSON.parse(localStorage.getItem('z14iq_acct')||'null');}catch(e){acct=null;}
