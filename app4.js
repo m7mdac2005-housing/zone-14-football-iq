@@ -9,6 +9,7 @@ try{device=localStorage.getItem('z14iq_dev');}catch(e){}
 if(!device){try{device='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('z14iq_dev',device);}catch(e){device='d0';}}
 const TOKEN_SAME={challenge_create:1,challenge_new:1,challenge_submit:1};
 const TOKEN_FNS={submit_quiz:1,submit_daily:1,seen_sync:1,get_missions:1,claim_mission:1,daily_status:1,create_duel:1,create_duel_ex:1,create_bot_duel:1,join_duel:1,duel_state:1,duel_answer:1,party_create:1,party_join:1,party_state:1,party_answer:1,party_start:1,league_create:1,league_join:1,league_board:1,league_my:1,league_leave:1};
+function badNameMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الاسم ده مش مسموح. جرّب اسم تاني من غير ألفاظ ولا أرقام تليفون ولا لينكات':'That name is not allowed. Pick another one without bad words, phone numbers or links';}
 function weakPinMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الرقم السري ضعيف. استخدم 4 أرقام مش متكررة ومش متسلسلة':'Weak PIN. Use 4 digits, not repeated and not in sequence';}
 function needLoginMsg(){var Z=window.__z14;return Z&&Z.isAr&&Z.isAr()?'الجلسة انتهت. سجّل دخول تاني بنفس الاسم والـPIN':'Session ended. Sign in again with your name and PIN';}
 function needLogin(){if(acct&&acct.token){acct.token=null;saveAcct();}renderAcct();}
@@ -52,8 +53,9 @@ function saveAcct(){if(acct)localStorage.setItem('z14iq_acct',JSON.stringify(acc
 async function signup(u,pin){
  if(!sb)return{err:'offline'};
  u=(u||'').trim();
+ if(/@|:\/\/|www\./i.test(u)||(u.replace(/[^0-9]/g,'').length>=7))return{err:'bad_name'};
  const r=await sb.rpc('signup_v2',{p_username:u,p_pin:String(pin||''),p_device:device});
- if(r.error){const m=String(r.error.message||'');return{err:/username_taken/.test(m)?'taken':/weak_pin/.test(m)?'weak':'err'};}
+ if(r.error){const m=String(r.error.message||'');return{err:/bad_name/.test(m)?'bad_name':/username_taken/.test(m)?'taken':/weak_pin/.test(m)?'weak':'err'};}
  const d=r.data||null,row=(d&&d.row)||null;
  if(!row||!d.token)return{err:'err'};
  acct=row;acct.token=d.token;saveAcct();renderAcct();
@@ -186,7 +188,7 @@ function wire(){
  if(sgn)sgn.onclick=async function(){
   const u=document.getElementById('acct-user').value,p=document.getElementById('acct-pin').value;
   sgn.disabled=true;const r=await signup(u,p);sgn.disabled=false;
-  if(!r.ok)toast2(r.err==='weak'?weakPinMsg():tt(r.err==='taken'?'acct_err_taken':'acct_err'));
+  if(!r.ok)toast2(r.err==='weak'?weakPinMsg():r.err==='bad_name'?badNameMsg():tt(r.err==='taken'?'acct_err_taken':'acct_err'));
  };
  const lo=document.getElementById('acct-logout');if(lo)lo.onclick=logout;
  const dl=document.getElementById('acct-delete');
