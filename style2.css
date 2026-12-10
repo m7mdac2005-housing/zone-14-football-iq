@@ -420,3 +420,6 @@ html.lite .stadium::after,html.lite .st-beam{display:none}
 .an-v{flex:0 0 38px;text-align:left;font-weight:800;color:#fff;direction:ltr}
 .an-note{margin-top:10px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.8)}
 .an-adv{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--gold)}
+/* v134: destructive account action */
+.acct-del{margin-top:10px;border-color:rgba(255,92,92,.45)!important;color:#ff8a8a!important}
+.acct-del:hover{background:rgba(255,92,92,.12)}

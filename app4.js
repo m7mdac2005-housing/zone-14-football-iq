@@ -72,6 +72,13 @@ async function login(u,pin){
 }
 function logout(){acct=null;saveAcct();renderAcct();}
 
+async function deleteAccount(pin){
+ if(!sb||!acct||!acct.token)return{err:'auth'};
+ const r=await sb.rpc('delete_account_v2',{p_token:acct.token,p_pin:String(pin||'')});
+ if(r.error){const m=String(r.error.message||'');return{err:/bad_pin/.test(m)?'bad_pin':/auth/.test(m)?'auth':'err'};}
+ return{ok:1};
+}
+
 async function syncResult(mode,ans){
  if(!sb||!acct||!ans)return;
  const keys=Object.keys(ans);if(!keys.length)return;
@@ -113,6 +120,7 @@ function renderAcct(){
  const sb2=document.getElementById('acct-signup');if(sb2)sb2.textContent=tt('acct_signup');
  const hb=document.getElementById('acct-hint');if(hb)hb.textContent=tt('acct_hint');
  const lo=document.getElementById('acct-logout');if(lo)lo.textContent=tt('acct_logout');
+ const dl=document.getElementById('acct-delete');if(dl)dl.textContent=tt('acct_delete');
  if(acct&&!acct.token){
   out.classList.remove('hidden');inn.classList.add('hidden');
   const uu=document.getElementById('acct-user');if(uu&&!uu.value)uu.value=acct.username||'';
@@ -141,6 +149,19 @@ function wire(){
   if(!r.ok)toast2(r.err==='weak'?weakPinMsg():tt(r.err==='taken'?'acct_err_taken':'acct_err'));
  };
  const lo=document.getElementById('acct-logout');if(lo)lo.onclick=logout;
+ const dl=document.getElementById('acct-delete');
+ if(dl)dl.onclick=async function(){
+  const A=window.__z14&&window.__z14.isAr&&window.__z14.isAr();
+  const pin=window.prompt(A?'اكتب الرمز السري تأكيد للحذف':'Type your PIN to confirm deletion');
+  if(pin===null)return;
+  if(!window.confirm(A?'هيتحذف حسابك وكل نتائجه وترتيبك نهائي. متأكد؟':'Your account, all its results and your ranking will be deleted permanently. Are you sure?'))return;
+  dl.disabled=true;const r=await deleteAccount(pin);dl.disabled=false;
+  if(!r.ok){toast2(A?(r.err==='bad_pin'?'الرمز السري غلط':'مش قادر أحذف الحساب دلوقتي'):(r.err==='bad_pin'?'Wrong PIN':'Could not delete the account right now'));return;}
+  logout();
+  try{Object.keys(localStorage).filter(function(k){return k.indexOf('z14iq_')===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  toast2(A?'تم حذف الحساب':'Account deleted');
+  setTimeout(function(){location.reload();},900);
+ };
  document.addEventListener('click',function(e){
   if(e.target&&e.target.closest&&(e.target.closest('#q-flag')||e.target.closest('#t-flag'))){
    report(window.__z14cur||'');
@@ -149,5 +170,5 @@ function wire(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){wire();renderAcct();});
 else{wire();renderAcct();}
-window.__z14s={rpc:function(n,x){return rpcCall(n,x);},login:login,signup:signup,logout:logout,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
+window.__z14s={rpc:function(n,x){return rpcCall(n,x);},login:login,signup:signup,logout:logout,deleteAccount:deleteAccount,syncResult:syncResult,leaderboard:leaderboard,report:report,acct:function(){return acct;},online:function(){return !!sb;}};
 })();
