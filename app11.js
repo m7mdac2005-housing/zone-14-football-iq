@@ -128,11 +128,6 @@ function renderIQ(){
 }
 var ps=$('scr-profile');
 if(ps)new MutationObserver(function(){if(ps.classList.contains('active'))setTimeout(renderIQ,30);}).observe(ps,{attributes:true,attributeFilter:['class']});
-var wb=$('btn-wwyd');
-if(wb){wb.addEventListener('click',function(){window.__z14t.startTactical({count:5});});
- var wt=$('ww-t'),ws=$('ww-s');function wl(){if(wt)wt.textContent=ar()?'هتعمل إيه؟':'What Would You Do?';if(ws)ws.textContent=ar()?'5 مواقف سريعة، قرارك هو اللي بيفرق':'5 quick match situations, your call decides';}
- wl();var lb2=$('btn-lang');if(lb2)lb2.addEventListener('click',function(){setTimeout(wl,0);});}
-
 /* ---- coach note on the result screen ---- */
 var rs=$('scr-result');
 if(rs)new MutationObserver(function(){
