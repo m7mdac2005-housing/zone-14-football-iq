@@ -8,7 +8,7 @@ const TX={
 };
 let per='week',mode='all';
 function T(k){return TX[Z.getLang()==='en'?'en':'ar'][k];}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var esc=Z.esc;
 function chips(){
  const pad=document.querySelector('#scr-leaderboard .pad');if(!pad)return;
  let bar=document.getElementById('lb-chips');

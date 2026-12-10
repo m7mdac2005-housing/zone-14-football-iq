@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function ar(){return Z.getLang()==='ar';}
+var $=Z.$;
+var esc=Z.esc;
+var ar=Z.isAr;
 var TIPS={
  trap:['مصيدة الضغط','Pressing trap','سيب الخصم يضغط على ناحية، وبعدين اضرب الكورة للجنب العكسي أو بين الخطوط قبل ما يقفل المساحة.','Invite the press to one side, then switch play or find the man between the lines before they close the space.'],
  cross:['العرضيات','Crosses','حدد المهاجم اللي هيهاجم القائم القريب والبعيد، وحط لاعب على حافة المنطقة للكرات المرتدة.','Assign runners to near and far post and keep a player at the edge of the box for second balls.'],
@@ -95,7 +95,7 @@ var b=$('btn-coach');
 if(b){b.addEventListener('click',openCoach);
  var tt=$('co-card-t'),ss=$('co-card-s');
  function lab(){if(tt)tt.textContent=ar()?'المدرب الذكي':'AI Coach';if(ss)ss.textContent=ar()?'يحلل مستواك ويقولك تشتغل على إيه':'Analyses your level and what to train';}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 
 /* ---- IQ profile radar (5 axes) from coach data ---- */
 var AX=[['Football Knowledge','المعرفة الكروية'],['Tactical Awareness','الوعي التكتيكي'],['Decision Making','اتخاذ القرار'],['Formation Knowledge','معرفة التشكيلات'],['Match Reading','قراءة اللعب']];

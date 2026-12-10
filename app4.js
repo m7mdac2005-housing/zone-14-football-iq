@@ -9,7 +9,7 @@ try{acct=JSON.parse(localStorage.getItem('z14iq_acct')||'null');}catch(e){acct=n
 function Z(){return window.__z14;}
 function tt(k){return (Z()&&Z().t)?Z().t(k):k;}
 function toast2(m){if(Z()&&Z().toast)Z().toast(m);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function esc(s){return window.__z14.esc(s);}
 function saveAcct(){if(acct)localStorage.setItem('z14iq_acct',JSON.stringify(acct));else localStorage.removeItem('z14iq_acct');}
 
 async function signup(u,pin){

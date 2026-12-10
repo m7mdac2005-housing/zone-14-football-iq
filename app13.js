@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
+var $=Z.$;
+var ar=Z.isAr;
 function Q(d,aq,ao,eq,eo,a,ae,ee){return {c:'tactics',d:d,ar:{q:aq,o:ao},en:{q:eq,o:eo},a:a,e:ae,f:ee,s:'Zone 14 IQ'};}
 var BANK=[
 Q(2,'فريق بيدافع بخط دفاع عالي، وحامل الكورة عند الخصم واقف براحته من غير أي ضغط. إيه الغلطة؟',
@@ -68,5 +68,5 @@ function start(){
 var b=$('btn-smis');
 if(b){b.addEventListener('click',start);
  var t=$('sm-t'),s=$('sm-s');function lab(){if(t)t.textContent=ar()?'اكتشف الغلطة':'Spot The Mistake';if(s)s.textContent=ar()?'7 مواقف، لاقي الخطأ التكتيكي':'7 situations, find the tactical error';}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

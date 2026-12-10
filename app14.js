@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 var Z=window.__z14,S=window.__z14s;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var $=Z.$;
+var ar=Z.isAr;
+var esc=Z.esc;
 function acct(){var s=window.__z14s;return s&&s.acct?s.acct():null;}
 function rpc(n,a){var s=window.__z14s;if(!s||!s.rpc)return Promise.resolve({error:'offline'});return Promise.resolve(s.rpc(n,a)).catch(function(e){return {error:e};});}
 var cur=null,period='week';
@@ -52,5 +52,5 @@ document.addEventListener('click',async function(e){
 });
 var b=$('btn-league');
 if(b){var tt=$('lg-card-t'),ss=$('lg-card-s');function lab(){if(tt)tt.textContent=T('دوري الأصحاب','Friends League');if(ss)ss.textContent=T('دوري خاص بكود، ترتيب أسبوعي وشهري','Private league by code, weekly and monthly ranking');}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

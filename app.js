@@ -290,7 +290,7 @@ function pickQuestions(n,diff,seed,pool,cat){
  return out;
 }
 function startQuiz(opts){
- Q={salt:Math.random().toString(36).slice(2),qs:opts.questions,i:0,score:0,correct:0,mode:opts.mode||'quiz',diff:opts.diff||0,onDone:opts.onDone,timePer:opts.timePer||15,answered:false,ans:{}};
+ Q={salt:randId(),qs:opts.questions,i:0,score:0,correct:0,mode:opts.mode||'quiz',diff:opts.diff||0,onDone:opts.onDone,timePer:opts.timePer||15,answered:false,ans:{}};
  show('quiz');renderQ();
 }
 function renderQ(){
@@ -320,15 +320,7 @@ function renderQ(){
   if(timeLeft<=3){ring.classList.add('crit');buzz(40);}
   if(timeLeft<=0){clearInterval(timerInt);answerQ(-1,q);}
  },1000);
- const letters=(lang==='ar')?['أ','ب','ج','د']:['A','B','C','D'];
- opts.forEach((o,oi)=>{
-  const b=document.createElement('button');b.className='opt';
-  const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[oi]||'';
-  const tx=document.createElement('span');tx.textContent=o.txt;
-  b.appendChild(lt);b.appendChild(tx);
-  b.onclick=()=>{clearInterval(timerInt);answerQ(o.idx,q);};
-  box.appendChild(b);
- });
+ opts.forEach((o,oi)=>{addOption(box,oi,o.txt,()=>{clearInterval(timerInt);answerQ(o.idx,q);});});
 }
 function answerQ(idx,q){
  if(Q.answered)return;Q.answered=true;
@@ -360,7 +352,7 @@ function answerQ(idx,q){
   document.getElementById('q-explain').classList.remove('hidden');
  }
  const goNext=function(){if(Q.nxt!==token)return;Q.nxt=null;Q.i++;if(Q.i>=Q.qs.length)endQuiz();else renderQ();};
- const token=Math.random();Q.nxt=token;
+ const token=++nextToken;Q.nxt=token;
  if(hasE){
   let nb=document.getElementById('q-next');
   if(!nb){nb=document.createElement('button');nb.id='q-next';nb.className='btn btn-primary';nb.style.cssText='width:100%;margin-top:12px';document.getElementById('q-explain').appendChild(nb);}
@@ -426,5 +418,33 @@ document.addEventListener('click',function(e){
  if(e.target&&(e.target.id==='btn-start'||e.target.classList.contains('menu-card')||e.target.classList.contains('diff-btn')))sfx.click();
 });
 window.__z14ready=true;
-window.__z14={show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,logErr:logErr,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress,statAdd:statAdd,rankOf:rankOf,RANK_XP:RANK_XP};
+function escHtml(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function byId(id){return document.getElementById(id);}
+function isAr(){return lang==='ar';}
+/* run fn now and again after every language switch (home card labels) */
+function onLang(fn){fn();const b=byId('btn-lang');if(b)b.addEventListener('click',function(){setTimeout(fn,0);});}
+/* random id from the crypto source, falls back to the clock */
+function randId(){try{const a=new Uint32Array(2);crypto.getRandomValues(a);return a[0].toString(36)+a[1].toString(36);}catch(e){return Date.now().toString(36);}}
+let nextToken=0;
+/* duel and party rooms: draw one server-chosen question (text, optional pitch, shuffled options) */
+/* one answer button (letter badge + text) appended to box; every mode uses this */
+function addOption(box,pos,text,onclick){
+ const letters=(lang==='ar')?['\u0623','\u0628','\u062c','\u062f']:['A','B','C','D'];
+ const b=document.createElement('button');b.className='opt';
+ const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[pos]||'';
+ const tx=document.createElement('span');tx.textContent=text;
+ b.appendChild(lt);b.appendChild(tx);b.onclick=onclick;box.appendChild(b);return b;
+}
+function renderServerItem(it,code,cur,sep,pick){
+ let text,opts;
+ if(it.type==='q'){text=it.q[lang].q;opts=it.q[lang].o.slice();byId('dp-pitch-wrap').classList.add('hidden');}
+ else{text=it.s[lang].t+sep+it.s[lang].d;opts=it.s[lang].o.slice();byId('dp-pitch-wrap').classList.remove('hidden');
+  window.__z14t.drawPitch(byId('dp-pitch'),{red:it.s.red,blue:it.s.blue,ball:it.s.ball,focus:it.s.focus,rnums:it.s.rnums,bnums:it.s.bnums});}
+ byId('dp-text').textContent=text;
+ const order=opts.map(function(_,i){return i;}),r=seededRand(code+'|'+cur);
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=order[i];order[i]=order[j];order[j]=x;}
+ const box=byId('dp-opts');box.innerHTML='';
+ order.forEach(function(oi,pos){addOption(box,pos,opts[oi],function(){pick(oi,this);});});
+}
+window.__z14={addOption,renderServerItem,esc:escHtml,$:byId,isAr,onLang,randId,show,startQuiz,pickQuestions,seededRand,showResult,t,award,addXP,saveScore,store,profile,todayStr,touchStreak,sfx:sfx,buzz:buzz,toast:toast,confetti:confetti,logErr:logErr,getLang:function(){return lang;},setLang:function(l){lang=l;store.set('lang',l);applyLang();},applyLang:applyLang,levelOf:levelOf,levelProgress:levelProgress,statAdd:statAdd,rankOf:rankOf,RANK_XP:RANK_XP};
 })();

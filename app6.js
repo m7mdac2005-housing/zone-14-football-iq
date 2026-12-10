@@ -15,10 +15,10 @@ const TX={
   err:'Connection problem, try again',score:'correct',nodata:'Nobody yet',resTitle:'Daily Challenge'}
 };
 function T(k){const l=Z.getLang();return (TX[l]&&TX[l][k])||TX.en[k]||k;}
-function $(id){return document.getElementById(id);}
+var $=Z.$;
 function S(){return window.__z14s;}
 function acct(){return S()&&S().acct();}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var esc=Z.esc;
 async function rpc(n,a){try{const r=await S().rpc(n,a||{});return r.error?{error:r.error}:{data:r.data};}catch(e){return {error:e};}}
 function texts(){
  $('mm-title').textContent=T('title');$('mm-login-t').textContent=T('login');$('mm-gologin').textContent=T('gologin');

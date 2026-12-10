@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var $=Z.$;
+var ar=Z.isAr;
+var esc=Z.esc;
 var M=[
  {n:['ودية قبل الموسم','Pre-season friendly'],d:1,w:3},{n:['افتتاح الدوري','League opener'],d:1,w:3},
  {n:['ديربي محلي','Local derby'],d:2,w:3},{n:['دور في الكأس','Cup round'],d:2,w:3},
@@ -48,5 +48,5 @@ document.addEventListener('click',function(e){
 var b=$('btn-career');
 if(b){b.addEventListener('click',open);
  var t=$('cr-t'),s=$('cr-s');function lab(){if(t)t.textContent=ar()?'وضع المسيرة':'Career Mode';if(s){var c=load(),i=nextIdx(c);s.textContent=ar()?(i>=M.length?'الموسم خلص':'المباراة '+(i+1)+' من 10'):(i>=M.length?'Season complete':'Match '+(i+1)+' of 10');}}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

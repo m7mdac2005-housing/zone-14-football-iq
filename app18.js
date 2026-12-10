@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var $=Z.$;
+var ar=Z.isAr;
+var esc=Z.esc;
 var PLANS=[
  {n:['استحواذ: نسيطر على الكورة','Possession: we control the ball'],b:[0,0,0,0,0,2,0]},
  {n:['مرتدة: ندافع واطي ونضرب بسرعة','Counter: sit deep and strike fast'],b:[2,1,1,2,1,1,1]},
@@ -76,5 +76,5 @@ document.addEventListener('click',function(e){
 var b=$('btn-xi');
 if(b){b.addEventListener('click',open);
  var t=$('xi-t'),s=$('xi-s');function lab(){if(t)t.textContent=ar()?'ابنِ تشكيلتك':'Build Your XI';if(s)s.textContent=ar()?'اختار نوع اللاعبين المناسب للخطة':'Pick the right player types for the plan';}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

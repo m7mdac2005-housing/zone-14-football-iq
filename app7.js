@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 const Z=window.__z14;
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var $=Z.$;
+var esc=Z.esc;
 const TIERS=[
  {min:0,name:'BRONZE',a:'#7a4a2a',b:'#c98b5a',c:'#f0c9a0',ink:'#2b160a'},
  {min:1000,name:'SILVER',a:'#6b7683',b:'#c5ced8',c:'#f2f6fa',ink:'#18202a'},

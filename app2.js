@@ -72,7 +72,7 @@ function startTactical(opts){
  const need=opts.count||Math.min(8,arr.length);const picked=[],gs={};
  arr.forEach(function(s){if(picked.length<need&&!gs[s.g||('i'+TACTICAL.indexOf(s))]){gs[s.g||('i'+TACTICAL.indexOf(s))]=1;picked.push(s);}});
  arr.forEach(function(s){if(picked.length<need&&picked.indexOf(s)<0)picked.push(s);});
- T={salt:opts.seed||Math.random().toString(36).slice(2),list:picked,i:0,correct:0,score:0,onDone:opts.onDone,ans:{}};
+ T={salt:opts.seed||Z.randId(),list:picked,i:0,correct:0,score:0,onDone:opts.onDone,ans:{}};
  Z.show('tactical');renderT();
 }
 function renderT(){
@@ -90,15 +90,7 @@ function renderT(){
  const opts=sc[lang].o.map((txt,idx)=>({txt,idx}));
  const r=Z.seededRand(T.salt+'|'+T.i);for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
  T.locked=false;
- const letters=(lang==='ar')?['أ','ب','ج','د']:['A','B','C','D'];
- opts.forEach((o,oi)=>{
-  const b=document.createElement('button');b.className='opt';
-  const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[oi]||'';
-  const tx=document.createElement('span');tx.textContent=o.txt;
-  b.appendChild(lt);b.appendChild(tx);
-  b.onclick=()=>answerT(o.idx,sc);
-  box.appendChild(b);
- });
+ opts.forEach((o,oi)=>{Z.addOption(box,oi,o.txt,()=>answerT(o.idx,sc));});
 }
 function answerT(idx,sc){
  if(T.locked)return;T.locked=true;

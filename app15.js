@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
+var $=Z.$;
+var ar=Z.isAr;
 var P=[
  {n:['ميسي','Messi'],c:[['اتولد في روزاريو وجه أوروبا وهو عنده 13 سنة','Born in Rosario and moved to Europe at 13'],['سابق برشلونة سنة 2021 بعد ما طلع من أكاديمية لاماسيا','Left Barcelona in 2021 after coming through La Masia'],['رفع كأس العالم مع الأرجنتين سنة 2022','Lifted the 2022 World Cup with Argentina']],e:['ميسي رفع كأس العالم 2022 مع الأرجنتين.','Messi won the 2022 World Cup with Argentina.']},
  {n:['رونالدو','Ronaldo'],c:[['اتولد في جزيرة ماديرا','Born on the island of Madeira'],['لعب لسبورتنج لشبونة ومانشستر يونايتد وريال مدريد ويوفنتوس','Played for Sporting, Manchester United, Real Madrid and Juventus'],['كسب يورو 2016 مع منتخب بلاده','Won Euro 2016 with his national team']],e:['كريستيانو رونالدو كسب يورو 2016 مع البرتغال.','Cristiano Ronaldo won Euro 2016 with Portugal.']},
@@ -36,5 +36,5 @@ function start(){
 var b=$('btn-who');
 if(b){b.addEventListener('click',start);
  var t=$('wh-t'),s=$('wh-s');function lab(){if(t)t.textContent=ar()?'مين اللاعب؟':'Who Am I?';if(s)s.textContent=ar()?'3 تلميحات، خمّن اللاعب':'3 clues, guess the player';}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

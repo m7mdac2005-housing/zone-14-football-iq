@@ -1,7 +1,7 @@
 // ZONE 14 IQ - online 1v1 duels (private rooms with invite code). All scoring happens on the server.
 (function(){
 'use strict';
-const Z=window.__z14,ZT=window.__z14t;
+const Z=window.__z14;
 const S=function(){return window.__z14s;};
 const TX={
  ar:{title:'ماتش أونلاين',sub:'غرفة بكود، ضد صاحبك على موبايله',create:'اعمل غرفة جديدة',bot:'العب ضد بوت',guest:'ضيف',or:'أو ادخل بكود صاحبك',join:'ادخل الغرفة',
@@ -14,7 +14,7 @@ const TX={
   err:'Connection problem, try again',win:'You won!',lose:'You lost',draw:'Draw',q:'Question',tact:'Tactics',times:"Time's up",xp:'XP',correct_l:'correct',final:'Score',again:'New match',left:'Opponent left'}
 };
 function T(k){const l=Z.getLang();return (TX[l]&&TX[l][k])||TX.en[k]||k;}
-function $(id){return document.getElementById(id);}
+var $=Z.$;
 function acct(){return S()&&S().acct();}
 async function ensureAcct(){
  if(acct())return true;
@@ -139,23 +139,7 @@ function render(){
   const total=D.qids.length;
   $('dp-count').textContent=(cur+1)+' / '+total;
   $('dp-bar').style.width=(cur/total*100)+'%';
-  let text,opts;
-  if(it.type==='q'){text=it.q[lang].q;opts=it.q[lang].o.slice();$('dp-pitch-wrap').classList.add('hidden');}
-  else{text=it.s[lang].t+' — '+it.s[lang].d;opts=it.s[lang].o.slice();$('dp-pitch-wrap').classList.remove('hidden');
-   ZT.drawPitch($('dp-pitch'),{red:it.s.red,blue:it.s.blue,ball:it.s.ball,focus:it.s.focus,rnums:it.s.rnums,bnums:it.s.bnums});}
-  $('dp-text').textContent=text;
-  const order=opts.map((_,i)=>i),r=Z.seededRand(code+'|'+cur);
-  for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=order[i];order[i]=order[j];order[j]=x;}
-  const box=$('dp-opts');box.innerHTML='';
-  const letters=(lang==='ar')?['أ','ب','ج','د']:['A','B','C','D'];
-  order.forEach(function(oi,pos){
-   const b=document.createElement('button');b.className='opt';b.setAttribute('data-oi',String(oi));
-   const lt=document.createElement('span');lt.className='opt-letter';lt.textContent=letters[pos]||'';
-   const tx=document.createElement('span');tx.textContent=opts[oi];
-   b.appendChild(lt);b.appendChild(tx);
-   b.onclick=function(){pick(cur,oi,b);};
-   box.appendChild(b);
-  });
+  Z.renderServerItem(it,code,cur,' — ',function(oi,b){pick(cur,oi,b);});
   $('dp-status').textContent='';
   mine_choice=null;
  }
@@ -211,7 +195,7 @@ function timerLoop(){
   else if(D.reveal_at==null)timerRaf=requestAnimationFrame(timerLoop);
  }
 }
-function esc2(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var esc2=Z.esc;
 function finish(){
  cancelAnimationFrame(timerRaf);
  const me=D.you,mine=me==='h'?D.sh:D.sg,theirs=me==='h'?D.sg:D.sh;

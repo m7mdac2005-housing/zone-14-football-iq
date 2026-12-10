@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
+var $=Z.$;
+var ar=Z.isAr;
 function Q(d,aq,ao,eq,eo,ae,ee){return {c:'tactics',d:d,ar:{q:aq,o:ao},en:{q:eq,o:eo},a:0,e:ae,f:ee,s:'Zone 14 IQ'};}
 var BANK=[
 Q(2,'الخصم بيلعب 4-3-3 بجناحين سريعين على الأطراف، وفريقك بيعاني من العرضيات. أنسب تشكيل؟',
@@ -60,5 +60,5 @@ function start(){
 var b=$('btn-form');
 if(b){b.addEventListener('click',start);
  var t=$('fb-t'),s=$('fb-s');function lab(){if(t)t.textContent=ar()?'معركة التشكيلات':'Formation Battle';if(s)s.textContent=ar()?'6 مواقف، اختار التشكيل الأنسب':'6 setups, pick the right formation';}
- lab();var lb=$('btn-lang');if(lb)lb.addEventListener('click',function(){setTimeout(lab,0);});}
+ Z.onLang(lab);}
 })();

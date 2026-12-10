@@ -2,9 +2,9 @@
 (function(){
 'use strict';
 var Z=window.__z14;if(!Z)return;
-function $(id){return document.getElementById(id);}
-function ar(){return Z.getLang()==='ar';}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var $=Z.$;
+var ar=Z.isAr;
+var esc=Z.esc;
 var armed=false;
 function soundOn(){return localStorage.getItem('z14iq_sound')!=='off';}
 function render(){
