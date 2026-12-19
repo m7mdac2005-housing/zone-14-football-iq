@@ -454,3 +454,6 @@ html[dir=ltr] #btn-coach{padding-inline-end:14px!important;padding-inline-start:
 
 /* card subtitles: two lines instead of cutting the sentence with an ellipsis */
 .menu-card .mc-sub{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:clip!important}
+
+/* hero CTA: same full-width button in WebKit and Chromium */
+.hero-cta{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;box-sizing:border-box;text-align:center}
