@@ -5,10 +5,10 @@ const Z=window.__z14;
 var $=Z.$;
 var esc=Z.esc;
 const TIERS=[
- {min:0,name:'BRONZE',a:'#7a4a2a',b:'#c98b5a',c:'#f0c9a0',ink:'#2b160a'},
- {min:1000,name:'SILVER',a:'#6b7683',b:'#c5ced8',c:'#f2f6fa',ink:'#18202a'},
- {min:1200,name:'GOLD',a:'#a8741a',b:'#f5c451',c:'#fff1b8',ink:'#2e2006'},
- {min:1400,name:'ICON',a:'#0c5c8a',b:'#39d0ff',c:'#d9f6ff',ink:'#051a2a'}
+ {min:0,name:'BRONZE',ar:'برونزي',a:'#7a4a2a',b:'#c98b5a',c:'#f0c9a0',ink:'#2b160a'},
+ {min:1000,name:'SILVER',ar:'فضي',a:'#6b7683',b:'#c5ced8',c:'#f2f6fa',ink:'#18202a'},
+ {min:1200,name:'GOLD',ar:'ذهبي',a:'#a8741a',b:'#f5c451',c:'#fff1b8',ink:'#2e2006'},
+ {min:1400,name:'ICON',ar:'أيقونة',a:'#0c5c8a',b:'#39d0ff',c:'#d9f6ff',ink:'#051a2a'}
 ];
 function tierOf(r){let t=TIERS[0];TIERS.forEach(function(x){if(r>=x.min)t=x;});return t;}
 function data(){
@@ -47,7 +47,7 @@ function svg(d){
  +'<g clip-path="url(#cp)"><path d="M-20 120L120 -20M30 200L220 10M80 280L300 60M140 350L320 170" stroke="#fff" stroke-opacity=".16" stroke-width="22"/><rect x="-100" y="0" width="90" height="420" fill="url(#sh)" transform="skewX(-18)"><animate attributeName="x" from="-120" to="420" dur="3.6s" repeatCount="indefinite"/></rect></g>'
  +'<text x="52" y="82" font-size="52" font-weight="900" fill="'+t.ink+'" font-family="Arial Black,Arial,sans-serif">'+d.rating+'</text>'
  +'<text x="54" y="106" font-size="18" font-weight="800" fill="'+t.ink+'" font-family="Arial,sans-serif" letter-spacing="2">IQ</text>'
- +'<text x="54" y="130" font-size="12" font-weight="800" fill="'+t.ink+'" opacity=".75" font-family="Arial,sans-serif" letter-spacing="2">'+t.name+'</text>'
+ +'<text x="54" y="130" font-size="12" font-weight="800" fill="'+t.ink+'" opacity=".75" font-family="Arial,sans-serif" letter-spacing="2">'+(Z.getLang()==='ar'?t.ar:t.name)+'</text>'
  +'<g transform="translate(150 150)" fill="'+t.ink+'" opacity=".92"><circle cx="30" cy="-52" r="0"/><path d="M0 -20c26 0 46 14 54 40l-10 6c-8-18-22-26-44-26s-36 8-44 26l-10-6c8-26 28-40 54-40z" opacity=".25"/><circle cx="0" cy="-22" r="26"/><path d="M-52 78c0-36 22-58 52-58s52 22 52 58z"/></g>'
  +'<line x1="52" y1="232" x2="248" y2="232" stroke="'+t.ink+'" stroke-opacity=".35" stroke-width="2"/>'
  +'<text x="150" y="258" font-size="24" font-weight="900" fill="'+t.ink+'" text-anchor="middle" font-family="Arial,sans-serif" direction="rtl" style="direction:rtl" letter-spacing="2">'+nm+'</text>'

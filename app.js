@@ -8,9 +8,9 @@ ar:{
  tagline:'Football From A Different Angle · كورة من زاوية مختلفة',start:'يلا نلعب',
  tagline3:'فكّر. حلّل. اتخذ القرار.',nv_home:'الرئيسية',nv_quiz:'كويز',nv_tact:'تكتيك',nv_vs:'1 ضد 1',nv_top:'الترتيب',nv_me:'أنت',sm_quiz:'كويز',sm_tact:'تكتيك',sm_vs:'1 ضد 1',sm_daily:'يومي',
  sec_modes:'أوضاع اللعب',sec_ai:'ذكاء ZONE 14',sec_compete:'التنافس',sec_you:'مسيرتك',
- acct_title:'الحساب السحابي',acct_user:'اسم اللاعب',acct_pin:'الرمز السري PIN',acct_login:'دخول',acct_signup:'حساب جديد',acct_logout:'تسجيل خروج',acct_delete:'حذف الحساب نهائيا',del_title:'حذف الحساب نهائيا',del_warn:'ده مش ممكن الرجوع فيه. هيتحذف نهائي: حسابك، نقاطك ومستواك، تقييمك، نتائج مبارياتك وبطولاتك، ومكانك في الترتيب. مفيش نسخة احتياطية ومفيش استرجاع.',del_pin:'الرمز السري',del_cancel:'إلغاء',del_go:'احذف نهائيا',del_err_pin:'الرمز السري غلط. الحساب زي ما هو.',del_err:'مش قادر أحذف الحساب دلوقتي. جرّب تاني.',del_done:'تم حذف الحساب وكل نتائجه.',acct_hint:'سجّل حساب عشان نقاطك تتحفظ على السيرفر وتدخل الترتيب العالمي',acct_err:'حصلت مشكلة، جرّب تاني',acct_err_taken:'الاسم ده محجوز',acct_err_wrong:'اسم أو رمز غلط',acct_err_locked:'محاولات كتير غلط، جرب بعد 15 دقيقة',xp_synced:'محفوظة في حسابك',report_ask:'إيه المشكلة في السؤال ده؟ (اختياري)',report_sent:'وصل بلاغك، شكرًا 🚩',
- m_quiz:'Football Quiz',m_quiz_sub:'اختبر معلوماتك الكروية · 10 أسئلة',
- m_tact:'Tactical Master',m_tact_sub:'قرارات تكتيكية على الملعب',
+ acct_title:'الحساب السحابي',acct_user:'اسم اللاعب',acct_pin:'الرمز السري PIN',acct_login:'دخول',acct_signup:'حساب جديد',acct_logout:'تسجيل خروج',acct_delete:'حذف الحساب نهائيا',del_title:'حذف الحساب نهائيا',del_warn:'ده مش ممكن الرجوع فيه. هيتحذف نهائي: حسابك، نقاطك ومستواك، تقييمك، نتائج مبارياتك وبطولاتك، ومكانك في الترتيب. الحذف بيحصل فورًا من قاعدة البيانات الحية، وأي نسخة احتياطية بتتشال في مدة أقصاها 7 أيام، ومفيش استرجاع بيرجّع الحساب.',del_pin:'الرمز السري',del_cancel:'إلغاء',del_go:'احذف نهائيا',del_err_pin:'الرمز السري غلط. الحساب زي ما هو.',del_err:'مش قادر أحذف الحساب دلوقتي. جرّب تاني.',del_done:'تم حذف الحساب وكل نتائجه.',acct_hint:'سجّل حساب عشان نقاطك تتحفظ على السيرفر وتدخل الترتيب العالمي',acct_err:'حصلت مشكلة، جرّب تاني',acct_err_taken:'الاسم ده محجوز',acct_err_wrong:'اسم أو رمز غلط',acct_err_locked:'محاولات كتير غلط، جرب بعد 15 دقيقة',xp_synced:'محفوظة في حسابك',report_ask:'إيه المشكلة في السؤال ده؟ (اختياري)',report_sent:'وصل بلاغك، شكرًا 🚩',
+ m_quiz:'كويز الكورة',m_quiz_sub:'اختبر معلوماتك الكروية · 10 أسئلة',
+ m_tact:'تكتيك الماتش',m_tact_sub:'قرارات تكتيكية على الملعب',
  m_versus:'تحدي 1 ضد 1',m_versus_sub:'على نفس الموبايل أو مع صديق',
  m_daily:'التحدي اليومي',m_daily_sub:'تحدي جديد كل يوم',
  m_board:'الترتيب',m_board_sub:'ترتيب IQ العالمي',
@@ -45,7 +45,7 @@ en:{
  tagline:'Football From A Different Angle',start:'Let\'s play',
  tagline3:'Think. Solve. Decide.',nv_home:'Home',nv_quiz:'Quiz',nv_tact:'Tactics',nv_vs:'1v1',nv_top:'Ranks',nv_me:'You',sm_quiz:'Quiz',sm_tact:'Tactics',sm_vs:'1 VS 1',sm_daily:'Daily',
  sec_modes:'GAME MODES',sec_ai:'ZONE 14 AI',sec_compete:'COMPETE',sec_you:'YOUR CAREER',
- acct_title:'Cloud account',acct_user:'Player name',acct_pin:'PIN code',acct_login:'Log in',acct_signup:'Sign up',acct_logout:'Log out',acct_delete:'Delete my account',del_title:'Delete my account',del_warn:'This cannot be undone. Permanently deleted: your account, your points and level, your rating, your match and cup results, and your place on the leaderboard. There is no backup and no way to restore it.',del_pin:'PIN',del_cancel:'Cancel',del_go:'Delete permanently',del_err_pin:'Wrong PIN. Nothing was deleted.',del_err:'Could not delete the account right now. Try again.',del_done:'Account and all its results deleted.',acct_hint:'Create an account so your XP is saved on the server and you enter the global leaderboard',acct_err:'Something went wrong, try again',acct_err_taken:'That name is taken',acct_err_wrong:'Wrong name or PIN',acct_err_locked:'Too many wrong tries, try again in 15 minutes',xp_synced:'saved to your account',report_ask:'What is wrong with this question? (optional)',report_sent:'Report sent, thanks',
+ acct_title:'Cloud account',acct_user:'Player name',acct_pin:'PIN code',acct_login:'Log in',acct_signup:'Sign up',acct_logout:'Log out',acct_delete:'Delete my account',del_title:'Delete my account',del_warn:'This cannot be undone. Permanently deleted: your account, your points and level, your rating, your match and cup results, and your place on the leaderboard. It is removed from the live database immediately; any backup copy is removed within 7 days, and no restore brings the account back.',del_pin:'PIN',del_cancel:'Cancel',del_go:'Delete permanently',del_err_pin:'Wrong PIN. Nothing was deleted.',del_err:'Could not delete the account right now. Try again.',del_done:'Account and all its results deleted.',acct_hint:'Create an account so your XP is saved on the server and you enter the global leaderboard',acct_err:'Something went wrong, try again',acct_err_taken:'That name is taken',acct_err_wrong:'Wrong name or PIN',acct_err_locked:'Too many wrong tries, try again in 15 minutes',xp_synced:'saved to your account',report_ask:'What is wrong with this question? (optional)',report_sent:'Report sent, thanks',
  m_quiz:'Football Quiz',m_quiz_sub:'Test your football knowledge · 10 questions',
  m_tact:'Tactical Master',m_tact_sub:'Tactical decisions on the pitch',
  m_versus:'1 VS 1 Challenge',m_versus_sub:'Same device or with a friend',
@@ -238,8 +238,8 @@ function applyLang(){
  const sc=touchStreak();
  const sl=document.getElementById('streak-line');
  if(sl)sl.innerHTML='<svg><use href="#i-flame"/></svg> '+sc+' '+(lang==='ar'?(sc>=3&&sc<=10?'أيام':'يوم'):t('streak'));
- setTxt('chip-level','Lv '+levelOf(profile.xp));
- {const l=levelOf(profile.xp);setTxt('hh-lvl',(lang==='ar'?'مستوى ':'Level ')+l);setTxt('hh-xp',profile.xp+' / '+(300*l*l)+' XP');const f=document.getElementById('hh-fill');if(f)f.style.width=Math.max(4,levelProgress(profile.xp))+'%';}
+ setTxt('chip-level',(lang==='ar'?'مستوى ':'Lv ')+levelOf(profile.xp));
+ {const l=levelOf(profile.xp);setTxt('hh-lvl',(lang==='ar'?'مستوى ':'Level ')+l);setTxt('hh-xp',profile.xp+' / '+(300*l*l)+(lang==='ar'?' خبرة':' XP'));const f=document.getElementById('hh-fill');if(f)f.style.width=Math.max(4,levelProgress(profile.xp))+'%';}
  const si=document.querySelector('#btn-sound use');
  if(si)si.setAttribute('href',soundOn?'#i-sound':'#i-soundoff');
  const p1=document.getElementById('v-name1'),p2=document.getElementById('v-name2');
@@ -406,6 +406,19 @@ function showResult(o){
  if((o.score||0)>0&&verdict==='win')setTimeout(confetti,250);
  document.getElementById('r-detail').innerHTML=o.detail||'';
  document.getElementById('r-xp').textContent=o.xp||'';
+ // personal best per mode: a clear sense of progress between games
+ (function(){
+  const bEl=document.getElementById('r-best'); if(!bEl) return;
+  if(typeof o.score!=='number'){bEl.textContent='';bEl.className='r-best';return;}
+  const key='best_'+(o.bestKey||o.title||'game');
+  let prev=store.get(key); prev=(typeof prev==='number')?prev:null;
+  const isNew=(prev===null)?o.score>0:o.score>prev;
+  if(isNew) store.set(key,o.score);
+  const best=isNew?o.score:prev;
+  bEl.className='r-best'+(isNew?' new':'');
+  bEl.textContent = isNew ? ((lang==='ar'?'رقم قياسي جديد · أفضل نتيجة ':'New personal best · ')+best)
+                          : ((lang==='ar'?'أفضل نتيجة عندك · ':'Your best · ')+best);
+ })();
  const ch=document.getElementById('r-challenge');
  if(o.challengeLink){ch.classList.remove('hidden');document.getElementById('r-link').value=o.challengeLink;}
  else ch.classList.add('hidden');
