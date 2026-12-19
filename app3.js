@@ -230,7 +230,7 @@ function renderProfile(){
  document.getElementById('p-level').textContent=Z.t('level')+' '+Z.levelOf(xp);
  document.getElementById('p-rank').textContent=ranks[rk]||rk;
  document.getElementById('p-xpbar').style.width=Z.levelProgress(xp)+'%';
- document.getElementById('p-xpnum').textContent=xp+' XP';
+ document.getElementById('p-xpnum').textContent=xp+(Z.getLang()==='ar'?' خبرة':' XP');
  const nx=document.getElementById('p-nextrank');
  if(rk<5){nx.textContent=Z.t('next_rank')+': '+(ranks[rk+1]||'')+' · '+Math.max(0,Z.RANK_XP[rk+1]-xp)+' XP';}
  else nx.textContent=ranks[5];
