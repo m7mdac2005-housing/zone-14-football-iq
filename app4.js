@@ -4,6 +4,22 @@
 const SB_URL='https://xgzqsbzknqmgwilpvipa.supabase.co';
 const SB_KEY='sb_publishable_SDZmS3qbnI4CBUW3Y_xrBw_Cw-WRypd';
 let sb=null,acct=null;
+let sbLoading=null;
+function initSb(){if(sb)return;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){sb=null;}}
+function ensureSb(){
+ if(sb)return Promise.resolve(sb);
+ if(sbLoading)return sbLoading;
+ sbLoading=new Promise(function(res){
+  if(window.supabase){initSb();res(sb);return;}
+  var s=document.createElement('script');
+  s.src='vendor-supabase.js?v='+(window.__z14v||'1');
+  s.async=true;
+  s.onload=function(){initSb();res(sb);};
+  s.onerror=function(){sbLoading=null;res(null);};
+  document.head.appendChild(s);
+ });
+ return sbLoading;
+}
 let device=null;
 try{device=localStorage.getItem('z14iq_dev');}catch(e){}
 if(!device){try{device='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('z14iq_dev',device);}catch(e){device='d0';}}
@@ -24,6 +40,7 @@ function authFail(r){
  return r;
 }
 async function rpcCall(n,x){
+ if(!sb)await ensureSb();
  if(!sb)return {error:{message:'offline'}};
  const a=Object.assign({},x||{});
  if(TOKEN_FNS[n]){
@@ -51,6 +68,7 @@ function esc(s){return window.__z14.esc(s);}
 function saveAcct(){if(acct)localStorage.setItem('z14iq_acct',JSON.stringify(acct));else localStorage.removeItem('z14iq_acct');}
 
 async function signup(u,pin){
+ if(!sb)await ensureSb();
  if(!sb)return{err:'offline'};
  u=(u||'').trim();
  if(/@|:\/\/|www\./i.test(u)||(u.replace(/[^0-9]/g,'').length>=7))return{err:'bad_name'};
@@ -63,6 +81,7 @@ async function signup(u,pin){
  return{ok:1,row:row};
 }
 async function login(u,pin){
+ if(!sb)await ensureSb();
  if(!sb)return{err:'offline'};
  const r=await sb.rpc('login_v2',{p_username:(u||'').trim(),p_pin:String(pin||''),p_device:device});
  if(r.error)return{err:/too_many_attempts/.test(r.error.message)?'locked':'err'};
@@ -115,6 +134,7 @@ async function confirmDelete(){
 }
 
 async function deleteAccount(pin){
+ if(!sb)await ensureSb();
  if(!sb||!acct||!acct.token)return{err:'auth'};
  const r=await sb.rpc('delete_account_v2',{p_token:acct.token,p_pin:String(pin||'')});
  if(r.error){const m=String(r.error.message||'');return{err:/bad_pin/.test(m)?'bad_pin':/auth/.test(m)?'auth':'err'};}
@@ -122,6 +142,7 @@ async function deleteAccount(pin){
 }
 
 async function syncResult(mode,ans){
+ if(!sb)await ensureSb();
  if(!sb||!acct||!ans)return;
  const keys=Object.keys(ans);if(!keys.length)return;
  try{
@@ -134,12 +155,14 @@ async function syncResult(mode,ans){
  }catch(e){}
 }
 async function leaderboard(){
+ if(!sb)await ensureSb();
  if(!sb)return null;
  const r=await sb.from('players').select('username,xp,level,wins,rating').gt('total_answers',0).order('rating',{ascending:false}).limit(50);
  if(r.error)return null;
  return {rows:r.data,me:acct?acct.username:null};
 }
 async function report(qid){
+ if(!sb)await ensureSb();
  if(!sb){toast2('offline');return;}
  if(!qid)return;
  const reason=window.prompt(tt('report_ask'));
