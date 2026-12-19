@@ -451,3 +451,6 @@ html[dir=ltr] #btn-coach{padding-inline-end:14px!important;padding-inline-start:
 /* keep Latin score labels in the right order inside Arabic (RTL) layouts */
 .r-xp,.r-best,.hh-xp{unicode-bidi:isolate}
 .r-xp{direction:ltr}
+
+/* card subtitles: two lines instead of cutting the sentence with an ellipsis */
+.menu-card .mc-sub{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:clip!important}
