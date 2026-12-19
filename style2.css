@@ -459,11 +459,11 @@ html[dir=ltr] #btn-coach{padding-inline-end:14px!important;padding-inline-start:
 .hero-cta{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;box-sizing:border-box;text-align:center}
 
 /* coach card: real inline illustration instead of a mostly-dark svg background */
-#btn-coach{background-image:none!important;padding-inline-end:14px!important;padding-inline-start:46%!important}
-html[dir=ltr] #btn-coach{padding-inline-start:14px!important;padding-inline-end:46%!important}
+#btn-coach{background-image:none!important;padding-inline-end:46%!important;padding-inline-start:14px!important;min-height:96px!important}
+html[dir=ltr] #btn-coach{padding-inline-start:46%!important;padding-inline-end:14px!important}
 #btn-coach::before{display:none!important}
-.coach-art{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:42%;max-width:150px;opacity:.95;z-index:1;pointer-events:none}
-html[dir=ltr] .coach-art{inset-inline-start:auto;inset-inline-end:10px}
+.coach-art{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:42%;max-width:150px;opacity:.95;z-index:1;pointer-events:none}
+html[dir=ltr] .coach-art{inset-inline-end:auto;inset-inline-start:10px}
 .coach-art svg{width:100%;height:auto;display:block}
 
 /* bottom nav: opaque, labels can never spill into the next item, content clears it */
