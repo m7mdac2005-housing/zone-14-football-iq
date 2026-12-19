@@ -25,16 +25,16 @@ hook('click');hook('touchend');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>ZONE 14 IQ</title>
 <meta name="theme-color" content="#070b12">
-<link rel="manifest" href="manifest.json?v=144">
+<link rel="manifest" href="manifest.json?v=145">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="ZONE 14 IQ — Think Like a Manager: كورة من زاوية مختلفة">
-<link rel="icon" href="logo-sm.svg?v=144" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=144">
-<link rel="stylesheet" href="fonts.css?v=144">
-<link rel="stylesheet" href="style.css?v=144">
-<link rel="stylesheet" href="style2.css?v=144">
+<link rel="icon" href="logo-sm.svg?v=145" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=145">
+<link rel="stylesheet" href="fonts.css?v=145">
+<link rel="stylesheet" href="style.css?v=145">
+<link rel="stylesheet" href="style2.css?v=145">
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +71,7 @@ hook('click');hook('touchend');
   <!-- Splash -->
   <section id="scr-splash" class="screen active">
     <div class="splash-inner">
-      <img class="splash-logo" src="logo.svg?v=144" alt="ZONE 14">
+      <img class="splash-logo" src="logo.svg?v=145" alt="ZONE 14">
       <h1 class="game-title">ZONE <b>14</b><br>IQ</h1>
       <p class="tagline-core" data-i18n="tagline2">فكّر كمدرب · Think Like a Manager</p>
       <p class="tagline-steps" data-i18n="tagline3">فكّر. حلّل. اتخذ القرار.</p>
@@ -89,7 +89,7 @@ hook('click');hook('touchend');
   <!-- Home -->
   <section id="scr-home" class="screen">
     <header class="topbar">
-      <div class="brand"><img src="logo-sm.svg?v=144" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
+      <div class="brand"><img src="logo-sm.svg?v=145" alt="">ZONE&nbsp;<b style="color:var(--gold)">14</b>&nbsp;IQ</div>
       <div class="top-actions">
         <button class="chip gold" id="chip-profile"><svg><use href="#i-user"/></svg><span id="chip-level">Lv 1</span></button>
         <button class="chip" id="btn-sound" title="Sound"><svg id="sound-ico"><use href="#i-sound"/></svg></button>
@@ -124,7 +124,7 @@ hook('click');hook('touchend');
       <button class="menu-card red" data-go="versus"><span class="mc-icon"><svg><use href="#i-versus"/></svg></span><span class="mc-title" data-i18n="m_versus"></span><span class="mc-sub" data-i18n="m_versus_sub"></span></button>
       <button class="menu-card green" data-go="daily"><span class="mc-icon"><svg><use href="#i-daily"/></svg></span><span class="mc-title" data-i18n="m_daily"></span><span class="mc-sub" data-i18n="m_daily_sub"></span></button>
       <div class="menu-sec" data-i18n="sec_ai">ذكاء ZONE 14</div>
-      <button class="menu-card green" id="btn-coach"><span class="mc-icon"><svg><use href="#i-target"/></svg></span><span class="mc-title" id="co-card-t">المدرب الذكي</span><span class="mc-sub" id="co-card-s"></span></button>
+      <button class="menu-card green" id="btn-coach"><span class="coach-art" aria-hidden="true"><svg viewBox="0 0 120 80" fill="none"><rect x="2" y="2" width="116" height="76" rx="10" stroke="#2ee59d" stroke-opacity=".45" stroke-width="1.6"/><path d="M2 40h116" stroke="#2ee59d" stroke-opacity=".28" stroke-width="1.4"/><circle cx="60" cy="40" r="12" stroke="#2ee59d" stroke-opacity=".28" stroke-width="1.4"/><circle cx="34" cy="58" r="5" fill="#2ee59d" fill-opacity=".85"/><circle cx="80" cy="24" r="5" fill="#ffd166" fill-opacity=".9"/><circle cx="92" cy="56" r="4" fill="#7dd3fc" fill-opacity=".85"/><path d="M36 55C52 44 66 40 78 28" stroke="#2ee59d" stroke-opacity=".8" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M78 28l-7 1.4M78 28l-1.2 7" stroke="#2ee59d" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="mc-icon"><svg><use href="#i-target"/></svg></span><span class="mc-title" id="co-card-t">المدرب الذكي</span><span class="mc-sub" id="co-card-s"></span></button>
       <button class="menu-card blue" id="btn-wwyd"><span class="mc-icon"><svg><use href="#i-tactics"/></svg></span><span class="mc-title" id="ww-t">ايه رأيك تعمل؟</span><span class="mc-sub" id="ww-s"></span></button>
       <button class="menu-card red" id="btn-smis"><span class="mc-icon"><svg><use href="#i-target"/></svg></span><span class="mc-title" id="sm-t">اكتشف الغلطة</span><span class="mc-sub" id="sm-s"></span></button>
       <button class="menu-card purple" id="btn-xi"><span class="mc-icon"><svg><use href="#i-tactics"/></svg></span><span class="mc-title" id="xi-t">ابنِ تشكيلتك</span><span class="mc-sub" id="xi-s"></span></button>
@@ -431,8 +431,8 @@ hook('click');hook('touchend');
 <canvas id="confetti"></canvas>
 </div>
 <script>
-window.__z14v='144';
-try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=144").catch(function(){});}}catch(e){}
+window.__z14v='145';
+try{if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=145").catch(function(){});}}catch(e){}
 setTimeout(function(){
  if(!window.__z14ready){
   if("serviceWorker" in navigator&&!sessionStorage.getItem("z14fix")){
@@ -442,34 +442,34 @@ setTimeout(function(){
  }else{sessionStorage.removeItem("z14fix");}
 },4000);
 </script>
-<script src="data-quiz.js?v=144"></script>
-<script src="data-tactical.js?v=144"></script>
-<script src="fx.js?v=144"></script>
-<script src="app.js?v=144"></script>
-<script src="app2.js?v=144"></script>
-<script src="vendor-supabase.js?v=144"></script>
-<script src="app3.js?v=144"></script>
-<script src="app4.js?v=144"></script>
-<script src="app5.js?v=144"></script>
-<script src="app6.js?v=144"></script>
-<script src="app7.js?v=144"></script>
-<script src="app8.js?v=144"></script>
-<script src="app9.js?v=144"></script>
-<script src="app10.js?v=144"></script>
-<script src="app11.js?v=144"></script>
-<script src="app12.js?v=144"></script>
-<script src="app13.js?v=144"></script>
-<script src="app14.js?v=144"></script>
-<script src="app15.js?v=144"></script>
-<script src="app16.js?v=144"></script>
-<script src="app17.js?v=144"></script>
-<script src="app18.js?v=144"></script>
-<script src="app19.js?v=144"></script>
-<script src="app20.js?v=144"></script>
-<script src="app21.js?v=144"></script>
-<script src="app22.js?v=144"></script>
-<script src="app23.js?v=144"></script>
-<script src="app24.js?v=144"></script>
+<script src="data-quiz.js?v=145"></script>
+<script src="data-tactical.js?v=145"></script>
+<script src="fx.js?v=145"></script>
+<script src="app.js?v=145"></script>
+<script src="app2.js?v=145"></script>
+<script src="vendor-supabase.js?v=145"></script>
+<script src="app3.js?v=145"></script>
+<script src="app4.js?v=145"></script>
+<script src="app5.js?v=145"></script>
+<script src="app6.js?v=145"></script>
+<script src="app7.js?v=145"></script>
+<script src="app8.js?v=145"></script>
+<script src="app9.js?v=145"></script>
+<script src="app10.js?v=145"></script>
+<script src="app11.js?v=145"></script>
+<script src="app12.js?v=145"></script>
+<script src="app13.js?v=145"></script>
+<script src="app14.js?v=145"></script>
+<script src="app15.js?v=145"></script>
+<script src="app16.js?v=145"></script>
+<script src="app17.js?v=145"></script>
+<script src="app18.js?v=145"></script>
+<script src="app19.js?v=145"></script>
+<script src="app20.js?v=145"></script>
+<script src="app21.js?v=145"></script>
+<script src="app22.js?v=145"></script>
+<script src="app23.js?v=145"></script>
+<script src="app24.js?v=145"></script>
 <!-- v135: destructive delete confirmation -->
 <div class="dlg-wrap hidden" id="del-dlg" role="dialog" aria-modal="true" aria-labelledby="del-title">
   <div class="dlg">

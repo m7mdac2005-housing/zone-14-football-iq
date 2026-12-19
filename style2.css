@@ -457,3 +457,17 @@ html[dir=ltr] #btn-coach{padding-inline-end:14px!important;padding-inline-start:
 
 /* hero CTA: same full-width button in WebKit and Chromium */
 .hero-cta{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;box-sizing:border-box;text-align:center}
+
+/* coach card: real inline illustration instead of a mostly-dark svg background */
+#btn-coach{background-image:none!important;padding-inline-end:14px!important;padding-inline-start:46%!important}
+html[dir=ltr] #btn-coach{padding-inline-start:14px!important;padding-inline-end:46%!important}
+#btn-coach::before{display:none!important}
+.coach-art{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);width:42%;max-width:150px;opacity:.95;z-index:1;pointer-events:none}
+html[dir=ltr] .coach-art{inset-inline-start:auto;inset-inline-end:10px}
+.coach-art svg{width:100%;height:auto;display:block}
+
+/* bottom nav: opaque, labels can never spill into the next item, content clears it */
+.bnav{background:#0a1219!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:2px}
+.bnav>*{flex:1 1 0;min-width:0;padding-inline:2px}
+.bnav>* span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;line-height:1.25}
+#scr-home{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
