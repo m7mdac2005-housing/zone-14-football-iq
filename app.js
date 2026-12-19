@@ -159,6 +159,49 @@ function rankOf(st,xp){
 const RANK_XP=[0,150,400,800,1500,2600];
 function t(k){const d=I[lang]||I.ar;return d[k]!==undefined?d[k]:k;}
 function catName(c){return (I[lang]||I.ar).cats[c]||c;}
+// question banks load after the home screen is up, so first paint stays light
+window.__z14q={ready:false,loading:false,queue:null};
+(function(){
+ const NEED=['quiz-setup','tactical','versus','party-setup','career','xi','coach','daily','missions'];
+ const SCREENS=['scr-quiz-setup','scr-quiz','scr-tactical','scr-versus','scr-party-setup','scr-career','scr-xi','scr-coach','scr-duel','scr-party-room','scr-missions'];
+ function overlay(on){var o=document.getElementById('qload');if(o)o.classList[on?'remove':'add']('hidden');}
+ function inject(src,cb,eb){var s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=eb||cb;document.head.appendChild(s);}
+ function finish(){
+  if(window.__z14q.ready)return;
+  window.__z14q.ready=true;window.__z14q.loading=false;overlay(false);
+  var f=window.__z14q.queue;window.__z14q.queue=null;
+  if(f)setTimeout(f,40);
+ }
+ function load(){
+  if(window.__z14q.ready||window.__z14q.loading)return;
+  window.__z14q.loading=true;
+  var v=window.__z14v||'1',left=2;
+  function ok(){if(--left===0)finish();}
+  function bad(){
+   window.__z14q.loading=false;
+   var o=document.getElementById('qload');
+   if(o){o.classList.remove('hidden');var t=o.querySelector('span[data-i18n]');if(t)t.textContent='محتاج نت عشان تحمّل الأسئلة…';}
+   setTimeout(load,4000);
+  }
+  inject('data-quiz.js?v='+v,ok,bad);
+  inject('data-tactical.js?v='+v,ok,bad);
+ }
+ window.__z14q.load=load;
+ function whenIdle(){var ric=window.requestIdleCallback||function(f){return setTimeout(f,2000);};ric(function(){load();},{timeout:2500});}
+ if(document.readyState==='complete')whenIdle();else window.addEventListener('load',whenIdle);
+ document.addEventListener('click',function(e){
+  if(window.__z14q.ready)return;
+  var t=e.target;
+  var go=t&&t.closest&&t.closest('[data-go]');
+  var act=document.querySelector('.screen.active');
+  var needs=(go&&NEED.indexOf(go.getAttribute('data-go'))>=0)||(act&&SCREENS.indexOf(act.id)>=0);
+  if(!needs)return;
+  e.preventDefault();e.stopPropagation();
+  overlay(true);
+  window.__z14q.queue=function(){try{t.click();}catch(err){}};
+  load();
+ },true);
+})();
 function levelOf(xp){return Math.floor(Math.sqrt(xp/300))+1;}
 function levelProgress(xp){const l=levelOf(xp);const lo=300*(l-1)*(l-1),hi=300*l*l;return Math.min(100,Math.round((xp-lo)/(hi-lo)*100));}
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
