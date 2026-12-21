@@ -168,7 +168,8 @@ async function report(qid){
  const reason=window.prompt(tt('report_ask'));
  if(reason===null)return;
  try{
-  await sb.from('question_reports').insert({question_id:qid,reason:String(reason||'').slice(0,500),reporter:acct?acct.username:'guest'});
+  const rr=await sb.from('question_reports').insert({question_id:qid,reason:String(reason||'').slice(0,500),reporter:acct?acct.username:'guest'});
+  if(rr&&rr.error){toast2(tt('error'));return;}
   toast2(tt('report_sent'));
  }catch(e){toast2('error');}
 }
